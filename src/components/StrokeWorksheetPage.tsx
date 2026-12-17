@@ -102,10 +102,10 @@ const TRACE_STYLE_OPTIONS: Array<{ id: TraceStyle; label: string }> = [
 const A4_WIDTH_PX = 794;
 const A4_HEIGHT_PX = 1123;
 const A4_PAD_X_MM = 12;
-const A4_PAD_TOP_MM = 12;
-const A4_PAD_BOTTOM_MM = 11;
+const A4_PAD_TOP_MM = 10;
+const A4_PAD_BOTTOM_MM = 10;
 const USABLE_WIDTH_MM = 210 - A4_PAD_X_MM * 2; // 186mm
-const USABLE_HEIGHT_MM = 297 - A4_PAD_TOP_MM - A4_PAD_BOTTOM_MM; // 274mm
+const USABLE_HEIGHT_MM = 297 - A4_PAD_TOP_MM - A4_PAD_BOTTOM_MM; // 277mm
 
 interface CellDescriptor {
   kind: 'model' | 'stroke-step' | 'trace' | 'blank';
@@ -481,8 +481,8 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
     const cols = settings.columnsPerRow;
     const cellSizeMm = USABLE_WIDTH_MM / cols;
     const showInfoBar = settings.showPinyin || settings.showMeaning;
-    const infoBarHeightMm = showInfoBar ? 6.2 : 0;
-    const blockGapMm = 4.2;
+    const infoBarHeightMm = showInfoBar ? 5.2 : 0;
+    const blockGapMm = 3.5;
 
     const blocks: CharacterBlockLayout[] = uniqueChars.map((ch) => {
       const meta = getCharMeta(ch);
@@ -520,7 +520,7 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
           bigCharSideRows: [sideRow1, sideRow2],
           bigCharExtraRows: extraRows,
           cellSizeMm,
-          heightMm: infoBarHeightMm + totalRows * cellSizeMm + blockGapMm,
+          heightMm: infoBarHeightMm + totalRows * cellSizeMm,
         };
       }
 
@@ -564,14 +564,14 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
         bigCharSideRows: [[], []],
         bigCharExtraRows: [],
         cellSizeMm,
-        heightMm: infoBarHeightMm + rows.length * cellSizeMm + blockGapMm,
+        heightMm: infoBarHeightMm + rows.length * cellSizeMm,
       };
     });
 
     if (blocks.length === 0) return [[]];
 
-    const footerHeightMm = 8;
-    const headerHeightMm = settings.showHeader ? 20 : 0;
+    const footerHeightMm = 7;
+    const headerHeightMm = settings.showHeader ? 15.5 : 0;
 
     const resultPages: CharacterBlockLayout[][] = [];
     let currentPage: CharacterBlockLayout[] = [];
@@ -579,13 +579,15 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
     const maxHeight = USABLE_HEIGHT_MM - footerHeightMm;
 
     for (const block of blocks) {
-      if (currentPage.length > 0 && currentHeight + block.heightMm > maxHeight) {
+      const neededHeight =
+        currentPage.length > 0 ? blockGapMm + block.heightMm : block.heightMm;
+      if (currentPage.length > 0 && currentHeight + neededHeight > maxHeight) {
         resultPages.push(currentPage);
         currentPage = [block];
         currentHeight = block.heightMm;
       } else {
         currentPage.push(block);
-        currentHeight += block.heightMm;
+        currentHeight += neededHeight;
       }
     }
     if (currentPage.length > 0) {
@@ -820,17 +822,17 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
                     {pageIdx === 0 && settings.showHeader && (
                       <div
                         className="relative z-10 text-center"
-                        style={{ marginBottom: '4.5mm' }}
+                        style={{ marginBottom: '3.5mm' }}
                       >
                         <h2
                           className="font-black text-zinc-900 leading-tight"
-                          style={{ fontSize: '18px' }}
+                          style={{ fontSize: '17px' }}
                         >
                           {effectiveTitle}
                         </h2>
                         <div
-                          className="flex items-center justify-end gap-8 text-zinc-700 font-semibold mt-2"
-                          style={{ fontSize: '11.5px' }}
+                          className="flex items-center justify-end gap-8 text-zinc-700 font-semibold mt-1.5"
+                          style={{ fontSize: '11px' }}
                         >
                           <span>Họ tên: __________________________</span>
                           <span>Ngày: ________________</span>
@@ -839,7 +841,7 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
                     )}
 
                     {/* Character Blocks */}
-                    <div className="relative z-10 flex flex-col" style={{ gap: '4.2mm' }}>
+                    <div className="relative z-10 flex flex-col" style={{ gap: '3.5mm' }}>
                       {pageBlocks.map((block) => {
                         const showInfoBar = settings.showPinyin || settings.showMeaning;
                         const strokeCount = block.strokeData?.strokes.length || 0;
@@ -849,30 +851,30 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
                             {/* Character Info Bar: Hán Việt · Pinyin · Meaning */}
                             {showInfoBar && (
                               <div
-                                className="flex items-baseline flex-wrap gap-x-2.5 gap-y-0.5 leading-snug"
+                                className="flex items-baseline gap-x-2.5 leading-snug overflow-hidden"
                                 style={{
-                                  marginBottom: '1.2mm',
-                                  minHeight: '4.8mm',
-                                  fontSize: '11px',
+                                  marginBottom: '1mm',
+                                  minHeight: '4.2mm',
+                                  fontSize: '10.5px',
                                 }}
                               >
                                 {block.meta.hanViet && (
-                                  <span className="font-black uppercase text-zinc-900 tracking-wide">
+                                  <span className="font-black uppercase text-zinc-900 tracking-wide shrink-0">
                                     {block.meta.hanViet}
                                   </span>
                                 )}
                                 {settings.showPinyin && block.meta.pinyin && (
-                                  <span className="font-semibold text-zinc-700">
+                                  <span className="font-semibold text-zinc-700 shrink-0">
                                     {block.meta.pinyin}
                                   </span>
                                 )}
                                 {settings.showMeaning && block.meta.meaning && (
-                                  <span className="text-zinc-600 font-normal">
+                                  <span className="text-zinc-600 font-normal truncate min-w-0">
                                     {block.meta.meaning}
                                   </span>
                                 )}
                                 {strokeCount > 0 && (
-                                  <span className="ml-auto text-[10px] text-zinc-400 font-medium">
+                                  <span className="ml-auto text-[10px] text-zinc-400 font-medium shrink-0 pl-2">
                                     {strokeCount} nét
                                   </span>
                                 )}
