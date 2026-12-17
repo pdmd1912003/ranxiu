@@ -42,13 +42,13 @@ export const LEVELS: LevelInfo[] = [
   {
     id: 'hsk3',
     code: '3级',
-    title: 'HSK 3',
-    badge: 'Trung cấp',
-    status: 'Chưa bắt đầu',
-    subtitle: 'Giao tiếp tự nhiên, diễn đạt ý kiến và kế hoạch công việc.',
+    title: 'New HSK 3 (新HSK教程3)',
+    badge: 'Trung cấp · 18 bài',
+    status: 'Đang học',
+    subtitle: '18 bài học toàn diện: 491 từ mới, 64 điểm ngữ pháp Lớp học Tiểu Ngữ, 72 bài khóa & 36 phần bài tập tổng hợp.',
     bgIconColor: 'bg-[#FCE7F3]',
-    tags: ['Từ vựng', 'Ngữ pháp', 'Nghe hiểu'],
-    progressPercent: 0,
+    tags: ['18 Bài Học', 'Từ vựng', 'Ngữ pháp', 'Bài khóa & Audio', 'Bài tập'],
+    progressPercent: 100,
   },
   {
     id: 'hsk4',
@@ -419,50 +419,7 @@ export const INITIAL_LESSONS: Lesson[] = [
   // Không lưu hardcode trong bundle mã nguồn để đảm bảo tính mềm dẻo.
 
   // ================= HSK 3 LESSONS =================
-  {
-    id: 'hsk3-l1',
-    levelId: 'hsk3',
-    lessonNumber: 1,
-    buoiNumber: 1,
-    durationMinutes: 45,
-    status: 'active',
-    titleVi: 'Bài 1: Cuối tuần bạn có dự định gì?',
-    titleZh: '第一课：周末你有什么打算？',
-    titlePinyin: 'Dì yī kè: Zhōumò nǐ yǒu shénme dǎsuan?',
-    shortDesc: 'Thảo luận kế hoạch cuối tuần, giải trí',
-    pills: [
-      { label: 'Từ vựng', action: 'vocab', color: 'cyan' },
-      { label: 'Flashcard', action: 'flashcard', color: 'pink' },
-      { label: 'Luyện đọc', action: 'reading', color: 'green' },
-    ],
-    flashcards: [
-      {
-        id: 'hsk3-1',
-        hanzi: '打算',
-        pinyin: 'dǎsuan',
-        meaning: 'Dự định, tính toán',
-        wordType: 'Động từ',
-        hanViet: 'Đả toán',
-        levelId: 'hsk3',
-        lessonId: 'hsk3-l1',
-        exampleSentence: { hanzi: '周末你有什么打算？', pinyin: 'Zhōumò nǐ yǒu shénme dǎsuan?', meaning: 'Cuối tuần bạn có dự định gì?' },
-      },
-    ],
-    readingTexts: [
-      {
-        id: 'hsk3-rt-1',
-        title: 'Bài Khóa 1: Kế Hoạch Cuối Tuần',
-        titleZh: '周末计划',
-        titlePinyin: 'Zhōumò jìhuà',
-        levelId: 'hsk3',
-        lessonId: 'hsk3-l1',
-        summary: 'Rủ bạn đi ăn và xem phim cuối tuần.',
-        sentences: [
-          { id: 's-h3-1', speaker: 'Tiểu Lệ', hanzi: '周末你有什么打算？', pinyin: 'Zhōumò nǐ yǒu shénme dǎsuan?', meaning: 'Cuối tuần này cậu có tính đi đâu không?' },
-        ],
-      },
-    ],
-  },
+  // Dữ liệu đầy đủ 18 bài New HSK 3 (新HSK教程3) được lưu trữ trực tiếp trên Cloud Firestore (không hardcode seed)
 
   // ================= HSK 4 LESSONS =================
   {
