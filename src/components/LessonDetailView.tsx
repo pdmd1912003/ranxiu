@@ -13,6 +13,7 @@ import {
   Brush,
   BookOpen,
   CheckSquare,
+  Printer,
 } from 'lucide-react';
 import { LevelInfo, Lesson, LevelId, FlashCard, ReadingText, GrammarNote, ComprehensiveExerciseSection } from '../types';
 import { FlashcardDeck } from './FlashcardDeck';
@@ -193,6 +194,7 @@ interface LessonDetailViewProps {
     updatedExercises: ComprehensiveExerciseSection[]
   ) => void;
   onShowStroke?: (char: string) => void;
+  onOpenStrokeWorksheet?: (chars: string, title?: string) => void;
 }
 
 export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
@@ -213,6 +215,7 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
   onUpdateGrammarNote,
   onUpdateExercises,
   onShowStroke,
+  onOpenStrokeWorksheet,
 }) => {
   const [currentLessonId, setCurrentLessonId] = useState<string>(
     initialLessonId || lessons[0]?.id || ''
@@ -819,13 +822,30 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
 
       {activeTab === 'hanzi-writer' && (
         <div className="cute-card p-6 space-y-5">
-          <div className="flex items-center justify-between gap-3 pb-4 border-b-2 border-black/10">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b-2 border-black/10">
             <h3 className="text-lg font-black text-black">
               Tập Viết Chữ Hán · {currentLesson.titleVi}
             </h3>
-            <span className="text-xs font-black px-3 py-1 rounded-xl bg-[#DCFCE7] border-2 border-black shadow-[2px_2px_0px_#000]">
-              {lessonCharacters.length} chữ
-            </span>
+            <div className="flex items-center gap-2">
+              {onOpenStrokeWorksheet && lessonCharacters.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    onOpenStrokeWorksheet(
+                      lessonCharacters.map((c) => c.char).join(''),
+                      `Luyện viết thứ tự nét · ${currentLesson.titleVi}`
+                    )
+                  }
+                  className="cute-btn px-3 py-1.5 rounded-xl bg-[#FCE7F3] hover:bg-pink-200 text-black text-xs font-black flex items-center gap-1.5"
+                >
+                  <Printer className="w-3.5 h-3.5" />
+                  <span>Tạo file in thứ tự nét (A4)</span>
+                </button>
+              )}
+              <span className="text-xs font-black px-3 py-1 rounded-xl bg-[#DCFCE7] border-2 border-black shadow-[2px_2px_0px_#000]">
+                {lessonCharacters.length} chữ
+              </span>
+            </div>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-3">

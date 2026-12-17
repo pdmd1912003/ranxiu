@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Check, ChevronRight } from 'lucide-react';
+import { ArrowRight, Check, ChevronRight, FileText } from 'lucide-react';
 import { LEVELS } from '../data/curriculumData';
 import { LevelId, Lesson } from '../types';
 import { HanziClickable } from './HanziClickable';
@@ -8,12 +8,14 @@ interface LevelSelectorProps {
   lessons: Lesson[];
   onSelectLevel: (lvl: LevelId) => void;
   onOpenPinyinChart: () => void;
+  onOpenStrokeWorksheet: () => void;
   onShowStroke?: (char: string) => void;
 }
 
 export const LevelSelector: React.FC<LevelSelectorProps> = ({
   onSelectLevel,
   onOpenPinyinChart,
+  onOpenStrokeWorksheet,
   onShowStroke,
 }) => {
   return (
@@ -36,13 +38,23 @@ export const LevelSelector: React.FC<LevelSelectorProps> = ({
           </div>
         </div>
 
-        <button
-          onClick={onOpenPinyinChart}
-          className="cute-btn px-4 py-2.5 bg-[#DCFCE7] hover:bg-emerald-200 text-black font-extrabold text-xs sm:text-sm rounded-2xl flex items-center gap-2 shrink-0"
-        >
-          <span>Bảng Phát Âm Pinyin</span>
-          <ArrowRight className="w-4 h-4" />
-        </button>
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <button
+            onClick={onOpenStrokeWorksheet}
+            className="cute-btn px-4 py-2.5 bg-[#FCE7F3] hover:bg-pink-200 text-black font-extrabold text-xs sm:text-sm rounded-2xl flex items-center gap-2"
+          >
+            <FileText className="w-4 h-4" />
+            <span>Luyện Viết Thứ Tự Nét</span>
+          </button>
+
+          <button
+            onClick={onOpenPinyinChart}
+            className="cute-btn px-4 py-2.5 bg-[#DCFCE7] hover:bg-emerald-200 text-black font-extrabold text-xs sm:text-sm rounded-2xl flex items-center gap-2"
+          >
+            <span>Bảng Phát Âm Pinyin</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
       </div>
 
       {/* Levels List */}

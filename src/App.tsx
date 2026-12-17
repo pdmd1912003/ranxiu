@@ -7,6 +7,7 @@ import { LessonDetailView, LessonTabType } from './components/LessonDetailView';
 import { TeacherCreatorModal } from './components/TeacherCreatorModal';
 import { EditItemModal, EditModalTarget } from './components/EditItemModal';
 import { StrokeOrderModal } from './components/StrokeOrderModal';
+import { StrokeWorksheetPage } from './components/StrokeWorksheetPage';
 import { TeacherLoginScreen } from './components/TeacherLoginScreen';
 import { ChangePasswordModal } from './components/ChangePasswordModal';
 import { YctPortalApp } from './yct/YctPortalApp';
@@ -32,7 +33,7 @@ import { X, Cloud, RefreshCw } from 'lucide-react';
 const NAV_STATE_KEY = 'ranxiu_last_view_state';
 
 interface NavState {
-  view: 'curriculum' | 'pinyin-chart' | 'lesson-tree' | 'lesson';
+  view: 'curriculum' | 'pinyin-chart' | 'lesson-tree' | 'lesson' | 'stroke-worksheet';
   levelId: LevelId;
   lessonId?: string;
   tab?: LessonTabType;
@@ -102,8 +103,9 @@ export default function App() {
   );
   const [isSyncingManual, setIsSyncingManual] = useState<boolean>(false);
   const [currentView, setCurrentView] = useState<
-    'curriculum' | 'pinyin-chart' | 'lesson-tree' | 'lesson'
+    'curriculum' | 'pinyin-chart' | 'lesson-tree' | 'lesson' | 'stroke-worksheet'
   >(initialNav.view);
+  const [worksheetPreset, setWorksheetPreset] = useState<{ chars?: string; title?: string } | null>(null);
   const [activeLevelId, setActiveLevelId] = useState<LevelId>(initialNav.levelId);
   const [selectedLessonId, setSelectedLessonId] = useState<string | undefined>(
     initialNav.lessonId
@@ -215,6 +217,12 @@ export default function App() {
 
   const handleOpenPinyinChart = () => {
     setCurrentView('pinyin-chart');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenStrokeWorksheet = (preset?: { chars?: string; title?: string }) => {
+    setWorksheetPreset(preset || null);
+    setCurrentView('stroke-worksheet');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -365,6 +373,7 @@ export default function App() {
           onSelectLevel={handleSelectLevel}
           onOpenTeacherModal={() => handleOpenTeacherModal(activeLevelId)}
           onOpenPinyinChart={handleOpenPinyinChart}
+          onOpenStrokeWorksheet={() => handleOpenStrokeWorksheet()}
           onGoHome={handleGoHome}
           isSlideModeActive={isSlideModeActive}
           onToggleSlideMode={handleToggleSlideMode}
@@ -394,7 +403,17 @@ export default function App() {
             lessons={lessons}
             onSelectLevel={handleSelectLevel}
             onOpenPinyinChart={handleOpenPinyinChart}
+            onOpenStrokeWorksheet={() => handleOpenStrokeWorksheet()}
             onShowStroke={setStrokeChar}
+          />
+        )}
+
+        {currentView === 'stroke-worksheet' && (
+          <StrokeWorksheetPage
+            lessons={lessons}
+            initialChars={worksheetPreset?.chars}
+            initialTitle={worksheetPreset?.title}
+            onBack={handleGoHome}
           />
         )}
 
@@ -439,6 +458,9 @@ export default function App() {
             isSlideModeActive={isSlideModeActive}
             onToggleSlideMode={handleToggleSlideMode}
             onShowStroke={setStrokeChar}
+            onOpenStrokeWorksheet={(chars, title) =>
+              handleOpenStrokeWorksheet({ chars, title })
+            }
           />
         )}
       </main>

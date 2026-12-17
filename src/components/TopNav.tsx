@@ -1,13 +1,14 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Volume2, PlusCircle, Presentation, KeyRound, LogOut } from 'lucide-react';
+import { Volume2, PlusCircle, Presentation, KeyRound, LogOut, FileText } from 'lucide-react';
 import { LevelId } from '../types';
 
 interface TopNavProps {
-  currentView: 'curriculum' | 'pinyin-chart' | 'lesson-tree' | 'lesson';
+  currentView: 'curriculum' | 'pinyin-chart' | 'lesson-tree' | 'lesson' | 'stroke-worksheet';
   activeLevelId: LevelId;
   onSelectLevel: (lvl: LevelId) => void;
   onOpenTeacherModal: () => void;
   onOpenPinyinChart: () => void;
+  onOpenStrokeWorksheet: () => void;
   onGoHome: () => void;
   isSlideModeActive: boolean;
   onToggleSlideMode: () => void;
@@ -22,6 +23,7 @@ export const TopNav: React.FC<TopNavProps> = ({
   onSelectLevel,
   onOpenTeacherModal,
   onOpenPinyinChart,
+  onOpenStrokeWorksheet,
   onGoHome,
   isSlideModeActive,
   onToggleSlideMode,
@@ -75,10 +77,10 @@ export const TopNav: React.FC<TopNavProps> = ({
         </button>
 
         {/* Navigation links */}
-        <nav className="hidden md:flex items-center gap-1.5 text-xs font-bold text-zinc-700">
+        <nav className="hidden lg:flex items-center gap-1 text-xs font-bold text-zinc-700 shrink-0">
           <button
             onClick={onGoHome}
-            className={`px-2.5 py-1 rounded-xl transition-all ${
+            className={`px-2.5 py-1 rounded-xl transition-all whitespace-nowrap ${
               currentView === 'curriculum'
                 ? 'bg-[#DCFCE7] text-black border border-black'
                 : 'hover:bg-[#FAF6EE] text-zinc-700'
@@ -89,19 +91,19 @@ export const TopNav: React.FC<TopNavProps> = ({
 
           <button
             onClick={onOpenPinyinChart}
-            className={`flex items-center gap-1 px-2.5 py-1 rounded-xl transition-all ${
+            className={`flex items-center gap-1 px-2.5 py-1 rounded-xl transition-all whitespace-nowrap ${
               currentView === 'pinyin-chart'
                 ? 'bg-[#DCFCE7] text-black border border-black'
                 : 'hover:bg-[#FAF6EE] text-zinc-700'
             }`}
           >
-            <Volume2 className="w-3.5 h-3.5" />
-            <span>Bảng Pinyin</span>
+            <Volume2 className="w-3.5 h-3.5 shrink-0" />
+            <span>Pinyin</span>
           </button>
 
           <button
             onClick={() => onSelectLevel('hsk1')}
-            className={`px-2.5 py-1 rounded-xl transition-all ${
+            className={`px-2.5 py-1 rounded-xl transition-all whitespace-nowrap ${
               (currentView === 'lesson-tree' || currentView === 'lesson') && activeLevelId === 'hsk1'
                 ? 'bg-[#DCFCE7] text-black border border-black'
                 : 'hover:bg-[#FAF6EE] text-zinc-700'
@@ -112,7 +114,7 @@ export const TopNav: React.FC<TopNavProps> = ({
 
           <button
             onClick={() => onSelectLevel('hsk2')}
-            className={`px-2.5 py-1 rounded-xl transition-all ${
+            className={`px-2.5 py-1 rounded-xl transition-all whitespace-nowrap ${
               (currentView === 'lesson-tree' || currentView === 'lesson') && activeLevelId === 'hsk2'
                 ? 'bg-[#DCFCE7] text-black border border-black'
                 : 'hover:bg-[#FAF6EE] text-zinc-700'
@@ -123,13 +125,25 @@ export const TopNav: React.FC<TopNavProps> = ({
 
           <button
             onClick={() => onSelectLevel('hsk3')}
-            className={`px-2.5 py-1 rounded-xl transition-all ${
+            className={`px-2.5 py-1 rounded-xl transition-all whitespace-nowrap ${
               (currentView === 'lesson-tree' || currentView === 'lesson') && activeLevelId === 'hsk3'
                 ? 'bg-[#DCFCE7] text-black border border-black'
                 : 'hover:bg-[#FAF6EE] text-zinc-700'
             }`}
           >
-            HSK 3 - 6
+            HSK 3-6
+          </button>
+
+          <button
+            onClick={onOpenStrokeWorksheet}
+            className={`flex items-center gap-1 px-2.5 py-1.5 rounded-xl transition-all whitespace-nowrap ${
+              currentView === 'stroke-worksheet'
+                ? 'bg-[#FCE7F3] text-black border border-black shadow-[1.5px_1.5px_0px_#000]'
+                : 'hover:bg-[#FAF6EE] text-zinc-700'
+            }`}
+          >
+            <FileText className="w-3.5 h-3.5 shrink-0" />
+            <span>Tạo File Viết</span>
           </button>
         </nav>
 
