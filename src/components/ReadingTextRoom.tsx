@@ -493,7 +493,7 @@ export const ReadingTextRoom: React.FC<ReadingTextRoomProps> = ({
                 }}
                 className={`cute-btn px-4 py-2 text-xs font-black rounded-xl transition-all whitespace-nowrap flex items-center gap-1.5 border-2 border-black ${
                   selectedTextIndex === idx
-                    ? 'bg-[#DCFCE7] text-black shadow-[2px_2px_0px_#000]'
+                    ? 'bg-[#DCFCE7] text-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]'
                     : 'bg-white text-zinc-800 hover:bg-[#FAF6EE]'
                 }`}
               >
@@ -631,7 +631,7 @@ export const ReadingTextRoom: React.FC<ReadingTextRoomProps> = ({
               )}
 
               {/* Speed Rate */}
-              <div className="flex items-center gap-1 bg-white border-2 border-black px-2 py-1 rounded-xl text-zinc-800 shadow-[2px_2px_0px_#000]">
+              <div className="flex items-center gap-1 bg-white border-2 border-black px-2 py-1 rounded-xl text-zinc-800 shadow-[1px_1px_0px_rgba(0,0,0,0.85)]">
                 <span className="text-[11px] text-zinc-500 font-bold">Tốc độ:</span>
                 <button
                   onClick={() => setSpeechRate(0.75)}
@@ -655,7 +655,7 @@ export const ReadingTextRoom: React.FC<ReadingTextRoomProps> = ({
 
           {/* Full-width Context Banner */}
           {currentText.summary && (
-            <div className="w-full text-xs sm:text-sm text-zinc-700 font-medium bg-[#FAF6EE] border-2 border-black/15 rounded-2xl px-4 py-3 leading-relaxed">
+            <div className="w-full text-xs sm:text-sm text-zinc-700 font-medium bg-[#FAF6EE] border-2 border-black/15 rounded-lg px-4 py-3 leading-relaxed">
               <span className="font-black text-black mr-1.5">Bối cảnh:</span>
               {currentText.summary}
             </div>
@@ -664,7 +664,7 @@ export const ReadingTextRoom: React.FC<ReadingTextRoomProps> = ({
 
         {/* Toast notification when audio is updated */}
         {mediaSavedToast && (
-          <div className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#DCFCE7] border-2 border-black text-black text-xs font-black shadow-[2px_2px_0px_#000]">
+          <div className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#DCFCE7] border-2 border-black text-black text-xs font-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]">
             {isUploadingAudio ? (
               <Loader2 className="w-4 h-4 animate-spin shrink-0" />
             ) : (
@@ -676,7 +676,7 @@ export const ReadingTextRoom: React.FC<ReadingTextRoomProps> = ({
 
         {/* Dedicated Custom Media Player Bar (Active when teacher audio is attached) */}
         {hasCustomAudio && (
-          <div className="p-4 rounded-2xl bg-[#DCFCE7]/60 border-2 border-black shadow-[3px_3px_0px_#000] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="p-4 rounded-lg bg-[#DCFCE7]/60 border-2 border-black shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.85)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <button
                 onClick={handlePlayAll}
@@ -742,7 +742,7 @@ export const ReadingTextRoom: React.FC<ReadingTextRoomProps> = ({
 
         {/* Inline Teacher / User Media Attachment Drawer */}
         {isMediaPanelOpen && onUpdateTextAudio && (
-          <div className="p-5 rounded-2xl bg-[#FAF6EE] border-2 border-black shadow-[4px_4px_0px_#000] space-y-4">
+          <div className="p-5 rounded-lg bg-[#FAF6EE] border-2 border-black shadow-[2px_2px_0px_rgba(0,0,0,0.85)] space-y-4">
             <div className="flex items-center justify-between">
               <h4 className="text-sm font-black text-black flex items-center gap-2">
                 <Headphones className="w-4 h-4" />
@@ -848,9 +848,9 @@ export const ReadingTextRoom: React.FC<ReadingTextRoomProps> = ({
                   sentenceRefs.current[index] = el;
                 }}
                 onClick={() => handlePlaySentence(sentence, index)}
-                className={`scroll-mt-28 cursor-pointer rounded-2xl p-4 sm:p-5 border-2 transition-all duration-300 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+                className={`scroll-mt-28 cursor-pointer rounded-lg p-4 sm:p-5 border-2 transition-all duration-300 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
                   isActive
-                    ? 'bg-[#DCFCE7] border-black shadow-[6px_6px_0px_#000] ring-2 ring-emerald-500 scale-[1.01]'
+                    ? 'bg-[#DCFCE7] border-black shadow-[3px_3px_0px_rgba(0,0,0,0.85)] ring-2 ring-emerald-500 scale-[1.01]'
                     : 'bg-white hover:bg-[#FAF6EE] border-black/20 hover:border-black'
                 }`}
               >

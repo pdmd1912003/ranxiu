@@ -399,7 +399,7 @@ export const GrammarSectionView: React.FC<GrammarSectionViewProps> = ({
       {/* Thanh công cụ Ngữ Pháp: Bật/Tắt Pinyin, Bật/Tắt Nghĩa & Chú thích màu cấu trúc */}
       <div className="cute-card p-4 sm:p-5 bg-white flex flex-col md:flex-row md:items-center justify-between gap-4 sticky top-2 z-20">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="text-sm sm:text-base font-black px-3.5 py-1.5 rounded-xl bg-[#DCFCE7] border-2 border-black text-black shadow-[2px_2px_0px_#000]">
+          <span className="text-sm sm:text-base font-black px-3.5 py-1.5 rounded-xl bg-[#DCFCE7] border-2 border-black text-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]">
             Ngữ pháp trọng tâm · {grammarList.length} chủ điểm
           </span>
           {lessonTitle && (
@@ -424,7 +424,7 @@ export const GrammarSectionView: React.FC<GrammarSectionViewProps> = ({
             onClick={() => setShowPinyin((prev) => !prev)}
             className={`cute-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-black border-2 border-black transition-all ${
               showPinyin
-                ? 'bg-[#DCFCE7] text-black shadow-[2px_2px_0px_#000]'
+                ? 'bg-[#DCFCE7] text-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]'
                 : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200'
             }`}
             title="Bật hoặc tắt hiển thị Pinyin trong toàn bộ tab Ngữ pháp"
@@ -447,7 +447,7 @@ export const GrammarSectionView: React.FC<GrammarSectionViewProps> = ({
             onClick={() => setShowMeaning((prev) => !prev)}
             className={`cute-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-black border-2 border-black transition-all ${
               showMeaning
-                ? 'bg-[#FCE7F3] text-black shadow-[2px_2px_0px_#000]'
+                ? 'bg-[#FCE7F3] text-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]'
                 : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200'
             }`}
             title="Bật hoặc tắt hiển thị nghĩa tiếng Việt của câu ví dụ"
@@ -484,7 +484,7 @@ export const GrammarSectionView: React.FC<GrammarSectionViewProps> = ({
               <div className="flex flex-wrap items-start justify-between gap-4 border-b-2 border-black/10 pb-5">
                 <div className="space-y-2 max-w-4xl">
                   <div className="inline-flex items-center gap-2">
-                    <span className="text-xs sm:text-sm font-black px-3 py-1 rounded-lg bg-[#DCFCE7] border-2 border-black text-black shadow-[2px_2px_0px_#000]">
+                    <span className="text-xs sm:text-sm font-black px-3 py-1 rounded-lg bg-[#DCFCE7] border-2 border-black text-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]">
                       Điểm ngữ pháp {idx + 1}
                     </span>
                   </div>
@@ -496,7 +496,7 @@ export const GrammarSectionView: React.FC<GrammarSectionViewProps> = ({
 
               {/* Phần Mô tả (Description) + Nút hình cây bút để sửa */}
               {!isEditing ? (
-                <div className="bg-[#FAF6EE] border-2 border-black/20 rounded-2xl p-4 sm:p-6 flex items-start justify-between gap-4">
+                <div className="bg-[#FAF6EE] border-2 border-black/20 rounded-lg p-4 sm:p-6 flex items-start justify-between gap-4">
                   <div className="space-y-1.5 flex-1">
                     <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-zinc-500">
                       <Sparkles className="w-3.5 h-3.5 text-amber-600" />
@@ -510,7 +510,7 @@ export const GrammarSectionView: React.FC<GrammarSectionViewProps> = ({
                   <button
                     type="button"
                     onClick={() => handleStartEdit(idx, note)}
-                    className="cute-btn shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-[#FCE7F3] text-black border-2 border-black text-xs sm:text-sm font-black shadow-[2px_2px_0px_#000]"
+                    className="cute-btn shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-[#FCE7F3] text-black border-2 border-black text-xs sm:text-sm font-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]"
                     title="Chỉnh sửa giải thích, cấu trúc và câu ví dụ của điểm ngữ pháp này"
                   >
                     <Pencil className="w-4 h-4" />
@@ -519,7 +519,7 @@ export const GrammarSectionView: React.FC<GrammarSectionViewProps> = ({
                 </div>
               ) : (
                 /* Khung Chỉnh Sửa Điểm Ngữ Pháp khi bấm nút cây bút */
-                <div className="bg-[#FAF6EE] border-2 border-black rounded-3xl p-5 sm:p-6 space-y-5 shadow-[4px_4px_0px_#000]">
+                <div className="bg-[#FAF6EE] border-2 border-black rounded-xl p-5 sm:p-6 space-y-5 shadow-[2px_2px_0px_rgba(0,0,0,0.85)]">
                   <div className="flex items-center justify-between border-b-2 border-black/15 pb-3">
                     <div className="flex items-center gap-2">
                       <Pencil className="w-5 h-5 text-black" />
@@ -612,7 +612,7 @@ export const GrammarSectionView: React.FC<GrammarSectionViewProps> = ({
                         {(draftNote.examples || []).map((ex, exIdx) => (
                           <div
                             key={exIdx}
-                            className="p-3 bg-white rounded-2xl border-2 border-black grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center"
+                            className="p-3 bg-white rounded-lg border-2 border-black grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center"
                           >
                             <div className="sm:col-span-4">
                               <input
@@ -678,7 +678,7 @@ export const GrammarSectionView: React.FC<GrammarSectionViewProps> = ({
                     <button
                       type="button"
                       onClick={() => handleSaveEdit(idx)}
-                      className="cute-btn inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#DCFCE7] hover:bg-emerald-200 text-black border-2 border-black text-xs sm:text-sm font-black shadow-[2px_2px_0px_#000]"
+                      className="cute-btn inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#DCFCE7] hover:bg-emerald-200 text-black border-2 border-black text-xs sm:text-sm font-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]"
                     >
                       <Check className="w-4 h-4" />
                       <span>Lưu thay đổi</span>
@@ -732,7 +732,7 @@ export const GrammarSectionView: React.FC<GrammarSectionViewProps> = ({
                       return (
                         <div
                           key={eIdx}
-                          className="group relative rounded-3xl bg-[#FAF6EE]/70 hover:bg-[#FAF6EE] border-2 border-black/15 hover:border-black transition-all px-5 sm:px-8 py-5 sm:py-6 flex flex-col items-center text-center gap-2.5"
+                          className="group relative rounded-xl bg-[#FAF6EE]/70 hover:bg-[#FAF6EE] border-2 border-black/15 hover:border-black transition-all px-5 sm:px-8 py-5 sm:py-6 flex flex-col items-center text-center gap-2.5"
                         >
                           {/* Dòng chữ Hán cỡ lớn phân tách màu Xanh dương - Đỏ - Xanh lá */}
                           <div className="flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-7 gap-y-2">
@@ -750,7 +750,7 @@ export const GrammarSectionView: React.FC<GrammarSectionViewProps> = ({
                             <button
                               type="button"
                               onClick={() => playChineseAudio(cleanAudioText)}
-                              className="cute-btn p-2.5 sm:p-3 bg-[#FCE7F3] hover:bg-pink-200 rounded-2xl text-black border-2 border-black shrink-0 shadow-[2px_2px_0px_#000] ml-1"
+                              className="cute-btn p-2.5 sm:p-3 bg-[#FCE7F3] hover:bg-pink-200 rounded-lg text-black border-2 border-black shrink-0 shadow-[1px_1px_0px_rgba(0,0,0,0.85)] ml-1"
                               title="Nghe phát âm câu ví dụ"
                             >
                               <Volume2 className="w-5 h-5 sm:w-6 sm:h-6" />

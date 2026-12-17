@@ -328,7 +328,7 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
         <div className="flex items-center gap-3">
           <button
             onClick={onBack}
-            className="w-10 h-10 rounded-2xl border-2 border-black bg-white hover:bg-[#FAF6EE] flex items-center justify-center shadow-[2px_2px_0px_#000] active:translate-x-0.5 active:translate-y-0.5 transition-all shrink-0"
+            className="w-10 h-10 rounded-lg border-2 border-black bg-white hover:bg-[#FAF6EE] flex items-center justify-center shadow-[1px_1px_0px_rgba(0,0,0,0.85)] active:translate-x-0.5 active:translate-y-0.5 transition-all shrink-0"
             title="Quay lại lộ trình bài học"
           >
             <ArrowLeft className="w-5 h-5 text-black" />
@@ -369,7 +369,7 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
 
           <button
             onClick={onToggleSlideMode}
-            className="cute-btn px-4 py-2 bg-black hover:bg-zinc-800 text-white font-extrabold text-xs rounded-xl flex items-center gap-1.5 shadow-[2px_2px_0px_#000]"
+            className="cute-btn px-4 py-2 bg-black hover:bg-zinc-800 text-white font-extrabold text-xs rounded-xl flex items-center gap-1.5 shadow-[1px_1px_0px_rgba(0,0,0,0.85)]"
           >
             <Presentation className="w-4 h-4" />
             <span>Trình Chiếu Slide</span>
@@ -386,7 +386,7 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
               onClick={() => handleSelectLesson(les)}
               className={`px-3 py-1.5 rounded-xl text-xs font-black border-2 border-black whitespace-nowrap transition-all ${
                 selectedLessonIndex === idx
-                  ? 'bg-[#DCFCE7] text-black shadow-[2px_2px_0px_#000]'
+                  ? 'bg-[#DCFCE7] text-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]'
                   : 'bg-white text-zinc-700 hover:bg-[#FAF6EE]'
               }`}
               title={les.titleVi}
@@ -398,7 +398,7 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
       )}
 
       {/* Lesson Navigation Tabs */}
-      <div className="flex items-center gap-1.5 p-1.5 bg-white border-2 border-black rounded-2xl shadow-[3px_3px_0px_#000] overflow-x-auto">
+      <div className="flex items-center gap-1.5 p-1.5 bg-white border-2 border-black rounded-lg shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.85)] overflow-x-auto">
         <button
           onClick={() => handleSwitchTab('vocab-list')}
           className={`flex-1 py-2 px-3 text-xs font-black rounded-xl transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
@@ -522,7 +522,7 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
               </div>
 
               <div className="flex items-center gap-2 self-start sm:self-auto">
-                <span className="text-xs font-black text-black px-3 py-1 rounded-xl bg-[#DCFCE7] border-2 border-black shadow-[2px_2px_0px_#000] shrink-0">
+                <span className="text-xs font-black text-black px-3 py-1 rounded-xl bg-[#DCFCE7] border-2 border-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)] shrink-0">
                   Tổng {currentLesson.flashcards.length} từ
                 </span>
               </div>
@@ -535,7 +535,7 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
                   onClick={() => setSelectedVocabTextId('all')}
                   className={`cute-btn px-3.5 py-1.5 text-xs font-black rounded-xl transition-all whitespace-nowrap border-2 border-black ${
                     selectedVocabTextId === 'all'
-                      ? 'bg-[#DCFCE7] text-black shadow-[2px_2px_0px_#000]'
+                      ? 'bg-[#DCFCE7] text-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]'
                       : 'bg-[#FAF6EE] text-zinc-700 hover:bg-white'
                   }`}
                 >
@@ -550,7 +550,7 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
                       onClick={() => setSelectedVocabTextId(group.id)}
                       className={`cute-btn px-3 py-1.5 text-xs font-black rounded-xl transition-all whitespace-nowrap flex items-center gap-1.5 border-2 border-black ${
                         isSelected
-                          ? 'bg-[#FCE7F3] text-black shadow-[2px_2px_0px_#000]'
+                          ? 'bg-[#FCE7F3] text-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]'
                           : 'bg-[#FAF6EE] text-zinc-700 hover:bg-white'
                       }`}
                     >
@@ -842,7 +842,7 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
                   <span>Tạo file in thứ tự nét (A4)</span>
                 </button>
               )}
-              <span className="text-xs font-black px-3 py-1 rounded-xl bg-[#DCFCE7] border-2 border-black shadow-[2px_2px_0px_#000]">
+              <span className="text-xs font-black px-3 py-1 rounded-xl bg-[#DCFCE7] border-2 border-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]">
                 {lessonCharacters.length} chữ
               </span>
             </div>
@@ -855,7 +855,7 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
                 onClick={() => onShowStroke && onShowStroke(item.char)}
                 className="cute-card p-3.5 flex flex-col items-center text-center gap-1.5 hover:bg-[#FAF6EE] transition-all group"
               >
-                <div className="w-16 h-16 rounded-2xl border-2 border-black bg-white flex items-center justify-center relative overflow-hidden shadow-[2px_2px_0px_#000] group-hover:bg-[#DCFCE7]">
+                <div className="w-16 h-16 rounded-lg border-2 border-black bg-white flex items-center justify-center relative overflow-hidden shadow-[1px_1px_0px_rgba(0,0,0,0.85)] group-hover:bg-[#DCFCE7]">
                   <span className="font-hanzi text-4xl text-black">{item.char}</span>
                 </div>
                 <span className="font-mono text-xs font-bold text-emerald-800 line-clamp-1">

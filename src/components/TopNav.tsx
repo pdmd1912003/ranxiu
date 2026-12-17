@@ -63,7 +63,7 @@ export const TopNav: React.FC<TopNavProps> = ({
           onClick={onGoHome}
           className="flex items-center gap-2 text-left group focus:outline-none"
         >
-          <div className="w-8 h-8 rounded-xl bg-[#DCFCE7] border-2 border-black flex items-center justify-center font-hanzi text-base text-black shadow-[2px_2px_0px_#000] transition-transform">
+          <div className="w-8 h-8 rounded-xl bg-[#DCFCE7] border-2 border-black flex items-center justify-center font-hanzi text-base text-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)] transition-transform">
             染
           </div>
           <div className="flex items-center gap-1.5">

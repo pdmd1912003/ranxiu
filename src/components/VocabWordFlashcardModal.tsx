@@ -137,7 +137,7 @@ export const VocabWordFlashcardModal: React.FC<VocabWordFlashcardModalProps> = (
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-3xl border-2 border-black shadow-[8px_8px_0px_#000] p-6 sm:p-7 flex flex-col items-center gap-5 w-full max-w-md select-none relative animate-in zoom-in-95 duration-150"
+        className="bg-white rounded-xl border-2 border-black shadow-[3px_3px_0px_rgba(0,0,0,0.85)] p-6 sm:p-7 flex flex-col items-center gap-5 w-full max-w-md select-none relative animate-in zoom-in-95 duration-150"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Header */}
@@ -172,7 +172,7 @@ export const VocabWordFlashcardModal: React.FC<VocabWordFlashcardModalProps> = (
         {/* Chữ Hán: Chạy cùng lúc tất cả các chữ trên các ô mễ tự Tianzige */}
         <div className="relative w-full flex items-center justify-center py-2">
           {isLoading && (
-            <div className="absolute inset-0 flex items-center justify-center bg-white/70 z-10 rounded-2xl">
+            <div className="absolute inset-0 flex items-center justify-center bg-white/70 z-10 rounded-lg">
               <div className="w-7 h-7 border-3 border-zinc-200 border-t-black rounded-full animate-spin" />
             </div>
           )}
@@ -181,7 +181,7 @@ export const VocabWordFlashcardModal: React.FC<VocabWordFlashcardModalProps> = (
             {cjkChars.map((char, idx) => (
               <div
                 key={`${char}-${idx}`}
-                className="relative border-2 border-black rounded-2xl overflow-hidden bg-white shadow-[3px_3px_0px_#000]"
+                className="relative border-2 border-black rounded-lg overflow-hidden bg-white shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.85)]"
                 style={{ width: boxSize.w, height: boxSize.h }}
               >
                 {/* Lưới ô mễ tự (Tianzige Grid Lines) */}
@@ -240,13 +240,13 @@ export const VocabWordFlashcardModal: React.FC<VocabWordFlashcardModalProps> = (
 
         {/* Pinyin */}
         <div className="text-center">
-          <div className="inline-block text-xl sm:text-2xl font-mono font-black text-emerald-950 bg-[#DCFCE7] border-2 border-black px-4 py-1.5 rounded-2xl shadow-[2px_2px_0px_#000]">
+          <div className="inline-block text-xl sm:text-2xl font-mono font-black text-emerald-950 bg-[#DCFCE7] border-2 border-black px-4 py-1.5 rounded-lg shadow-[1px_1px_0px_rgba(0,0,0,0.85)]">
             {card.pinyin}
           </div>
         </div>
 
         {/* Nghĩa Tiếng Việt */}
-        <div className="text-center w-full px-4 py-2 bg-[#FAF6EE] rounded-2xl border-2 border-black/15">
+        <div className="text-center w-full px-4 py-2 bg-[#FAF6EE] rounded-lg border-2 border-black/15">
           <span className="text-[11px] font-black uppercase tracking-wider text-zinc-400 block mb-0.5">
             Nghĩa tiếng Việt
           </span>
@@ -259,14 +259,14 @@ export const VocabWordFlashcardModal: React.FC<VocabWordFlashcardModalProps> = (
         <div className="flex items-center gap-2 w-full pt-1">
           <button
             onClick={handleReplayAll}
-            className="cute-btn flex-1 py-2.5 bg-[#FAF6EE] hover:bg-zinc-100 text-black rounded-2xl text-xs font-black border-2 border-black flex items-center justify-center gap-1.5 shadow-[2px_2px_0px_#000]"
+            className="cute-btn flex-1 py-2.5 bg-[#FAF6EE] hover:bg-zinc-100 text-black rounded-lg text-xs font-black border-2 border-black flex items-center justify-center gap-1.5 shadow-[1px_1px_0px_rgba(0,0,0,0.85)]"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Phát lại nét viết</span>
           </button>
           <button
             onClick={handlePlayAudio}
-            className="cute-btn flex-1 py-2.5 bg-[#DCFCE7] hover:bg-emerald-200 text-black rounded-2xl text-xs font-black border-2 border-black flex items-center justify-center gap-1.5 shadow-[2px_2px_0px_#000]"
+            className="cute-btn flex-1 py-2.5 bg-[#DCFCE7] hover:bg-emerald-200 text-black rounded-lg text-xs font-black border-2 border-black flex items-center justify-center gap-1.5 shadow-[1px_1px_0px_rgba(0,0,0,0.85)]"
           >
             <Volume2 className="w-3.5 h-3.5" />
             <span>Nghe phát âm</span>

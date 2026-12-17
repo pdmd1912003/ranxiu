@@ -49,34 +49,34 @@
   transform: rotateY(180deg);
 }
 
-/* Cute Neubrutalism shadows & buttons */
+/* Cute Neubrutalism shadows & buttons (refined, comfortable visual weight) */
 .cute-card {
   background-color: #ffffff;
-  border: 2px solid #000000;
-  border-radius: 1.25rem;
-  box-shadow: 4px 4px 0px #000000;
+  border: 1.5px solid #18181b;
+  border-radius: 0.75rem;
+  box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.85);
   transition: all 0.15s ease-in-out;
 }
 
 .cute-card:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 5px 5px 0px #000000;
+  transform: translate(-0.5px, -0.5px);
+  box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.88);
 }
 
 .cute-btn {
-  border: 2px solid #000000;
-  box-shadow: 3px 3px 0px #000000;
+  border: 1.5px solid #18181b;
+  box-shadow: 1.5px 1.5px 0px rgba(0, 0, 0, 0.85);
   transition: all 0.12s ease-in-out;
 }
 
 .cute-btn:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0px #000000;
+  transform: translate(-0.5px, -0.5px);
+  box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.9);
 }
 
 .cute-btn:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0px #000000;
+  transform: translate(1px, 1px);
+  box-shadow: 0.5px 0.5px 0px rgba(0, 0, 0, 0.85);
 }
 
 /* Custom scrollbars */

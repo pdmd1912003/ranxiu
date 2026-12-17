@@ -246,7 +246,7 @@ export const ComprehensiveExercisesView: React.FC<ComprehensiveExercisesViewProp
       {/* Top Action Bar */}
       <div className="cute-card p-4 sm:p-5 bg-white flex flex-col md:flex-row md:items-center justify-between gap-4 sticky top-2 z-20">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="text-sm sm:text-base font-black px-3.5 py-1.5 rounded-xl bg-[#DCFCE7] border-2 border-black text-black shadow-[2px_2px_0px_#000]">
+          <span className="text-sm sm:text-base font-black px-3.5 py-1.5 rounded-xl bg-[#DCFCE7] border-2 border-black text-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]">
             Bài tập tổng hợp · 综合练习 ({totalQuestionCount} câu)
           </span>
           {lessonTitle && (
@@ -263,7 +263,7 @@ export const ComprehensiveExercisesView: React.FC<ComprehensiveExercisesViewProp
             onClick={() => setShowPinyin((prev) => !prev)}
             className={`cute-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-black border-2 border-black transition-all ${
               showPinyin
-                ? 'bg-[#DCFCE7] text-black shadow-[2px_2px_0px_#000]'
+                ? 'bg-[#DCFCE7] text-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]'
                 : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200'
             }`}
             title="Bật/Tắt phiên âm Pinyin"
@@ -286,7 +286,7 @@ export const ComprehensiveExercisesView: React.FC<ComprehensiveExercisesViewProp
             onClick={() => setShowMeaning((prev) => !prev)}
             className={`cute-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-black border-2 border-black transition-all ${
               showMeaning
-                ? 'bg-[#FCE7F3] text-black shadow-[2px_2px_0px_#000]'
+                ? 'bg-[#FCE7F3] text-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]'
                 : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200'
             }`}
             title="Bật/Tắt dịch nghĩa tiếng Việt"
@@ -307,7 +307,7 @@ export const ComprehensiveExercisesView: React.FC<ComprehensiveExercisesViewProp
           <button
             type="button"
             onClick={handleToggleRevealAll}
-            className="cute-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-black border-2 border-black bg-white hover:bg-amber-50 shadow-[2px_2px_0px_#000]"
+            className="cute-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-black border-2 border-black bg-white hover:bg-amber-50 shadow-[1px_1px_0px_rgba(0,0,0,0.85)]"
             title="Hiện hoặc ẩn tất cả đáp án"
           >
             <Sparkles className="w-3.5 h-3.5 text-amber-600" />
@@ -319,8 +319,8 @@ export const ComprehensiveExercisesView: React.FC<ComprehensiveExercisesViewProp
             onClick={() => setIsTeacherEditMode((prev) => !prev)}
             className={`cute-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-black border-2 border-black transition-all ${
               isTeacherEditMode
-                ? 'bg-[#FEF08A] text-black shadow-[3px_3px_0px_#000]'
-                : 'bg-white hover:bg-yellow-50 text-black shadow-[2px_2px_0px_#000]'
+                ? 'bg-[#FEF08A] text-black shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.85)]'
+                : 'bg-white hover:bg-yellow-50 text-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]'
             }`}
             title="Bật chế độ sửa để Thêm, Sửa hoặc Xoá câu bài tập"
           >
@@ -332,7 +332,7 @@ export const ComprehensiveExercisesView: React.FC<ComprehensiveExercisesViewProp
 
       {/* Notice bar when in Teacher Edit Mode */}
       {isTeacherEditMode && (
-        <div className="bg-[#FEF08A] border-2 border-black rounded-2xl p-3.5 flex items-center justify-between gap-3 text-xs sm:text-sm font-bold text-black shadow-[2px_2px_0px_#000]">
+        <div className="bg-[#FEF08A] border-2 border-black rounded-lg p-3.5 flex items-center justify-between gap-3 text-xs sm:text-sm font-bold text-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]">
           <div className="flex items-center gap-2">
             <FileEdit className="w-4 h-4 text-black shrink-0" />
             <span>
@@ -369,7 +369,7 @@ export const ComprehensiveExercisesView: React.FC<ComprehensiveExercisesViewProp
               onUpdateExercises?.(levelId, lessonId, [defaultSec]);
               setIsTeacherEditMode(true);
             }}
-            className="cute-btn px-4 py-2 bg-[#DCFCE7] text-black border-2 border-black rounded-xl font-black text-xs sm:text-sm inline-flex items-center gap-2 shadow-[2px_2px_0px_#000]"
+            className="cute-btn px-4 py-2 bg-[#DCFCE7] text-black border-2 border-black rounded-xl font-black text-xs sm:text-sm inline-flex items-center gap-2 shadow-[1px_1px_0px_rgba(0,0,0,0.85)]"
           >
             <Plus className="w-4 h-4" />
             <span>+ Tạo phần bài tập tổng hợp</span>
@@ -403,7 +403,7 @@ export const ComprehensiveExercisesView: React.FC<ComprehensiveExercisesViewProp
                       <button
                         type="button"
                         onClick={() => handleStartEditWordBank(section)}
-                        className="cute-btn px-3 py-1.5 rounded-xl bg-white hover:bg-[#FAF6EE] text-black border-2 border-black text-xs font-black shadow-[2px_2px_0px_#000]"
+                        className="cute-btn px-3 py-1.5 rounded-xl bg-white hover:bg-[#FAF6EE] text-black border-2 border-black text-xs font-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]"
                         title="Chỉnh sửa bảng từ cho sẵn (Word Bank)"
                       >
                         <Pencil className="w-3.5 h-3.5 inline mr-1" />
@@ -413,7 +413,7 @@ export const ComprehensiveExercisesView: React.FC<ComprehensiveExercisesViewProp
                       <button
                         type="button"
                         onClick={() => handleStartAddQuestion(section.id)}
-                        className="cute-btn px-3 py-1.5 rounded-xl bg-[#DCFCE7] hover:bg-emerald-200 text-black border-2 border-black text-xs font-black shadow-[2px_2px_0px_#000]"
+                        className="cute-btn px-3 py-1.5 rounded-xl bg-[#DCFCE7] hover:bg-emerald-200 text-black border-2 border-black text-xs font-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]"
                       >
                         <Plus className="w-3.5 h-3.5 inline mr-1" />
                         <span>Thêm câu bài tập</span>
@@ -424,7 +424,7 @@ export const ComprehensiveExercisesView: React.FC<ComprehensiveExercisesViewProp
 
                 {/* Word Bank Form (When Teacher is editing word bank) */}
                 {isEditingWordBank ? (
-                  <div className="bg-[#FAF6EE] border-2 border-black rounded-2xl p-4 sm:p-5 space-y-4 shadow-[3px_3px_0px_#000]">
+                  <div className="bg-[#FAF6EE] border-2 border-black rounded-lg p-4 sm:p-5 space-y-4 shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.85)]">
                     <div className="flex items-center justify-between border-b border-black/20 pb-2">
                       <h4 className="text-sm font-black text-black">
                         Chỉnh sửa Bảng từ cho sẵn (Word Bank)
@@ -488,7 +488,7 @@ export const ComprehensiveExercisesView: React.FC<ComprehensiveExercisesViewProp
                       <button
                         type="button"
                         onClick={() => handleSaveWordBank(secIdx)}
-                        className="cute-btn px-4 py-1.5 bg-[#DCFCE7] border-2 border-black rounded-xl text-xs font-black shadow-[2px_2px_0px_#000]"
+                        className="cute-btn px-4 py-1.5 bg-[#DCFCE7] border-2 border-black rounded-xl text-xs font-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]"
                       >
                         Lưu bảng từ
                       </button>
@@ -498,7 +498,7 @@ export const ComprehensiveExercisesView: React.FC<ComprehensiveExercisesViewProp
                   /* Word Bank Display (Bảng từ cho sẵn A, B, C, D, E) */
                   section.wordBank &&
                   section.wordBank.length > 0 && (
-                    <div className="bg-[#FAF6EE] border-2 border-black rounded-2xl p-4 sm:p-5 shadow-[3px_3px_0px_#000]">
+                    <div className="bg-[#FAF6EE] border-2 border-black rounded-lg p-4 sm:p-5 shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.85)]">
                       <div className="text-xs font-black uppercase tracking-wider text-zinc-500 mb-3 flex items-center gap-1.5">
                         <Sparkles className="w-3.5 h-3.5 text-amber-600" />
                         <span>Bảng từ lựa chọn (Bấm vào từ để nghe phát âm):</span>
@@ -509,7 +509,7 @@ export const ComprehensiveExercisesView: React.FC<ComprehensiveExercisesViewProp
                             key={opt.key || oIdx}
                             type="button"
                             onClick={() => playChineseAudio(opt.text)}
-                            className="group px-4 py-2 bg-white hover:bg-[#DCFCE7] rounded-xl border-2 border-black shadow-[2px_2px_0px_#000] active:translate-x-0.5 active:translate-y-0.5 transition-all flex items-center gap-2"
+                            className="group px-4 py-2 bg-white hover:bg-[#DCFCE7] rounded-xl border-2 border-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)] active:translate-x-0.5 active:translate-y-0.5 transition-all flex items-center gap-2"
                             title={`Phát âm: ${opt.text}`}
                           >
                             <span className="font-mono font-black text-sm text-pink-600 bg-pink-50 px-2 py-0.5 rounded-lg border border-pink-300">
@@ -533,7 +533,7 @@ export const ComprehensiveExercisesView: React.FC<ComprehensiveExercisesViewProp
 
                 {/* Form Thêm Câu Bài Tập Mới */}
                 {addingToSectionId === section.id && (
-                  <div className="bg-[#DCFCE7]/40 border-2 border-black rounded-3xl p-5 sm:p-6 space-y-4 shadow-[3px_3px_0px_#000]">
+                  <div className="bg-[#DCFCE7]/40 border-2 border-black rounded-xl p-5 sm:p-6 space-y-4 shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.85)]">
                     <div className="flex items-center justify-between border-b-2 border-black/15 pb-2">
                       <h4 className="text-base font-black text-black flex items-center gap-2">
                         <Plus className="w-5 h-5 text-emerald-800" />
@@ -655,7 +655,7 @@ export const ComprehensiveExercisesView: React.FC<ComprehensiveExercisesViewProp
                       <button
                         type="button"
                         onClick={() => handleSaveNewQuestion(secIdx)}
-                        className="cute-btn px-5 py-1.5 bg-[#DCFCE7] hover:bg-emerald-200 border-2 border-black rounded-xl text-xs font-black shadow-[2px_2px_0px_#000]"
+                        className="cute-btn px-5 py-1.5 bg-[#DCFCE7] hover:bg-emerald-200 border-2 border-black rounded-xl text-xs font-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]"
                       >
                         + Lưu câu hỏi
                       </button>
@@ -675,7 +675,7 @@ export const ComprehensiveExercisesView: React.FC<ComprehensiveExercisesViewProp
                       return (
                         <div
                           key={q.id || qIdx}
-                          className="bg-[#FEF08A]/30 border-2 border-black rounded-3xl p-5 space-y-4 shadow-[3px_3px_0px_#000]"
+                          className="bg-[#FEF08A]/30 border-2 border-black rounded-xl p-5 space-y-4 shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.85)]"
                         >
                           <div className="flex items-center justify-between border-b-2 border-black/15 pb-2">
                             <h4 className="text-sm font-black text-black flex items-center gap-1.5">
@@ -803,7 +803,7 @@ export const ComprehensiveExercisesView: React.FC<ComprehensiveExercisesViewProp
                               <button
                                 type="button"
                                 onClick={() => handleSaveQuestion(secIdx, qIdx)}
-                                className="cute-btn inline-flex items-center gap-1 px-4 py-1.5 bg-[#DCFCE7] border-2 border-black rounded-xl text-xs font-black shadow-[2px_2px_0px_#000]"
+                                className="cute-btn inline-flex items-center gap-1 px-4 py-1.5 bg-[#DCFCE7] border-2 border-black rounded-xl text-xs font-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]"
                               >
                                 <Check className="w-3.5 h-3.5" />
                                 <span>Lưu thay đổi</span>
@@ -818,7 +818,7 @@ export const ComprehensiveExercisesView: React.FC<ComprehensiveExercisesViewProp
                     return (
                       <div
                         key={q.id || qIdx}
-                        className="group p-5 bg-[#FAF6EE]/60 hover:bg-[#FAF6EE] rounded-3xl border-2 border-black/15 hover:border-black transition-all space-y-3"
+                        className="group p-5 bg-[#FAF6EE]/60 hover:bg-[#FAF6EE] rounded-xl border-2 border-black/15 hover:border-black transition-all space-y-3"
                       >
                         {/* Header của câu hỏi: Số câu, Chữ Hán, Nút loa, Nút sửa/xoá */}
                         <div className="flex flex-wrap items-start justify-between gap-3">
@@ -936,7 +936,7 @@ export const ComprehensiveExercisesView: React.FC<ComprehensiveExercisesViewProp
 
                         {/* Revealed Answer Card */}
                         {isRevealed && (
-                          <div className="p-3.5 bg-white rounded-2xl border-2 border-emerald-400/80 shadow-sm space-y-1">
+                          <div className="p-3.5 bg-white rounded-lg border-2 border-emerald-400/80 shadow-sm space-y-1">
                             <div className="flex items-center gap-2">
                               <span className="text-[11px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#DCFCE7] text-emerald-900 border border-emerald-300">
                                 Đáp án chính xác:

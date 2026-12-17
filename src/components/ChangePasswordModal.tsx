@@ -74,7 +74,7 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
-      <div className="w-full max-w-md bg-white rounded-3xl border-2 border-black shadow-[6px_6px_0px_#000] p-6 space-y-4 relative animate-in fade-in zoom-in-95 duration-150">
+      <div className="w-full max-w-md bg-white rounded-xl border-2 border-black shadow-[3px_3px_0px_rgba(0,0,0,0.85)] p-6 space-y-4 relative animate-in fade-in zoom-in-95 duration-150">
         {/* Close Button */}
         <button
           onClick={onClose}
@@ -85,7 +85,7 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
 
         {/* Modal Header */}
         <div className="flex items-center gap-2.5 pb-2 border-b-2 border-black/10">
-          <div className="w-10 h-10 rounded-2xl bg-[#DCFCE7] border-2 border-black flex items-center justify-center text-black shadow-[2px_2px_0px_#000]">
+          <div className="w-10 h-10 rounded-lg bg-[#DCFCE7] border-2 border-black flex items-center justify-center text-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]">
             <KeyRound className="w-5 h-5 text-emerald-800" />
           </div>
           <div>
@@ -96,14 +96,14 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
 
         {/* Feedback Messages */}
         {errorMsg && (
-          <div className="p-3 rounded-2xl bg-[#FCE7F3] border-2 border-black text-xs font-bold text-red-900 flex items-center gap-2">
+          <div className="p-3 rounded-lg bg-[#FCE7F3] border-2 border-black text-xs font-bold text-red-900 flex items-center gap-2">
             <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
             <span>{errorMsg}</span>
           </div>
         )}
 
         {successMsg && (
-          <div className="p-3 rounded-2xl bg-[#DCFCE7] border-2 border-black text-xs font-bold text-emerald-900 flex items-center gap-2">
+          <div className="p-3 rounded-lg bg-[#DCFCE7] border-2 border-black text-xs font-bold text-emerald-900 flex items-center gap-2">
             <Check className="w-4 h-4 text-emerald-700 shrink-0" />
             <span>{successMsg}</span>
           </div>
@@ -191,7 +191,7 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-4 py-2 rounded-xl bg-[#DCFCE7] hover:bg-emerald-300 border-2 border-black text-xs font-black text-black shadow-[2px_2px_0px_#000] active:translate-x-0.5 active:translate-y-0.5 disabled:opacity-50 cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-[#DCFCE7] hover:bg-emerald-300 border-2 border-black text-xs font-black text-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)] active:translate-x-0.5 active:translate-y-0.5 disabled:opacity-50 cursor-pointer"
             >
               {isSubmitting ? 'Đang lưu lên máy chủ...' : 'Lưu Thay Đổi'}
             </button>

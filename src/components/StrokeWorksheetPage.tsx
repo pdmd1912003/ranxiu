@@ -700,7 +700,7 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
   return (
     <div className="space-y-5">
       {/* Top Page Header (Hidden in Print) */}
-      <div className="print-hidden bg-white border-2 border-black rounded-3xl p-4 sm:p-5 shadow-[4px_4px_0px_#000] flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="print-hidden bg-white border-2 border-black rounded-xl p-4 sm:p-5 shadow-[2px_2px_0px_rgba(0,0,0,0.85)] flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1">
           <button
             type="button"
@@ -712,7 +712,7 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
           </button>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <div className="w-10 h-10 rounded-2xl bg-[#DCFCE7] border-2 border-black flex items-center justify-center font-hanzi text-xl text-black shadow-[2px_2px_0px_#000] shrink-0">
+            <div className="w-10 h-10 rounded-lg bg-[#DCFCE7] border-2 border-black flex items-center justify-center font-hanzi text-xl text-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)] shrink-0">
               笔
             </div>
             <div>
@@ -737,14 +737,14 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
               Đang tải nét...
             </span>
           )}
-          <span className="px-3 py-1.5 rounded-xl bg-[#FAF6EE] border-2 border-black text-xs font-black text-black shadow-[2px_2px_0px_#000]">
+          <span className="px-3 py-1.5 rounded-xl bg-[#FAF6EE] border-2 border-black text-xs font-black text-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]">
             {pages.length} trang A4
           </span>
           <button
             type="button"
             onClick={handlePrint}
             disabled={uniqueChars.length === 0}
-            className="cute-btn flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-black hover:bg-zinc-800 disabled:opacity-40 text-white text-xs sm:text-sm font-black"
+            className="cute-btn flex items-center gap-2 px-4 py-2.5 rounded-lg bg-black hover:bg-zinc-800 disabled:opacity-40 text-white text-xs sm:text-sm font-black"
           >
             <Printer className="w-4 h-4" />
             <span>In / Lưu PDF</span>
@@ -757,7 +757,7 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
         {/* LEFT: Live A4 Preview & Print Root */}
         <div
           ref={previewContainerRef}
-          className="stroke-print-root bg-[#FAF6EE]/90 border-2 border-black rounded-3xl p-3 sm:p-4 shadow-[4px_4px_0px_#000] min-h-[500px]"
+          className="stroke-print-root bg-[#FAF6EE]/90 border-2 border-black rounded-xl p-3 sm:p-4 shadow-[2px_2px_0px_rgba(0,0,0,0.85)] min-h-[500px]"
         >
           <div className="print-hidden flex items-center justify-between px-1 pb-3 mb-3 border-b-2 border-black/10">
             <div className="flex items-center gap-2 text-xs font-black text-black">
@@ -770,7 +770,7 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
           </div>
 
           {uniqueChars.length === 0 ? (
-            <div className="print-hidden bg-white border-2 border-dashed border-black/30 rounded-2xl py-20 px-6 text-center space-y-3">
+            <div className="print-hidden bg-white border-2 border-dashed border-black/30 rounded-lg py-20 px-6 text-center space-y-3">
               <div className="text-4xl font-hanzi text-zinc-300">汉 字</div>
               <p className="text-sm font-black text-zinc-700">
                 Chưa có chữ Hán nào để tạo bản in
@@ -1040,7 +1040,7 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
         {/* RIGHT: Sticky Settings Sidebar (Hidden in Print) */}
         <aside className="print-hidden space-y-4 lg:sticky lg:top-20">
           {/* 1. Mẫu in cùng loại */}
-          <section className="bg-white border-2 border-black rounded-2xl p-4 shadow-[3px_3px_0px_#000] space-y-3">
+          <section className="bg-white border-2 border-black rounded-lg p-4 shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.85)] space-y-3">
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-black text-black">Mẫu in cùng loại</h3>
               <span className="text-[11px] text-zinc-500 font-semibold">
@@ -1055,7 +1055,7 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
                 }
                 className={`p-2.5 rounded-xl border-2 text-left transition-all flex flex-col gap-1.5 ${
                   settings.templateMode === 'stroke-order'
-                    ? 'bg-black text-white border-black shadow-[2px_2px_0px_#10b981]'
+                    ? 'bg-black text-white border-black shadow-[1.5px_1.5px_0px_#10b981]'
                     : 'bg-[#FAF6EE] text-black border-black/40 hover:border-black'
                 }`}
               >
@@ -1076,7 +1076,7 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
                 }
                 className={`p-2.5 rounded-xl border-2 text-left transition-all flex flex-col gap-1.5 ${
                   settings.templateMode === 'big-char'
-                    ? 'bg-black text-white border-black shadow-[2px_2px_0px_#10b981]'
+                    ? 'bg-black text-white border-black shadow-[1.5px_1.5px_0px_#10b981]'
                     : 'bg-[#FAF6EE] text-black border-black/40 hover:border-black'
                 }`}
               >
@@ -1095,7 +1095,7 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
           </section>
 
           {/* 2. Chữ Hán cần luyện */}
-          <section className="bg-white border-2 border-black rounded-2xl p-4 shadow-[3px_3px_0px_#000] space-y-3">
+          <section className="bg-white border-2 border-black rounded-lg p-4 shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.85)] space-y-3">
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-black text-black">Chữ Hán cần luyện</h3>
               <span className="text-[11px] font-bold text-emerald-800 bg-[#DCFCE7] px-2 py-0.5 rounded-lg border border-black/30">
@@ -1198,7 +1198,7 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
           </section>
 
           {/* 3. Trang */}
-          <section className="bg-white border-2 border-black rounded-2xl p-4 shadow-[3px_3px_0px_#000] space-y-3">
+          <section className="bg-white border-2 border-black rounded-lg p-4 shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.85)] space-y-3">
             <h3 className="text-sm font-black text-black">Trang</h3>
             <div className="space-y-1.5">
               <label className="text-xs font-bold text-zinc-700 block">Tiêu đề</label>
@@ -1234,7 +1234,7 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
           </section>
 
           {/* 4. Loại ô */}
-          <section className="bg-white border-2 border-black rounded-2xl p-4 shadow-[3px_3px_0px_#000] space-y-3">
+          <section className="bg-white border-2 border-black rounded-lg p-4 shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.85)] space-y-3">
             <h3 className="text-sm font-black text-black">Loại ô</h3>
             <div className="grid grid-cols-5 gap-1.5">
               {GRID_OPTIONS.map((opt) => {
@@ -1246,7 +1246,7 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
                     onClick={() => setSettings((prev) => ({ ...prev, gridType: opt.id }))}
                     className={`p-1.5 rounded-xl border-2 flex flex-col items-center gap-1 transition-all ${
                       active
-                        ? 'bg-[#DCFCE7] border-black shadow-[2px_2px_0px_#000]'
+                        ? 'bg-[#DCFCE7] border-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]'
                         : 'bg-[#FAF6EE] border-black/20 hover:border-black'
                     }`}
                   >
@@ -1291,7 +1291,7 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
           </section>
 
           {/* 5. Bố cục */}
-          <section className="bg-white border-2 border-black rounded-2xl p-4 shadow-[3px_3px_0px_#000] space-y-3">
+          <section className="bg-white border-2 border-black rounded-lg p-4 shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.85)] space-y-3">
             <h3 className="text-sm font-black text-black">Bố cục</h3>
 
             {/* Số ô mỗi hàng */}
@@ -1418,7 +1418,7 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
           </section>
 
           {/* 6. Chữ */}
-          <section className="bg-white border-2 border-black rounded-2xl p-4 shadow-[3px_3px_0px_#000] space-y-3">
+          <section className="bg-white border-2 border-black rounded-lg p-4 shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.85)] space-y-3">
             <h3 className="text-sm font-black text-black">Chữ</h3>
 
             {/* Script Style Toggle: Khải thư vs Hành thư */}
@@ -1428,7 +1428,7 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
                 onClick={() => setSettings((prev) => ({ ...prev, scriptStyle: 'khai' }))}
                 className={`py-2 px-3 rounded-xl border-2 text-xs font-black transition-all ${
                   settings.scriptStyle === 'khai'
-                    ? 'bg-[#DCFCE7] text-black border-black shadow-[2px_2px_0px_#000]'
+                    ? 'bg-[#DCFCE7] text-black border-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]'
                     : 'bg-[#FAF6EE] text-zinc-700 border-black/25 hover:border-black'
                 }`}
               >
@@ -1439,7 +1439,7 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
                 onClick={() => setSettings((prev) => ({ ...prev, scriptStyle: 'hanh' }))}
                 className={`py-2 px-3 rounded-xl border-2 text-xs font-black transition-all ${
                   settings.scriptStyle === 'hanh'
-                    ? 'bg-[#FCE7F3] text-black border-black shadow-[2px_2px_0px_#000]'
+                    ? 'bg-[#FCE7F3] text-black border-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]'
                     : 'bg-[#FAF6EE] text-zinc-700 border-black/25 hover:border-black'
                 }`}
               >
@@ -1553,7 +1553,7 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
           </section>
 
           {/* 7. Hiển thị & Khôi phục mặc định */}
-          <section className="bg-white border-2 border-black rounded-2xl p-4 shadow-[3px_3px_0px_#000] space-y-3">
+          <section className="bg-white border-2 border-black rounded-lg p-4 shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.85)] space-y-3">
             <h3 className="text-sm font-black text-black">Hiển thị</h3>
 
             <div className="flex items-center justify-between">
@@ -1611,7 +1611,7 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
           </section>
 
           {/* Print Hint */}
-          <div className="bg-[#DCFCE7]/80 border-2 border-black rounded-2xl p-3 text-xs font-bold text-zinc-800 flex items-start gap-2">
+          <div className="bg-[#DCFCE7]/80 border-2 border-black rounded-lg p-3 text-xs font-bold text-zinc-800 flex items-start gap-2">
             <Sparkles className="w-4 h-4 shrink-0 mt-0.5 text-emerald-900" />
             <span>
               Mẹo: Bấm <strong>In / Lưu PDF</strong> rồi chọn{' '}
@@ -1631,7 +1631,7 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
             role="dialog"
             aria-modal="true"
             aria-label="Chọn chữ Hán để tạo file luyện viết"
-            className="bg-white border-2 border-black rounded-3xl shadow-[8px_8px_0px_#000] w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden"
+            className="bg-white border-2 border-black rounded-xl shadow-[3px_3px_0px_rgba(0,0,0,0.85)] w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
@@ -1664,7 +1664,7 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
                     onClick={() => setPickerLevelId(level.id)}
                     className={`px-3 py-1.5 rounded-xl border-2 text-xs font-black whitespace-nowrap transition-all ${
                       active
-                        ? 'bg-[#DCFCE7] border-black text-black shadow-[2px_2px_0px_#000]'
+                        ? 'bg-[#DCFCE7] border-black text-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]'
                         : 'bg-[#FAF6EE] border-black/20 text-zinc-700 hover:border-black'
                     }`}
                   >
@@ -1686,7 +1686,7 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
                   return (
                     <div
                       key={lesson.id}
-                      className="border-2 border-black/20 rounded-2xl p-3.5 bg-[#FAF6EE]/40 space-y-2.5"
+                      className="border-2 border-black/20 rounded-lg p-3.5 bg-[#FAF6EE]/40 space-y-2.5"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <div className="font-black text-xs sm:text-sm text-black">
@@ -1716,7 +1716,7 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
                               onClick={() => togglePickerChar(ch)}
                               className={`w-10 h-10 rounded-xl border-2 font-hanzi text-xl flex items-center justify-center transition-all ${
                                 selected
-                                  ? 'bg-[#DCFCE7] border-black text-black shadow-[2px_2px_0px_#000]'
+                                  ? 'bg-[#DCFCE7] border-black text-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]'
                                   : 'bg-white border-black/20 text-zinc-700 hover:border-black'
                               }`}
                             >

@@ -128,7 +128,7 @@ export const StrokeOrderModal: React.FC<StrokeOrderModalProps> = ({ character, o
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-3xl border-2 border-black shadow-[8px_8px_0px_#000] p-5 flex flex-col items-center gap-4 w-[350px] max-w-[95vw]"
+        className="bg-white rounded-xl border-2 border-black shadow-[3px_3px_0px_rgba(0,0,0,0.85)] p-5 flex flex-col items-center gap-4 w-[350px] max-w-[95vw]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -156,7 +156,7 @@ export const StrokeOrderModal: React.FC<StrokeOrderModalProps> = ({ character, o
 
         {/* Multi-character selector tabs if word has >1 Hanzi */}
         {chars.length > 1 && (
-          <div className="w-full flex items-center justify-between gap-2 bg-[#FAF6EE] border-2 border-black rounded-2xl p-1.5">
+          <div className="w-full flex items-center justify-between gap-2 bg-[#FAF6EE] border-2 border-black rounded-lg p-1.5">
             <button
               disabled={selectedCharIndex === 0}
               onClick={() => setSelectedCharIndex((i) => Math.max(0, i - 1))}
@@ -172,7 +172,7 @@ export const StrokeOrderModal: React.FC<StrokeOrderModalProps> = ({ character, o
                   onClick={() => setSelectedCharIndex(idx)}
                   className={`font-hanzi text-xl w-9 h-9 rounded-xl border-2 transition-all flex items-center justify-center ${
                     selectedCharIndex === idx
-                      ? 'bg-[#DCFCE7] text-black border-black shadow-[2px_2px_0px_#000]'
+                      ? 'bg-[#DCFCE7] text-black border-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]'
                       : 'bg-white text-zinc-800 border-black/20 hover:border-black'
                   }`}
                 >
@@ -194,7 +194,7 @@ export const StrokeOrderModal: React.FC<StrokeOrderModalProps> = ({ character, o
         {/* Animation Canvas */}
         <div className="relative">
           <div
-            className="relative border-2 border-black rounded-2xl overflow-hidden bg-white shadow-[3px_3px_0px_#000]"
+            className="relative border-2 border-black rounded-lg overflow-hidden bg-white shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.85)]"
             style={{ width: 260, height: 260 }}
           >
             {/* Tianzige Grid lines */}
@@ -230,7 +230,7 @@ export const StrokeOrderModal: React.FC<StrokeOrderModalProps> = ({ character, o
 
             {/* Quiz result overlay */}
             {quizResult === 'correct' && (
-              <div className="absolute inset-0 flex items-center justify-center bg-[#DCFCE7]/95 z-10 rounded-2xl">
+              <div className="absolute inset-0 flex items-center justify-center bg-[#DCFCE7]/95 z-10 rounded-lg">
                 <div className="text-center space-y-2 p-4">
                   <p className="text-base font-black text-black">Hoàn thành chính xác</p>
                   <p className="text-xs text-zinc-700 font-bold">

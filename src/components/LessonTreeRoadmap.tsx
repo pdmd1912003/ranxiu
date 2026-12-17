@@ -42,7 +42,7 @@ export const LessonTreeRoadmap: React.FC<LessonTreeRoadmapProps> = ({
         <div className="flex items-center gap-3">
           <button
             onClick={onBack}
-            className="w-10 h-10 rounded-2xl border-2 border-black bg-white hover:bg-[#FAF6EE] flex items-center justify-center shadow-[2px_2px_0px_#000] active:translate-x-0.5 active:translate-y-0.5 transition-all"
+            className="w-10 h-10 rounded-lg border-2 border-black bg-white hover:bg-[#FAF6EE] flex items-center justify-center shadow-[1px_1px_0px_rgba(0,0,0,0.85)] active:translate-x-0.5 active:translate-y-0.5 transition-all"
             title="Quay lại danh sách cấp độ"
           >
             <ArrowLeft className="w-5 h-5 text-black" />
@@ -95,7 +95,7 @@ export const LessonTreeRoadmap: React.FC<LessonTreeRoadmapProps> = ({
               {NEW_HSK1_CHARACTERS.map((char) => (
                 <div
                   key={char.id}
-                  className="p-3 rounded-2xl bg-white border-2 border-black shadow-[2px_2px_0px_#000] flex items-start justify-between gap-2"
+                  className="p-3 rounded-lg bg-white border-2 border-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)] flex items-start justify-between gap-2"
                 >
                   <div>
                     <div className="flex items-center gap-1.5">
@@ -156,7 +156,7 @@ export const LessonTreeRoadmap: React.FC<LessonTreeRoadmapProps> = ({
                 </div>
 
                 {/* Center Node Badge on Spine (1, 2, 3...) */}
-                <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 z-10 w-9 h-9 rounded-xl border-2 border-black bg-[#DCFCE7] text-black font-mono font-black text-sm items-center justify-center shadow-[2px_2px_0px_#000]">
+                <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 z-10 w-9 h-9 rounded-xl border-2 border-black bg-[#DCFCE7] text-black font-mono font-black text-sm items-center justify-center shadow-[1px_1px_0px_rgba(0,0,0,0.85)]">
                   {nodeNumber}
                 </div>
 

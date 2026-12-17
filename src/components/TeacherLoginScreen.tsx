@@ -95,7 +95,7 @@ export const TeacherLoginScreen: React.FC<TeacherLoginScreenProps> = ({
         {/* App Logo & Header */}
         <div className="text-center mb-6 space-y-2">
           <div className="inline-flex items-center justify-center gap-3">
-            <div className="w-14 h-14 rounded-3xl bg-[#DCFCE7] border-2 border-black flex items-center justify-center font-hanzi text-2xl font-bold text-black shadow-[3px_3px_0px_#000] rotate-[-2deg] hover:rotate-0 transition-transform">
+            <div className="w-14 h-14 rounded-xl bg-[#DCFCE7] border-2 border-black flex items-center justify-center font-hanzi text-2xl font-bold text-black shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.85)] rotate-[-2deg] hover:rotate-0 transition-transform">
               染
             </div>
             <div className="text-left">
@@ -111,7 +111,7 @@ export const TeacherLoginScreen: React.FC<TeacherLoginScreenProps> = ({
             </div>
           </div>
 
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-black shadow-[2px_2px_0px_#000] text-xs font-bold text-zinc-700 mt-2">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)] text-xs font-bold text-zinc-700 mt-2">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
             <span>
               {selectedPortal === null
@@ -125,7 +125,7 @@ export const TeacherLoginScreen: React.FC<TeacherLoginScreenProps> = ({
 
         {/* STEP 1: PORTAL SELECTION BEFORE LOGIN */}
         {selectedPortal === null ? (
-          <div className="bg-white/95 backdrop-blur-md rounded-3xl border-3 border-black shadow-[8px_8px_0px_#000] p-6 sm:p-8 space-y-6">
+          <div className="bg-white/95 backdrop-blur-md rounded-xl border-2 border-black shadow-[3px_3px_0px_rgba(0,0,0,0.85)] p-6 sm:p-8 space-y-6">
             <div className="text-center space-y-1.5">
               <h2 className="text-2xl sm:text-3xl font-black text-black">
                 Chọn Trang Giảng Dạy Muốn Vào
@@ -144,14 +144,14 @@ export const TeacherLoginScreen: React.FC<TeacherLoginScreenProps> = ({
                   setSelectedPortal('hsk');
                   setErrorMsg(null);
                 }}
-                className="text-left rounded-3xl p-6 bg-[#DCFCE7] hover:bg-emerald-200 border-3 border-black shadow-[5px_5px_0px_#000] hover:translate-y-[-2px] transition-all flex flex-col justify-between group cursor-pointer"
+                className="text-left rounded-xl p-6 bg-[#DCFCE7] hover:bg-emerald-200 border-2 border-black shadow-[2.5px_2.5px_0px_rgba(0,0,0,0.85)] hover:translate-y-[-2px] transition-all flex flex-col justify-between group cursor-pointer"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-4">
-                    <span className="px-3 py-1 rounded-full bg-white border-2 border-black text-xs font-black text-black shadow-[2px_2px_0px_#000]">
+                    <span className="px-3 py-1 rounded-full bg-white border-2 border-black text-xs font-black text-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]">
                       TRANG HSK (NGƯỜI LỚN & HỌC VIÊN)
                     </span>
-                    <div className="w-12 h-12 rounded-2xl bg-white border-2 border-black flex items-center justify-center text-2xl shadow-[2px_2px_0px_#000] group-hover:scale-110 transition-transform">
+                    <div className="w-12 h-12 rounded-lg bg-white border-2 border-black flex items-center justify-center text-2xl shadow-[1px_1px_0px_rgba(0,0,0,0.85)] group-hover:scale-110 transition-transform">
                       🎓
                     </div>
                   </div>
@@ -193,14 +193,14 @@ export const TeacherLoginScreen: React.FC<TeacherLoginScreenProps> = ({
                   setSelectedPortal('yct');
                   setErrorMsg(null);
                 }}
-                className="text-left rounded-3xl p-6 bg-[#FEF08A] hover:bg-yellow-300 border-3 border-black shadow-[5px_5px_0px_#000] hover:translate-y-[-2px] transition-all flex flex-col justify-between group cursor-pointer relative overflow-hidden"
+                className="text-left rounded-xl p-6 bg-[#FEF08A] hover:bg-yellow-300 border-2 border-black shadow-[2.5px_2.5px_0px_rgba(0,0,0,0.85)] hover:translate-y-[-2px] transition-all flex flex-col justify-between group cursor-pointer relative overflow-hidden"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-4">
-                    <span className="px-3 py-1 rounded-full bg-[#FCE7F3] border-2 border-black text-xs font-black text-black shadow-[2px_2px_0px_#000]">
+                    <span className="px-3 py-1 rounded-full bg-[#FCE7F3] border-2 border-black text-xs font-black text-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]">
                       TRANG YCT (TIẾNG TRUNG TRẺ EM)
                     </span>
-                    <div className="w-12 h-12 rounded-2xl bg-white border-2 border-black flex items-center justify-center text-2xl shadow-[2px_2px_0px_#000] group-hover:scale-110 transition-transform">
+                    <div className="w-12 h-12 rounded-lg bg-white border-2 border-black flex items-center justify-center text-2xl shadow-[1px_1px_0px_rgba(0,0,0,0.85)] group-hover:scale-110 transition-transform">
                       🐼
                     </div>
                   </div>
@@ -238,7 +238,7 @@ export const TeacherLoginScreen: React.FC<TeacherLoginScreenProps> = ({
           </div>
         ) : (
           /* STEP 2: LOGIN INTO SELECTED PORTAL */
-          <div className="max-w-md mx-auto bg-white rounded-3xl border-3 border-black shadow-[6px_6px_0px_#000] p-6 sm:p-8 space-y-5">
+          <div className="max-w-md mx-auto bg-white rounded-xl border-2 border-black shadow-[3px_3px_0px_rgba(0,0,0,0.85)] p-6 sm:p-8 space-y-5">
             {/* Back to Portal Chooser button */}
             <div className="flex items-center justify-between gap-2">
               <button
@@ -247,7 +247,7 @@ export const TeacherLoginScreen: React.FC<TeacherLoginScreenProps> = ({
                   setSelectedPortal(null);
                   setErrorMsg(null);
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FAF6EE] hover:bg-zinc-200 border-2 border-black text-xs font-black text-black shadow-[2px_2px_0px_#000] cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FAF6EE] hover:bg-zinc-200 border-2 border-black text-xs font-black text-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)] cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Chọn lại trang (HSK / YCT)</span>
@@ -280,7 +280,7 @@ export const TeacherLoginScreen: React.FC<TeacherLoginScreenProps> = ({
 
             {/* Error Banner */}
             {errorMsg && (
-              <div className="p-3.5 rounded-2xl bg-[#FCE7F3] border-2 border-black text-xs font-bold text-red-900 flex items-start gap-2">
+              <div className="p-3.5 rounded-lg bg-[#FCE7F3] border-2 border-black text-xs font-bold text-red-900 flex items-start gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0 text-red-600 mt-0.5" />
                 <div className="flex-1">
                   <span>{errorMsg}</span>
@@ -306,7 +306,7 @@ export const TeacherLoginScreen: React.FC<TeacherLoginScreenProps> = ({
                     if (errorMsg) setErrorMsg(null);
                   }}
                   placeholder="Nhập tên đăng nhập..."
-                  className="w-full px-3.5 py-2.5 rounded-2xl bg-[#fbfbf9] border-2 border-black text-sm font-bold text-black placeholder:text-zinc-400 focus:outline-none focus:bg-white focus:shadow-[2px_2px_0px_#000] transition-all"
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#fbfbf9] border-2 border-black text-sm font-bold text-black placeholder:text-zinc-400 focus:outline-none focus:bg-white focus:shadow-[1px_1px_0px_rgba(0,0,0,0.85)] transition-all"
                 />
               </div>
 
@@ -329,7 +329,7 @@ export const TeacherLoginScreen: React.FC<TeacherLoginScreenProps> = ({
                     }}
                     placeholder="Nhập mật mã..."
                     autoFocus
-                    className="w-full pl-3.5 pr-11 py-2.5 rounded-2xl bg-[#fbfbf9] border-2 border-black text-sm font-bold text-black placeholder:text-zinc-400 focus:outline-none focus:bg-white focus:shadow-[2px_2px_0px_#000] transition-all"
+                    className="w-full pl-3.5 pr-11 py-2.5 rounded-lg bg-[#fbfbf9] border-2 border-black text-sm font-bold text-black placeholder:text-zinc-400 focus:outline-none focus:bg-white focus:shadow-[1px_1px_0px_rgba(0,0,0,0.85)] transition-all"
                   />
                   <button
                     type="button"
@@ -361,7 +361,7 @@ export const TeacherLoginScreen: React.FC<TeacherLoginScreenProps> = ({
               <button
                 type="submit"
                 disabled={isLoading}
-                className={`w-full py-3 px-4 rounded-2xl border-2 border-black text-black font-black text-sm shadow-[3px_3px_0px_#000] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#000] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 ${
+                className={`w-full py-3 px-4 rounded-lg border-2 border-black text-black font-black text-sm shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.85)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#000] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 ${
                   selectedPortal === 'yct'
                     ? 'bg-[#FEF08A] hover:bg-yellow-300'
                     : 'bg-[#DCFCE7] hover:bg-emerald-300'

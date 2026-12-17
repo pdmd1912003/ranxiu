@@ -28,7 +28,7 @@ export const PinyinChartRoom: React.FC<PinyinChartRoomProps> = ({ onBack, onGoTo
   return (
     <div className="space-y-6 max-w-5xl mx-auto">
       {/* Top Banner */}
-      <div className="bg-white border-2 border-black rounded-2xl p-4 sm:px-6 shadow-[3px_3px_0px_#000] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-bold text-zinc-800">
+      <div className="bg-white border-2 border-black rounded-lg p-4 sm:px-6 shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.85)] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-bold text-zinc-800">
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-xl bg-[#DCFCE7] border border-black flex items-center justify-center shrink-0">
             <Volume2 className="w-4 h-4 text-black" />
@@ -57,10 +57,10 @@ export const PinyinChartRoom: React.FC<PinyinChartRoomProps> = ({ onBack, onGoTo
             <div
               key={card.id}
               onClick={() => handlePlaySound(card.audioText, card.id)}
-              className={`cursor-pointer rounded-3xl p-5 border-2 border-black transition-all flex flex-col justify-between select-none relative ${
+              className={`cursor-pointer rounded-xl p-5 border-2 border-black transition-all flex flex-col justify-between select-none relative ${
                 isSelected
-                  ? 'bg-[#DCFCE7] text-black shadow-[5px_5px_0px_#000]'
-                  : 'bg-white text-zinc-900 shadow-[4px_4px_0px_#000] hover:bg-[#FAF6EE]'
+                  ? 'bg-[#DCFCE7] text-black shadow-[2.5px_2.5px_0px_rgba(0,0,0,0.85)]'
+                  : 'bg-white text-zinc-900 shadow-[2px_2px_0px_rgba(0,0,0,0.85)] hover:bg-[#FAF6EE]'
               }`}
             >
               {/* Top row: Nghe button */}
@@ -123,7 +123,7 @@ export const PinyinChartRoom: React.FC<PinyinChartRoomProps> = ({ onBack, onGoTo
       <div className="pt-4 flex items-center justify-between border-t-2 border-black">
         <button
           onClick={onBack}
-          className="cute-btn px-4 py-2.5 bg-white hover:bg-[#FAF6EE] text-black font-extrabold text-xs sm:text-sm rounded-2xl flex items-center gap-1.5"
+          className="cute-btn px-4 py-2.5 bg-white hover:bg-[#FAF6EE] text-black font-extrabold text-xs sm:text-sm rounded-lg flex items-center gap-1.5"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Quay lại</span>
@@ -131,7 +131,7 @@ export const PinyinChartRoom: React.FC<PinyinChartRoomProps> = ({ onBack, onGoTo
 
         <button
           onClick={onGoToLesson}
-          className="cute-btn px-5 py-2.5 bg-[#DCFCE7] hover:bg-emerald-200 text-black font-extrabold text-xs sm:text-sm rounded-2xl flex items-center gap-2"
+          className="cute-btn px-5 py-2.5 bg-[#DCFCE7] hover:bg-emerald-200 text-black font-extrabold text-xs sm:text-sm rounded-lg flex items-center gap-2"
         >
           <span>Vào Bài Học Pinyin</span>
           <ArrowRight className="w-4 h-4" />

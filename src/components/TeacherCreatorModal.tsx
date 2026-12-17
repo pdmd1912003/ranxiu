@@ -308,7 +308,7 @@ export const TeacherCreatorModal: React.FC<TeacherCreatorModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-[8px_8px_0px_#000] border-2 border-black overflow-hidden my-auto"
+        className="bg-white rounded-xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-[3px_3px_0px_rgba(0,0,0,0.85)] border-2 border-black overflow-hidden my-auto"
       >
         {/* Modal Top Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b-2 border-black bg-[#FAF6EE]">

@@ -259,7 +259,7 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
           </button>
 
           {/* Audio Speed Rate */}
-          <div className="hidden sm:flex items-center gap-1 bg-white border-2 border-black p-1 rounded-xl shadow-[2px_2px_0px_#000]">
+          <div className="hidden sm:flex items-center gap-1 bg-white border-2 border-black p-1 rounded-xl shadow-[1px_1px_0px_rgba(0,0,0,0.85)]">
             <span className="text-[11px] text-zinc-600 px-1 font-bold">Tốc độ:</span>
             <button
               onClick={() => setSpeechRate(0.75)}
@@ -315,7 +315,7 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
       <div className="relative max-w-2xl mx-auto w-full perspective-1000 my-4">
         <div
           onClick={handleFlip}
-          className={`w-full min-h-[380px] sm:min-h-[420px] rounded-3xl cursor-pointer transition-transform duration-500 transform-style-3d relative select-none border-2 border-black bg-white text-black shadow-[6px_6px_0px_#000] hover:shadow-[7px_7px_0px_#000] ${
+          className={`w-full min-h-[380px] sm:min-h-[420px] rounded-xl cursor-pointer transition-transform duration-500 transform-style-3d relative select-none border-2 border-black bg-white text-black shadow-[3px_3px_0px_rgba(0,0,0,0.85)] hover:shadow-[3.5px_3.5px_0px_rgba(0,0,0,0.88)] ${
             isFlipped ? 'rotate-y-180' : ''
           }`}
         >
@@ -359,7 +359,7 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
               {/* Pinyin (Toggleable) */}
               <div className="h-10 flex items-center justify-center">
                 {showPinyin ? (
-                  <div className="text-2xl sm:text-3xl font-mono font-extrabold text-emerald-950 tracking-wider bg-[#DCFCE7] px-4 py-1 rounded-2xl border border-black">
+                  <div className="text-2xl sm:text-3xl font-mono font-extrabold text-emerald-950 tracking-wider bg-[#DCFCE7] px-4 py-1 rounded-lg border border-black">
                     {currentCard.pinyin}
                   </div>
                 ) : (
@@ -394,7 +394,7 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
           </div>
 
           {/* ================= CARD BACK (NGHĨA & VÍ DỤ MINH HỌA) ================= */}
-          <div className="absolute inset-0 backface-hidden rotate-y-180 p-8 flex flex-col justify-between text-left bg-white rounded-3xl">
+          <div className="absolute inset-0 backface-hidden rotate-y-180 p-8 flex flex-col justify-between text-left bg-white rounded-xl">
             {/* Top row */}
             <div className="flex items-center justify-between pb-3 border-b-2 border-black/10 text-xs">
               <div className="flex flex-wrap items-center gap-2">
@@ -429,7 +429,7 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
 
               {/* Example sentence */}
               {currentCard.exampleSentence && (
-                <div className="bg-[#FAF6EE] rounded-2xl p-4 border-2 border-black/20 space-y-1.5">
+                <div className="bg-[#FAF6EE] rounded-lg p-4 border-2 border-black/20 space-y-1.5">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-black text-black">Ví dụ:</span>
                     <button

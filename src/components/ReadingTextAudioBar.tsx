@@ -352,7 +352,7 @@ export const ReadingTextAudioBar: React.FC<ReadingTextAudioBarProps> = ({
       )}
 
       {/* Main Player Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-3 rounded-2xl border-2 border-black shadow-[2px_2px_0px_#000]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-3 rounded-lg border-2 border-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]">
         <div className="flex items-center gap-3">
           {/* Big Play / Pause Button */}
           <button
@@ -361,7 +361,7 @@ export const ReadingTextAudioBar: React.FC<ReadingTextAudioBarProps> = ({
             className={`w-10 h-10 rounded-xl border-2 border-black flex items-center justify-center shrink-0 transition-all ${
               isPlaying
                 ? 'bg-[#FCE7F3] text-black shadow-[1px_1px_0px_#000]'
-                : 'bg-[#DCFCE7] hover:bg-emerald-300 text-black shadow-[2px_2px_0px_#000]'
+                : 'bg-[#DCFCE7] hover:bg-emerald-300 text-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]'
             }`}
             title={
               isPlaying
@@ -462,7 +462,7 @@ export const ReadingTextAudioBar: React.FC<ReadingTextAudioBarProps> = ({
 
       {/* Drawer: Upload / URL / Record */}
       {isMediaPanelOpen && onUpdateTextAudio && (
-        <div className="p-4 rounded-2xl bg-white border-2 border-black shadow-[3px_3px_0px_#000] space-y-3 animate-in fade-in zoom-in-95 duration-150">
+        <div className="p-4 rounded-lg bg-white border-2 border-black shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.85)] space-y-3 animate-in fade-in zoom-in-95 duration-150">
           <div className="flex items-center justify-between pb-2 border-b border-black/10">
             <h5 className="text-xs font-black text-black flex items-center gap-1.5">
               <Headphones className="w-3.5 h-3.5 text-emerald-700" />

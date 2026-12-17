@@ -375,7 +375,7 @@ export const EditItemModal: React.FC<EditItemModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-[8px_8px_0px_#000] border-2 border-black overflow-hidden my-auto"
+        className="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-[3px_3px_0px_rgba(0,0,0,0.85)] border-2 border-black overflow-hidden my-auto"
       >
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b-2 border-black bg-[#FAF6EE]">
@@ -421,7 +421,7 @@ export const EditItemModal: React.FC<EditItemModalProps> = ({
             <form onSubmit={handleSaveFlashcard} className="space-y-4">
               {/* Chọn Bài Khóa mà từ vựng này thuộc về */}
               {lessonReadingTexts.length > 0 && (
-                <div className="bg-[#DCFCE7]/50 rounded-2xl p-3.5 border-2 border-black">
+                <div className="bg-[#DCFCE7]/50 rounded-lg p-3.5 border-2 border-black">
                   <label className="block text-xs font-black text-black mb-1.5 flex items-center gap-1.5">
                     <BookOpen className="w-3.5 h-3.5 text-emerald-800" />
                     <span>Thuộc Bài Khóa (课文):</span>
@@ -534,7 +534,7 @@ export const EditItemModal: React.FC<EditItemModalProps> = ({
               </div>
 
               {/* Example sentence */}
-              <div className="bg-amber-50/60 rounded-2xl p-4 border-2 border-black space-y-2.5">
+              <div className="bg-amber-50/60 rounded-lg p-4 border-2 border-black space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <label className="block text-xs font-black text-black">
                     Câu ví dụ minh họa cách dùng
@@ -689,7 +689,7 @@ export const EditItemModal: React.FC<EditItemModalProps> = ({
               </div>
 
               {/* Audio panel */}
-              <div className="bg-emerald-50 rounded-2xl p-4 border-2 border-black space-y-3">
+              <div className="bg-emerald-50 rounded-lg p-4 border-2 border-black space-y-3">
                 <div className="flex items-center justify-between">
                   <label className="text-xs font-black text-black flex items-center gap-1.5">
                     <Volume2 className="w-4 h-4 text-emerald-700" />
@@ -769,7 +769,7 @@ export const EditItemModal: React.FC<EditItemModalProps> = ({
                 {rtSentences.map((sent, idx) => (
                   <div
                     key={idx}
-                    className="p-3 bg-zinc-50 rounded-2xl border-2 border-black space-y-2"
+                    className="p-3 bg-zinc-50 rounded-lg border-2 border-black space-y-2"
                   >
                     <div className="flex items-center justify-between text-xs">
                       <span className="font-bold text-zinc-500">Câu {idx + 1}</span>
