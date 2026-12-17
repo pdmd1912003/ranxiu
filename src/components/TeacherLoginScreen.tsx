@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { RanxiuLogo } from './RanxiuLogo';
 import {
   Lock,
   Eye,
@@ -94,21 +95,11 @@ export const TeacherLoginScreen: React.FC<TeacherLoginScreenProps> = ({
       <div className="relative z-10 w-full max-w-3xl">
         {/* App Logo & Header */}
         <div className="text-center mb-6 space-y-2">
-          <div className="inline-flex items-center justify-center gap-3">
-            <div className="w-14 h-14 rounded-xl bg-[#DCFCE7] border-2 border-black flex items-center justify-center font-hanzi text-2xl font-bold text-black shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.85)] rotate-[-2deg] hover:rotate-0 transition-transform">
-              染
-            </div>
-            <div className="text-left">
-              <div className="flex items-center gap-2">
-                <h1 className="text-3xl font-black text-black tracking-tight">Ranxiu</h1>
-                <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#FCE7F3] text-black border border-black font-hanzi font-bold">
-                  汉语
-                </span>
-              </div>
-              <p className="text-xs text-zinc-600 font-bold">
-                Hệ Thống Giảng Dạy Tiếng Trung Độc Lập (HSK & YCT)
-              </p>
-            </div>
+          <div className="inline-flex flex-col items-center justify-center gap-1.5 group">
+            <RanxiuLogo size="lg" />
+            <p className="text-xs text-zinc-600 font-bold">
+              Hệ Thống Giảng Dạy Tiếng Trung Độc Lập (HSK & YCT)
+            </p>
           </div>
 
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)] text-xs font-bold text-zinc-700 mt-2">

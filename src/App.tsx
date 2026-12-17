@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { TopNav } from './components/TopNav';
+import { RanxiuLogo } from './components/RanxiuLogo';
 import { LevelSelector } from './components/LevelSelector';
 import { LessonTreeRoadmap } from './components/LessonTreeRoadmap';
 import { PinyinChartRoom } from './components/PinyinChartRoom';
@@ -470,7 +471,7 @@ export default function App() {
         <footer className="border-t-2 border-black bg-white mt-12 py-6 text-xs text-zinc-600 font-bold">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2">
-              <span className="font-black text-black">Ranxiu</span>
+              <RanxiuLogo size="sm" />
               <span>· Giáo trình Tiếng Trung HSK</span>
             </div>
 

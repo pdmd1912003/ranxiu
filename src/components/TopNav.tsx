@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Volume2, PlusCircle, Presentation, KeyRound, LogOut, FileText } from 'lucide-react';
 import { LevelId } from '../types';
+import { RanxiuLogo } from './RanxiuLogo';
 
 interface TopNavProps {
   currentView: 'curriculum' | 'pinyin-chart' | 'lesson-tree' | 'lesson' | 'stroke-worksheet';
@@ -61,19 +62,10 @@ export const TopNav: React.FC<TopNavProps> = ({
         {/* Brand: Ranxiu */}
         <button
           onClick={onGoHome}
-          className="flex items-center gap-2 text-left group focus:outline-none"
+          className="flex items-center text-left group focus:outline-none shrink-0"
+          aria-label="Ranxiu"
         >
-          <div className="w-8 h-8 rounded-xl bg-[#DCFCE7] border-2 border-black flex items-center justify-center font-hanzi text-base text-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)] transition-transform">
-            染
-          </div>
-          <div className="flex items-center gap-1.5">
-            <span className="font-extrabold text-lg tracking-tight text-black">
-              Ranxiu
-            </span>
-            <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#FCE7F3] text-black border border-black font-normal font-hanzi">
-              HSK
-            </span>
-          </div>
+          <RanxiuLogo size="md" />
         </button>
 
         {/* Navigation links */}

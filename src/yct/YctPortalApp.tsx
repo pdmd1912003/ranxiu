@@ -23,6 +23,7 @@ import { YCT_LEVELS, ALL_YCT_LESSONS, ALL_YCT1_VOCAB_ITEMS } from './yct1Data';
 import { YctIllustration, YctCustomSlotImage } from './yctIllustrations';
 import { YctFlashcardModal } from './YctFlashcardModal';
 import { YctCertificateModal } from './YctCertificateModal';
+import { RanxiuLogo } from '../components/RanxiuLogo';
 import { YctLessonView } from './YctLessonView';
 import {
   YctMediaPickerModal,
@@ -211,19 +212,9 @@ export const YctPortalApp: React.FC<YctPortalAppProps> = ({
             {/* Brand Logo gọn nhẹ */}
             <div
               onClick={() => setViewMode('home')}
-              className="flex items-center gap-2 cursor-pointer group shrink-0"
+              className="flex items-center cursor-pointer group shrink-0"
             >
-              <div className="w-8 h-8 rounded-xl bg-[#FEF08A] border-2 border-black shadow-[2px_2px_0px_#000] flex items-center justify-center text-base group-hover:rotate-[-6deg] transition-transform">
-                🐼
-              </div>
-              <div className="flex items-center gap-1.5">
-                <span className="text-base font-black text-black tracking-tight">
-                  Ranxiu YCT
-                </span>
-                <span className="hidden sm:inline-block px-1.5 py-0.5 rounded-full bg-[#FCE7F3] border border-black text-[10px] font-black text-pink-950">
-                  1–6
-                </span>
-              </div>
+              <RanxiuLogo size="md" />
             </div>
 
             {/* Level Pills (YCT 1 -> YCT 6) mỏng gọn */}
@@ -856,8 +847,7 @@ export const YctPortalApp: React.FC<YctPortalAppProps> = ({
         <footer className="border-t-2 border-black bg-[#FFFDF7] py-5 text-xs font-bold text-zinc-600 mt-8">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <span>🐼🎈</span>
-              <span className="font-black text-black">Ranxiu YCT Kids</span>
+              <RanxiuLogo size="sm" />
               <span>· Giáo trình chuẩn YCT 1–6 (Độc lập với cổng HSK)</span>
             </div>
 
