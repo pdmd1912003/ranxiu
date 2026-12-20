@@ -53,13 +53,13 @@ export const LEVELS: LevelInfo[] = [
   {
     id: 'hsk4',
     code: '4级',
-    title: 'HSK 4',
-    badge: 'Trung cấp',
-    status: 'Chưa bắt đầu',
-    subtitle: 'Bàn luận chuyên đề, xã hội và giao lưu học thuật.',
+    title: 'New HSK 4 (新HSK教程4)',
+    badge: 'Trung cấp · 20 bài',
+    status: 'Đang học',
+    subtitle: '20 bài học trọn bộ Thượng & Hạ: 836 từ mới, 80 điểm ngữ pháp Lớp học Tiểu Ngữ, 80 bài khóa & 60 phần bài tập tổng hợp.',
     bgIconColor: 'bg-[#DCFCE7]',
-    tags: ['Từ vựng', 'Ngữ pháp', 'Nghe hiểu'],
-    progressPercent: 0,
+    tags: ['20 Bài Học', 'Từ vựng', 'Ngữ pháp', 'Bài khóa & Audio', 'Bài tập'],
+    progressPercent: 100,
   },
   {
     id: 'hsk5',
@@ -422,50 +422,7 @@ export const INITIAL_LESSONS: Lesson[] = [
   // Dữ liệu đầy đủ 18 bài New HSK 3 (新HSK教程3) được lưu trữ trực tiếp trên Cloud Firestore (không hardcode seed)
 
   // ================= HSK 4 LESSONS =================
-  {
-    id: 'hsk4-l1',
-    levelId: 'hsk4',
-    lessonNumber: 1,
-    buoiNumber: 1,
-    durationMinutes: 50,
-    status: 'active',
-    titleVi: 'Bài 1: Tình yêu giản dị và sự thấu hiểu',
-    titleZh: '第一课：简单的爱情',
-    titlePinyin: 'Dì yī kè: Jiǎndān de àiqíng',
-    shortDesc: 'Thảo luận tình cảm chân thật, sự gắn bó',
-    pills: [
-      { label: 'Từ vựng', action: 'vocab', color: 'cyan' },
-      { label: 'Flashcard', action: 'flashcard', color: 'pink' },
-      { label: 'Luyện đọc', action: 'reading', color: 'green' },
-    ],
-    flashcards: [
-      {
-        id: 'hsk4-1',
-        hanzi: '浪漫',
-        pinyin: 'làngmàn',
-        meaning: 'Lãng mạn',
-        wordType: 'Tính từ',
-        hanViet: 'Lãng mạn',
-        levelId: 'hsk4',
-        lessonId: 'hsk4-l1',
-        exampleSentence: { hanzi: '浪漫是平淡中的陪伴。', pinyin: 'Làngmàn shì píngdàn zhōng de péibàn.', meaning: 'Lãng mạn là cùng đồng hành bên nhau.' },
-      },
-    ],
-    readingTexts: [
-      {
-        id: 'hsk4-rt-1',
-        title: 'Bài Khóa 1: Tình Yêu Đích Thực',
-        titleZh: '真正的浪漫',
-        titlePinyin: 'Zhēnzhèng de làngmàn',
-        levelId: 'hsk4',
-        lessonId: 'hsk4-l1',
-        summary: 'Ý nghĩa của sự bầu bạn trong tình cảm.',
-        sentences: [
-          { id: 's-h4-1', speaker: 'Tác giả', hanzi: '真正的浪漫是两个人互相照顾、相互陪伴。', pinyin: 'Zhēnzhèng de làngmàn shì liǎng ge rén hùxiāng zhàogù, xiānghù péibàn.', meaning: 'Sự lãng mạn chân chính là hai người cùng chăm sóc và đồng hành bên nhau.' },
-        ],
-      },
-    ],
-  },
+  // Dữ liệu đầy đủ 20 bài New HSK 4 Thượng & Hạ (新HSK教程4 上/下) được lưu trữ trực tiếp trên Cloud Firestore (không hardcode seed)
 
   // ================= HSK 5 LESSONS =================
   {
