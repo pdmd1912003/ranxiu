@@ -23,6 +23,8 @@ interface CreateFileHubPageProps {
   yctLevels?: YctLevelInfo[];
   yctLessons?: YctLesson[];
   initialTemplate?: CreateFileTemplateId;
+  controlledTemplate?: CreateFileTemplateId;
+  onTemplateChange?: (tpl: CreateFileTemplateId) => void;
   initialChars?: string;
   initialVocabItems?: VocabPrintItem[];
   initialTitle?: string;
@@ -216,6 +218,8 @@ export const CreateFileHubPage: React.FC<CreateFileHubPageProps> = ({
   yctLevels = [],
   yctLessons = [],
   initialTemplate,
+  controlledTemplate,
+  onTemplateChange,
   initialChars,
   initialVocabItems,
   initialTitle,
@@ -225,24 +229,32 @@ export const CreateFileHubPage: React.FC<CreateFileHubPageProps> = ({
 
   // If caller passed initialChars (e.g., clicking "In phiếu viết" inside a lesson), jump straight to stroke-order
   const resolvedInitial: CreateFileTemplateId =
-    initialTemplate || (initialChars ? 'stroke-order' : initialVocabItems ? 'vocab-practice' : 'hub');
+    controlledTemplate ||
+    initialTemplate ||
+    (initialChars ? 'stroke-order' : initialVocabItems ? 'vocab-practice' : 'hub');
 
-  const [activeTemplate, setActiveTemplate] = useState<CreateFileTemplateId>(resolvedInitial);
+  const [internalTemplate, setInternalTemplate] = useState<CreateFileTemplateId>(resolvedInitial);
+  const activeTemplate = controlledTemplate !== undefined ? controlledTemplate : internalTemplate;
 
   useEffect(() => {
+    if (controlledTemplate !== undefined) return;
     if (initialTemplate) {
-      setActiveTemplate(initialTemplate);
+      setInternalTemplate(initialTemplate);
     } else if (initialChars) {
-      setActiveTemplate('stroke-order');
+      setInternalTemplate('stroke-order');
     } else if (initialVocabItems) {
-      setActiveTemplate('vocab-practice');
+      setInternalTemplate('vocab-practice');
     } else {
-      setActiveTemplate('hub');
+      setInternalTemplate('hub');
     }
-  }, [initialTemplate, initialChars, initialVocabItems]);
+  }, [controlledTemplate, initialTemplate, initialChars, initialVocabItems]);
 
   const handleOpenTemplate = (tpl: CreateFileTemplateId) => {
-    setActiveTemplate(tpl);
+    if (onTemplateChange) {
+      onTemplateChange(tpl);
+    } else {
+      setInternalTemplate(tpl);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 

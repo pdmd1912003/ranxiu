@@ -26,8 +26,8 @@ import { YctIllustration, YctCustomSlotImage } from './yctIllustrations';
 import { YctFlashcardModal } from './YctFlashcardModal';
 import { YctCertificateModal } from './YctCertificateModal';
 import { RanxiuLogo } from '../components/RanxiuLogo';
-import { CreateFileHubPage } from '../components/CreateFileHubPage';
-import { YctLessonView } from './YctLessonView';
+import { CreateFileHubPage, CreateFileTemplateId } from '../components/CreateFileHubPage';
+import { YctLessonView, YctLessonTab } from './YctLessonView';
 import {
   YctMediaPickerModal,
   YctMediaPickerTarget,
@@ -45,21 +45,151 @@ interface YctPortalAppProps {
 
 type YctViewMode = 'home' | 'roadmap' | 'lesson' | 'vocab-bank' | 'stroke-worksheet';
 
+interface YctHistoryState {
+  __ranxiu: 'yct';
+  viewMode: YctViewMode;
+  levelId: YctLevelId;
+  lessonId: string;
+  lessonTab: YctLessonTab;
+  template: CreateFileTemplateId;
+}
+
+function parseYctStateFromUrl(): YctHistoryState | null {
+  if (typeof window === 'undefined') return null;
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('portal') !== 'yct') return null;
+  return {
+    __ranxiu: 'yct',
+    viewMode: (params.get('yview') as YctViewMode) || 'home',
+    levelId: (params.get('ylevel') as YctLevelId) || 'yct1',
+    lessonId: params.get('ylesson') || 'yct1-l1',
+    lessonTab: (params.get('ytab') as YctLessonTab) || 'all',
+    template: (params.get('template') as CreateFileTemplateId) || 'hub',
+  };
+}
+
+function buildYctUrl(state: YctHistoryState): string {
+  const params = new URLSearchParams();
+  params.set('portal', 'yct');
+  if (state.viewMode !== 'home') params.set('yview', state.viewMode);
+  if (state.viewMode === 'roadmap' || state.viewMode === 'lesson') {
+    params.set('ylevel', state.levelId);
+  }
+  if (state.viewMode === 'lesson') {
+    params.set('ylesson', state.lessonId);
+    if (state.lessonTab !== 'all') params.set('ytab', state.lessonTab);
+  }
+  if (state.viewMode === 'stroke-worksheet' && state.template !== 'hub') {
+    params.set('template', state.template);
+  }
+  return `${window.location.pathname}?${params.toString()}`;
+}
+
 export const YctPortalApp: React.FC<YctPortalAppProps> = ({
   teacherSession,
   onUpdateTeacherName,
   onLogout,
   onSwitchPortal,
 }) => {
-  const [viewMode, setViewMode] = useState<YctViewMode>('home');
+  const initialYct = useMemo(() => parseYctStateFromUrl(), []);
+
+  const [viewMode, setViewMode] = useState<YctViewMode>(initialYct?.viewMode || 'home');
+  const [createFileTemplate, setCreateFileTemplate] = useState<CreateFileTemplateId>(
+    initialYct?.template || 'hub'
+  );
+  const [activeLessonTab, setActiveLessonTab] = useState<YctLessonTab>(
+    initialYct?.lessonTab || 'all'
+  );
   const [worksheetPreset, setWorksheetPreset] = useState<{
     chars?: string;
     title?: string;
     returnView?: Exclude<YctViewMode, 'stroke-worksheet'>;
   } | null>(null);
-  const [activeLevelId, setActiveLevelId] = useState<YctLevelId>('yct1');
-  const [selectedLessonId, setSelectedLessonId] = useState<string>('yct1-l1');
+  const [activeLevelId, setActiveLevelId] = useState<YctLevelId>(initialYct?.levelId || 'yct1');
+  const [selectedLessonId, setSelectedLessonId] = useState<string>(
+    initialYct?.lessonId || 'yct1-l1'
+  );
   const [isSlideMode, setIsSlideMode] = useState<boolean>(false);
+
+  const hasInitYctHistoryRef = useRef<boolean>(false);
+  const isPoppingYctHistoryRef = useRef<boolean>(false);
+  const lastYctHistoryKeyRef = useRef<string>('');
+
+  // Đồng bộ URL & Browser History (pushState) cho trang YCT để nút Back / Forward của Chrome hoạt động chuẩn
+  useEffect(() => {
+    const state: YctHistoryState = {
+      __ranxiu: 'yct',
+      viewMode,
+      levelId: activeLevelId,
+      lessonId: selectedLessonId,
+      lessonTab: activeLessonTab,
+      template: createFileTemplate,
+    };
+    const newUrl = buildYctUrl(state);
+    const stateKey = JSON.stringify(state);
+
+    if (isPoppingYctHistoryRef.current) {
+      isPoppingYctHistoryRef.current = false;
+      lastYctHistoryKeyRef.current = stateKey;
+      return;
+    }
+
+    if (!hasInitYctHistoryRef.current) {
+      hasInitYctHistoryRef.current = true;
+      lastYctHistoryKeyRef.current = stateKey;
+      if (state.viewMode !== 'home') {
+        const homeState: YctHistoryState = {
+          __ranxiu: 'yct',
+          viewMode: 'home',
+          levelId: activeLevelId,
+          lessonId: selectedLessonId,
+          lessonTab: 'all',
+          template: 'hub',
+        };
+        window.history.replaceState(homeState, '', buildYctUrl(homeState));
+        window.history.pushState(state, '', newUrl);
+      } else {
+        window.history.replaceState(state, '', newUrl);
+      }
+      return;
+    }
+
+    if (lastYctHistoryKeyRef.current !== stateKey) {
+      lastYctHistoryKeyRef.current = stateKey;
+      window.history.pushState(state, '', newUrl);
+    }
+  }, [viewMode, activeLevelId, selectedLessonId, activeLessonTab, createFileTemplate]);
+
+  // Hỗ trợ nút Back / Forward của trình duyệt trong trang YCT
+  useEffect(() => {
+    const handlePopState = (event: PopStateEvent) => {
+      const evState = event.state as YctHistoryState | null;
+      const target: YctHistoryState =
+        evState && evState.__ranxiu === 'yct'
+          ? evState
+          : parseYctStateFromUrl() || {
+              __ranxiu: 'yct',
+              viewMode: 'home',
+              levelId: 'yct1',
+              lessonId: 'yct1-l1',
+              lessonTab: 'all',
+              template: 'hub',
+            };
+
+      isPoppingYctHistoryRef.current = true;
+      setIsSlideMode(false);
+      setActiveFlashcard(null);
+      setViewMode(target.viewMode);
+      setActiveLevelId(target.levelId);
+      setSelectedLessonId(target.lessonId);
+      setActiveLessonTab(target.lessonTab || 'all');
+      setCreateFileTemplate(target.template || 'hub');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   // Tự động ẩn Header khi cuộn xuống (khi chưa bấm Trình Chiếu)
   const [isHeaderHiddenOnScroll, setIsHeaderHiddenOnScroll] = useState<boolean>(false);
@@ -201,6 +331,7 @@ export const YctPortalApp: React.FC<YctPortalAppProps> = ({
   const handleEnterLesson = (lesson: YctLesson) => {
     setActiveLevelId(lesson.levelId);
     setSelectedLessonId(lesson.id);
+    setActiveLessonTab('all');
     setViewMode('lesson');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -213,6 +344,7 @@ export const YctPortalApp: React.FC<YctPortalAppProps> = ({
       title: preset?.title,
       returnView,
     });
+    setCreateFileTemplate(preset?.chars ? 'stroke-order' : 'hub');
     setViewMode('stroke-worksheet');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -757,6 +889,8 @@ export const YctPortalApp: React.FC<YctPortalAppProps> = ({
             onRequestEditAudio={handleRequestEditAudio}
             onRequestAddVideo={handleRequestAddVideo}
             onOpenStrokeWorksheet={handleOpenStrokeWorksheet}
+            initialTab={activeLessonTab}
+            onTabChange={(tab) => setActiveLessonTab(tab)}
             isSlideMode={isSlideMode}
             onToggleSlideMode={() => setIsSlideMode((s) => !s)}
           />
@@ -770,6 +904,8 @@ export const YctPortalApp: React.FC<YctPortalAppProps> = ({
             portalMode="yct"
             yctLevels={YCT_LEVELS}
             yctLessons={ALL_YCT_LESSONS}
+            controlledTemplate={createFileTemplate}
+            onTemplateChange={(tpl) => setCreateFileTemplate(tpl)}
             initialChars={worksheetPreset?.chars}
             initialTitle={worksheetPreset?.title}
             onBack={() => setViewMode(worksheetPreset?.returnView || 'home')}

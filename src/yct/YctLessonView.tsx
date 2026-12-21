@@ -64,6 +64,8 @@ interface YctLessonViewProps {
   onRequestEditAudio: (slotKey: string, title: string, currentUrl?: string) => void;
   onRequestAddVideo: (songId: string, title: string) => void;
   onOpenStrokeWorksheet: (preset?: { chars?: string; title?: string }) => void;
+  initialTab?: YctLessonTab;
+  onTabChange?: (tab: YctLessonTab) => void;
   isSlideMode?: boolean;
   onToggleSlideMode?: () => void;
 }
@@ -82,6 +84,8 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
   onRequestEditAudio,
   onRequestAddVideo,
   onOpenStrokeWorksheet,
+  initialTab = 'all',
+  onTabChange,
   isSlideMode = false,
   onToggleSlideMode,
 }) => {
@@ -97,8 +101,12 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
     setCustomImage,
   } = useYctMediaStore();
 
-  const [activeTab, setActiveTab] = useState<YctLessonTab>('all');
+  const [activeTab, setActiveTab] = useState<YctLessonTab>(initialTab);
   const [yctTabDirection, setYctTabDirection] = useState<'right' | 'left' | 'fade'>('fade');
+
+  useEffect(() => {
+    setActiveTab(initialTab);
+  }, [initialTab]);
   const [showPinyin, setShowPinyin] = useState<boolean>(true);
   const [showMeaning, setShowMeaning] = useState<boolean>(true);
 
@@ -124,6 +132,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
     const nextIdx = YCT_TAB_ORDER.indexOf(nextTab);
     setYctTabDirection(nextIdx >= prevIdx ? 'right' : 'left');
     setActiveTab(nextTab);
+    onTabChange?.(nextTab);
   };
 
   const handleDeckPrev = () => {

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { TopNav } from './components/TopNav';
 import { RanxiuLogo } from './components/RanxiuLogo';
 import { LevelSelector } from './components/LevelSelector';
@@ -8,7 +8,7 @@ import { LessonDetailView, LessonTabType } from './components/LessonDetailView';
 import { TeacherCreatorModal } from './components/TeacherCreatorModal';
 import { EditItemModal, EditModalTarget } from './components/EditItemModal';
 import { StrokeOrderModal } from './components/StrokeOrderModal';
-import { CreateFileHubPage } from './components/CreateFileHubPage';
+import { CreateFileHubPage, CreateFileTemplateId } from './components/CreateFileHubPage';
 import { TeacherLoginScreen } from './components/TeacherLoginScreen';
 import { ChangePasswordModal } from './components/ChangePasswordModal';
 import { YctPortalApp } from './yct/YctPortalApp';
@@ -34,31 +34,48 @@ import { X, Cloud, RefreshCw } from 'lucide-react';
 const NAV_STATE_KEY = 'ranxiu_last_view_state';
 
 interface NavState {
+  __ranxiu?: 'hsk';
   view: 'curriculum' | 'pinyin-chart' | 'lesson-tree' | 'lesson' | 'stroke-worksheet';
   levelId: LevelId;
   lessonId?: string;
   tab?: LessonTabType;
+  template?: CreateFileTemplateId;
 }
 
-function getInitialNavState(): NavState {
-  if (typeof window === 'undefined') {
-    return { view: 'curriculum', levelId: 'hsk1', tab: 'vocab-list' };
-  }
-
-  // 1. URL search params (khi reload F5 hoặc mở link trực tiếp)
+function parseNavStateFromUrl(): NavState | null {
+  if (typeof window === 'undefined') return null;
   const params = new URLSearchParams(window.location.search);
   const viewParam = params.get('view') as NavState['view'] | null;
   const levelParam = params.get('level') as LevelId | null;
   const lessonParam = params.get('lesson') || undefined;
   const tabParam = params.get('tab') as LessonTabType | null;
+  const templateParam = params.get('template') as CreateFileTemplateId | null;
 
-  if (viewParam) {
+  if (viewParam || levelParam || lessonParam || tabParam || templateParam) {
     return {
-      view: viewParam,
+      __ranxiu: 'hsk',
+      view: viewParam || 'curriculum',
       levelId: levelParam || 'hsk1',
       lessonId: lessonParam,
       tab: tabParam || 'vocab-list',
+      template: templateParam || 'hub',
     };
+  }
+  return null;
+}
+
+function getInitialNavState(): { state: NavState; restoredFromStorage: boolean } {
+  if (typeof window === 'undefined') {
+    return {
+      state: { __ranxiu: 'hsk', view: 'curriculum', levelId: 'hsk1', tab: 'vocab-list', template: 'hub' },
+      restoredFromStorage: false,
+    };
+  }
+
+  // 1. URL search params (khi reload F5 hoặc mở link trực tiếp)
+  const fromUrl = parseNavStateFromUrl();
+  if (fromUrl) {
+    return { state: fromUrl, restoredFromStorage: false };
   }
 
   // 2. LocalStorage lưu trạng thái lần gần nhất
@@ -67,18 +84,47 @@ function getInitialNavState(): NavState {
     if (saved) {
       const parsed = JSON.parse(saved);
       if (parsed && parsed.view) {
-        return parsed;
+        return {
+          state: {
+            __ranxiu: 'hsk',
+            view: parsed.view,
+            levelId: parsed.levelId || 'hsk1',
+            lessonId: parsed.lessonId,
+            tab: parsed.tab || 'vocab-list',
+            template: parsed.template || 'hub',
+          },
+          restoredFromStorage: parsed.view !== 'curriculum',
+        };
       }
     }
-  } catch (e) {
+  } catch {
     //
   }
 
-  return { view: 'curriculum', levelId: 'hsk1', tab: 'vocab-list' };
+  return {
+    state: { __ranxiu: 'hsk', view: 'curriculum', levelId: 'hsk1', tab: 'vocab-list', template: 'hub' },
+    restoredFromStorage: false,
+  };
+}
+
+function buildHskUrl(state: NavState): string {
+  const params = new URLSearchParams();
+  if (state.view !== 'curriculum') params.set('view', state.view);
+  if (state.levelId && state.view !== 'curriculum' && state.view !== 'stroke-worksheet' && state.view !== 'pinyin-chart') {
+    params.set('level', state.levelId);
+  }
+  if (state.lessonId && state.view === 'lesson') params.set('lesson', state.lessonId);
+  if (state.tab && state.view === 'lesson') params.set('tab', state.tab);
+  if (state.template && state.view === 'stroke-worksheet' && state.template !== 'hub') {
+    params.set('template', state.template);
+  }
+  const qs = params.toString();
+  return qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
 }
 
 export default function App() {
-  const initialNav = useMemo(() => getInitialNavState(), []);
+  const initialBoot = useMemo(() => getInitialNavState(), []);
+  const initialNav = initialBoot.state;
 
   // Quản lý 2 trang độc lập hoàn toàn (HSK & YCT), chọn trang trước khi đăng nhập
   const [activePortal, setActivePortalState] = useState<PortalType | null>(() => {
@@ -106,6 +152,9 @@ export default function App() {
   const [currentView, setCurrentView] = useState<
     'curriculum' | 'pinyin-chart' | 'lesson-tree' | 'lesson' | 'stroke-worksheet'
   >(initialNav.view);
+  const [createFileTemplate, setCreateFileTemplate] = useState<CreateFileTemplateId>(
+    initialNav.template || 'hub'
+  );
   const [worksheetPreset, setWorksheetPreset] = useState<{ chars?: string; title?: string } | null>(null);
   const [activeLevelId, setActiveLevelId] = useState<LevelId>(initialNav.levelId);
   const [selectedLessonId, setSelectedLessonId] = useState<string | undefined>(
@@ -114,6 +163,9 @@ export default function App() {
   const [initialLessonTab, setInitialLessonTab] = useState<LessonTabType>(
     initialNav.tab || 'vocab-list'
   );
+  const hasInitHskHistoryRef = useRef<boolean>(false);
+  const isPoppingHskHistoryRef = useRef<boolean>(false);
+  const lastHskHistoryKeyRef = useRef<string>('');
   const [isSlideModeActive, setIsSlideModeActive] = useState<boolean>(false);
   const [isTeacherModalOpen, setIsTeacherModalOpen] = useState<boolean>(false);
   const [teacherModalDefaultLevel, setTeacherModalDefaultLevel] = useState<LevelId>('hsk1');
@@ -123,41 +175,88 @@ export default function App() {
   const [editTarget, setEditTarget] = useState<EditModalTarget>(null);
   const [strokeChar, setStrokeChar] = useState<string | null>(null);
 
-  // Chỉ đồng bộ URL và Firestore của trang HSK khi đang ở trang HSK
+  // Đồng bộ URL & Browser History (pushState) cho trang HSK để nút Back / Forward của Chrome hoạt động chính xác
   useEffect(() => {
-    if (activePortal !== 'hsk') return;
+    if (activePortal !== 'hsk') {
+      hasInitHskHistoryRef.current = false;
+      lastHskHistoryKeyRef.current = '';
+      return;
+    }
+
     const navState: NavState = {
+      __ranxiu: 'hsk',
       view: currentView,
       levelId: activeLevelId,
       lessonId: selectedLessonId,
       tab: initialLessonTab,
+      template: createFileTemplate,
     };
+
     try {
       localStorage.setItem(NAV_STATE_KEY, JSON.stringify(navState));
     } catch {
       //
     }
 
-    const params = new URLSearchParams();
-    if (currentView !== 'curriculum') params.set('view', currentView);
-    if (activeLevelId) params.set('level', activeLevelId);
-    if (selectedLessonId && currentView === 'lesson') params.set('lesson', selectedLessonId);
-    if (initialLessonTab && currentView === 'lesson') params.set('tab', initialLessonTab);
+    const newUrl = buildHskUrl(navState);
+    const stateKey = JSON.stringify(navState);
 
-    const qs = params.toString();
-    const newUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
-    window.history.replaceState(navState, '', newUrl);
-  }, [activePortal, currentView, activeLevelId, selectedLessonId, initialLessonTab]);
+    if (isPoppingHskHistoryRef.current) {
+      isPoppingHskHistoryRef.current = false;
+      lastHskHistoryKeyRef.current = stateKey;
+      return;
+    }
+
+    if (!hasInitHskHistoryRef.current) {
+      hasInitHskHistoryRef.current = true;
+      lastHskHistoryKeyRef.current = stateKey;
+      // Nếu vừa mở lại ở trang con (từ localStorage hoặc link sâu), đặt trang chủ ở dưới để bấm Back quay về Trang chủ thay vì thoát web
+      if (navState.view !== 'curriculum') {
+        const homeState: NavState = {
+          __ranxiu: 'hsk',
+          view: 'curriculum',
+          levelId: activeLevelId,
+          tab: 'vocab-list',
+          template: 'hub',
+        };
+        window.history.replaceState(homeState, '', window.location.pathname);
+        window.history.pushState(navState, '', newUrl);
+      } else {
+        window.history.replaceState(navState, '', newUrl);
+      }
+      return;
+    }
+
+    if (lastHskHistoryKeyRef.current !== stateKey) {
+      lastHskHistoryKeyRef.current = stateKey;
+      window.history.pushState(navState, '', newUrl);
+    }
+  }, [activePortal, currentView, activeLevelId, selectedLessonId, initialLessonTab, createFileTemplate]);
 
   // Hỗ trợ nút Back / Forward trên trình duyệt cho trang HSK
   useEffect(() => {
     if (activePortal !== 'hsk') return;
-    const handlePopState = () => {
-      const state = getInitialNavState();
-      setCurrentView(state.view);
-      setActiveLevelId(state.levelId);
-      setSelectedLessonId(state.lessonId);
-      if (state.tab) setInitialLessonTab(state.tab);
+    const handlePopState = (event: PopStateEvent) => {
+      const evState = event.state as NavState | null;
+      const target: NavState =
+        evState && evState.__ranxiu === 'hsk'
+          ? evState
+          : parseNavStateFromUrl() || {
+              __ranxiu: 'hsk',
+              view: 'curriculum',
+              levelId: 'hsk1',
+              tab: 'vocab-list',
+              template: 'hub',
+            };
+
+      isPoppingHskHistoryRef.current = true;
+      setIsSlideModeActive(false);
+      setCurrentView(target.view);
+      setActiveLevelId(target.levelId || 'hsk1');
+      setSelectedLessonId(target.lessonId);
+      setInitialLessonTab(target.tab || 'vocab-list');
+      setCreateFileTemplate(target.template || 'hub');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
     window.addEventListener('popstate', handlePopState);
@@ -223,6 +322,7 @@ export default function App() {
 
   const handleOpenStrokeWorksheet = (preset?: { chars?: string; title?: string }) => {
     setWorksheetPreset(preset || null);
+    setCreateFileTemplate(preset?.chars ? 'stroke-order' : 'hub');
     setCurrentView('stroke-worksheet');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -413,6 +513,8 @@ export default function App() {
           <CreateFileHubPage
             lessons={lessons}
             portalMode="hsk"
+            controlledTemplate={createFileTemplate}
+            onTemplateChange={(tpl) => setCreateFileTemplate(tpl)}
             initialChars={worksheetPreset?.chars}
             initialTitle={worksheetPreset?.title}
             onBack={handleGoHome}
