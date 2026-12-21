@@ -15,8 +15,9 @@ import {
   FileText,
   Sparkles,
 } from 'lucide-react';
-import { Lesson, LevelId } from '../types';
+import { Lesson } from '../types';
 import { LEVELS } from '../data/curriculumData';
+import { YctLesson, YctLevelInfo } from '../yct/yctTypes';
 import {
   HanziStrokeData,
   CharMeta,
@@ -24,6 +25,7 @@ import {
   getCachedStrokeData,
   extractUniqueHanzi,
   buildCharMetadataIndex,
+  buildYctCharMetadataIndex,
 } from '../utils/hanziStrokeData';
 
 export type TemplateMode = 'stroke-order' | 'big-char';
@@ -49,6 +51,7 @@ export interface WorksheetSettings {
   opacityPercent: number; // 10 - 100
   fontSizePercent: number; // 50 - 95
   showPinyin: boolean;
+  showHanViet: boolean;
   showMeaning: boolean;
 }
 
@@ -68,10 +71,32 @@ const DEFAULT_SETTINGS: WorksheetSettings = {
   opacityPercent: 30,
   fontSizePercent: 80,
   showPinyin: true,
+  showHanViet: true,
+  showMeaning: true,
+};
+
+const YCT_DEFAULT_SETTINGS: WorksheetSettings = {
+  templateMode: 'stroke-order',
+  title: '',
+  showHeader: true,
+  gridType: 'mi',
+  gridColor: 'green',
+  columnsPerRow: 10,
+  traceRows: 1,
+  blankRows: 1,
+  traceCountPerRow: 10,
+  scriptStyle: 'khai',
+  khaiFont: 'cnstroke',
+  traceStyle: 'faded',
+  opacityPercent: 35,
+  fontSizePercent: 82,
+  showPinyin: true,
+  showHanViet: false,
   showMeaning: true,
 };
 
 const DEFAULT_CHARS = '永远学习汉字';
+const YCT_DEFAULT_CHARS = '你好我叫星星';
 
 const GRID_COLOR_MAP: Record<
   GridColor,
@@ -125,7 +150,10 @@ interface CharacterBlockLayout {
 }
 
 interface StrokeWorksheetPageProps {
-  lessons: Lesson[];
+  lessons?: Lesson[];
+  portalMode?: 'hsk' | 'yct';
+  yctLevels?: YctLevelInfo[];
+  yctLessons?: YctLesson[];
   initialChars?: string;
   initialTitle?: string;
   onBack: () => void;
@@ -342,14 +370,22 @@ const HanziCellGlyph: React.FC<{
 };
 
 export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
-  lessons,
+  lessons = [],
+  portalMode = 'hsk',
+  yctLevels = [],
+  yctLessons = [],
   initialChars,
   initialTitle,
   onBack,
 }) => {
-  const [rawInput, setRawInput] = useState<string>(initialChars || DEFAULT_CHARS);
+  const isYct = portalMode === 'yct';
+  const baseDefaults = isYct ? YCT_DEFAULT_SETTINGS : DEFAULT_SETTINGS;
+
+  const [rawInput, setRawInput] = useState<string>(
+    initialChars || (isYct ? YCT_DEFAULT_CHARS : DEFAULT_CHARS)
+  );
   const [settings, setSettings] = useState<WorksheetSettings>(() => ({
-    ...DEFAULT_SETTINGS,
+    ...baseDefaults,
     title: initialTitle || '',
   }));
   const [customMetaOverrides, setCustomMetaOverrides] = useState<Record<string, Partial<CharMeta>>>({});
@@ -358,8 +394,8 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
   const [strokeMap, setStrokeMap] = useState<Record<string, HanziStrokeData | null>>({});
   const [loadingCount, setLoadingCount] = useState<number>(0);
 
-  // HSK Picker Modal state
-  const [pickerLevelId, setPickerLevelId] = useState<LevelId>('hsk1');
+  // Picker Modal state (supports both HSK and YCT level IDs)
+  const [pickerLevelId, setPickerLevelId] = useState<string>(isYct ? 'yct1' : 'hsk1');
   const [pickerSelectedChars, setPickerSelectedChars] = useState<string[]>([]);
 
   // Responsive preview scaling
@@ -392,8 +428,11 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
 
   const uniqueChars = useMemo(() => extractUniqueHanzi(rawInput), [rawInput]);
 
-  // Auto metadata index built from Ranxiu curriculum + common Hanzi dict
-  const autoMetaIndex = useMemo(() => buildCharMetadataIndex(lessons), [lessons]);
+  // Auto metadata index built from Ranxiu HSK or YCT curriculum + common Hanzi dict
+  const autoMetaIndex = useMemo(
+    () => (isYct ? buildYctCharMetadataIndex(yctLessons) : buildCharMetadataIndex(lessons)),
+    [isYct, yctLessons, lessons]
+  );
 
   // Fetch stroke order JSON data for every unique character
   useEffect(() => {
@@ -473,14 +512,14 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
   };
 
   const handleResetDefaults = () => {
-    setSettings({ ...DEFAULT_SETTINGS });
+    setSettings({ ...baseDefaults });
   };
 
   // Build rows & exact A4 pagination for every character
   const pages = useMemo<CharacterBlockLayout[][]>(() => {
     const cols = settings.columnsPerRow;
     const cellSizeMm = USABLE_WIDTH_MM / cols;
-    const showInfoBar = settings.showPinyin || settings.showMeaning;
+    const showInfoBar = settings.showPinyin || settings.showMeaning || settings.showHanViet;
     const infoBarHeightMm = showInfoBar ? 5.2 : 0;
     const blockGapMm = 3.5;
 
@@ -598,8 +637,41 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [uniqueChars, strokeMap, settings, customMetaOverrides, autoMetaIndex]);
 
-  // Available HSK levels for Picker Modal
+  // Available levels (HSK or YCT) for Picker Modal
   const pickerLevels = useMemo(() => {
+    if (isYct) {
+      return yctLevels.map((lvl) => {
+        const lvlLessons = yctLessons
+          .filter((l) => l.levelId === lvl.id)
+          .sort((a, b) => a.lessonNumber - b.lessonNumber);
+        const seenInLevel = new Set<string>();
+        const lessonGroups = lvlLessons
+          .map((lesson) => {
+            const charsInLesson: string[] = [];
+            for (const item of [...(lesson.vocabItems || []), ...(lesson.keySentences || [])]) {
+              const matches = item.hanzi.match(/[\u4e00-\u9fff]/g) || [];
+              for (const ch of matches) {
+                if (!seenInLevel.has(ch)) {
+                  seenInLevel.add(ch);
+                  charsInLesson.push(ch);
+                }
+              }
+            }
+            return {
+              id: lesson.id,
+              title: `${lesson.themeEmoji} Bài ${lesson.lessonNumber}: ${lesson.titleZh} (${lesson.titleVi})`,
+              chars: charsInLesson,
+            };
+          })
+          .filter((g) => g.chars.length > 0);
+        return {
+          level: { id: lvl.id, title: lvl.title },
+          lessonGroups,
+          totalChars: seenInLevel.size,
+        };
+      });
+    }
+
     return LEVELS.filter((lvl) => lvl.id !== 'pinyin').map((lvl) => {
       const lvlLessons = lessons
         .filter((l) => l.levelId === lvl.id)
@@ -618,18 +690,19 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
             }
           }
           return {
-            lesson,
+            id: lesson.id,
+            title: lesson.titleVi,
             chars: charsInLesson,
           };
         })
         .filter((g) => g.chars.length > 0);
       return {
-        level: lvl,
+        level: { id: lvl.id, title: lvl.title },
         lessonGroups,
         totalChars: seenInLevel.size,
       };
     });
-  }, [lessons]);
+  }, [isYct, yctLevels, yctLessons, lessons]);
 
   const activePickerLevelData = useMemo(
     () => pickerLevels.find((p) => p.level.id === pickerLevelId) || pickerLevels[0],
@@ -693,7 +766,11 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
   const colorTheme = GRID_COLOR_MAP[settings.gridColor];
   const effectiveTitle =
     settings.title.trim() ||
-    (settings.templateMode === 'big-char'
+    (isYct
+      ? settings.templateMode === 'big-char'
+        ? 'Phiếu luyện viết YCT · Ô chữ lớn'
+        : 'Phiếu luyện viết YCT · Theo thứ tự nét'
+      : settings.templateMode === 'big-char'
       ? 'Luyện viết chữ Hán · Ô chữ lớn'
       : 'Luyện viết theo thứ tự nét');
 
@@ -712,17 +789,27 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
           </button>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <div className="w-10 h-10 rounded-lg bg-[#DCFCE7] border-2 border-black flex items-center justify-center font-hanzi text-xl text-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)] shrink-0">
+            <div
+              className={`w-10 h-10 rounded-lg border-2 border-black flex items-center justify-center font-hanzi text-xl text-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)] shrink-0 ${
+                isYct ? 'bg-[#FEF08A]' : 'bg-[#DCFCE7]'
+              }`}
+            >
               笔
             </div>
             <div>
               <h1 className="text-xl sm:text-2xl font-black text-black tracking-tight leading-tight">
-                {settings.templateMode === 'big-char'
+                {isYct
+                  ? settings.templateMode === 'big-char'
+                    ? 'Tạo phiếu luyện viết YCT · Ô chữ lớn'
+                    : 'Tạo phiếu luyện viết YCT theo thứ tự nét'
+                  : settings.templateMode === 'big-char'
                   ? 'Luyện viết ô chữ lớn'
                   : 'Luyện viết theo thứ tự nét'}
               </h1>
               <p className="text-xs text-zinc-600 font-semibold mt-0.5">
-                {settings.templateMode === 'big-char'
+                {isYct
+                  ? 'Thiết kế riêng cho thiếu nhi YCT: ô Mễ tự to rõ, hướng dẫn nét đỏ từng bước, chọn chữ trực tiếp từ YCT 1–6.'
+                  : settings.templateMode === 'big-char'
                   ? 'Mỗi chữ: ô mẫu lớn 2×2 bên trái → các hàng chữ mờ để tô và luyện viết.'
                   : 'Mỗi chữ: ô mẫu → từng bước thêm nét (nét mới tô đỏ) → hàng chữ mờ để tô.'}
               </p>
@@ -776,7 +863,9 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
                 Chưa có chữ Hán nào để tạo bản in
               </p>
               <p className="text-xs text-zinc-500 font-medium">
-                Nhập chữ Hán vào ô bên phải hoặc bấm &quot;Chọn chữ theo cấp HSK&quot; để bắt đầu.
+                {isYct
+                  ? 'Nhập chữ Hán vào ô bên phải hoặc bấm "Chọn chữ theo cấp YCT" để bắt đầu.'
+                  : 'Nhập chữ Hán vào ô bên phải hoặc bấm "Chọn chữ theo cấp HSK" để bắt đầu.'}
               </p>
             </div>
           ) : (
@@ -814,7 +903,7 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
                           transform: 'rotate(-24deg)',
                         }}
                       >
-                        RANXIU
+                        {isYct ? 'RANXIU YCT' : 'RANXIU'}
                       </span>
                     </div>
 
@@ -831,11 +920,21 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
                           {effectiveTitle}
                         </h2>
                         <div
-                          className="flex items-center justify-end gap-8 text-zinc-700 font-semibold mt-1.5"
+                          className="flex items-center justify-end gap-6 text-zinc-700 font-semibold mt-1.5"
                           style={{ fontSize: '11px' }}
                         >
-                          <span>Họ tên: __________________________</span>
-                          <span>Ngày: ________________</span>
+                          {isYct ? (
+                            <>
+                              <span>Họ tên bé: ______________________</span>
+                              <span>Lớp: ____________</span>
+                              <span>Ngày: ______________</span>
+                            </>
+                          ) : (
+                            <>
+                              <span>Họ tên: __________________________</span>
+                              <span>Ngày: ________________</span>
+                            </>
+                          )}
                         </div>
                       </div>
                     )}
@@ -843,7 +942,8 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
                     {/* Character Blocks */}
                     <div className="relative z-10 flex flex-col" style={{ gap: '3.5mm' }}>
                       {pageBlocks.map((block) => {
-                        const showInfoBar = settings.showPinyin || settings.showMeaning;
+                        const showInfoBar =
+                          settings.showPinyin || settings.showMeaning || settings.showHanViet;
                         const strokeCount = block.strokeData?.strokes.length || 0;
 
                         return (
@@ -858,13 +958,13 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
                                   fontSize: '10.5px',
                                 }}
                               >
-                                {block.meta.hanViet && (
+                                {settings.showHanViet && block.meta.hanViet && (
                                   <span className="font-black uppercase text-zinc-900 tracking-wide shrink-0">
                                     {block.meta.hanViet}
                                   </span>
                                 )}
                                 {settings.showPinyin && block.meta.pinyin && (
-                                  <span className="font-semibold text-zinc-700 shrink-0">
+                                  <span className="font-semibold text-zinc-800 shrink-0">
                                     {block.meta.pinyin}
                                   </span>
                                 )}
@@ -1025,7 +1125,11 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
                         fontSize: '9.5px',
                       }}
                     >
-                      <span>Ranxiu · Luyện viết chữ Hán theo thứ tự nét</span>
+                      <span>
+                        {isYct
+                          ? 'Ranxiu YCT · Luyện viết chữ Hán theo thứ tự nét cho thiếu nhi'
+                          : 'Ranxiu · Luyện viết chữ Hán theo thứ tự nét'}
+                      </span>
                       <span>
                         Trang {pageIdx + 1} / {pages.length}
                       </span>
@@ -1115,10 +1219,14 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
               <button
                 type="button"
                 onClick={openHskPicker}
-                className="cute-btn flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#DCFCE7] hover:bg-emerald-200 text-black text-xs font-black"
+                className={`cute-btn flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-black text-xs font-black ${
+                  isYct
+                    ? 'bg-[#FEF08A] hover:bg-amber-300'
+                    : 'bg-[#DCFCE7] hover:bg-emerald-200'
+                }`}
               >
                 <BookOpen className="w-3.5 h-3.5" />
-                <span>Chọn chữ theo cấp HSK</span>
+                <span>{isYct ? 'Chọn chữ theo cấp YCT' : 'Chọn chữ theo cấp HSK'}</span>
               </button>
               <button
                 type="button"
@@ -1196,6 +1304,86 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
               </div>
             )}
           </section>
+
+          {/* YCT Quick Kid-Friendly Presets */}
+          {isYct && (
+            <section className="bg-[#FFFDF7] border-2 border-black rounded-lg p-4 shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.85)] space-y-2.5">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-black text-black">🎈 Cỡ ô gợi ý cho bé YCT</h3>
+                <span className="text-[10px] font-bold text-emerald-800 bg-[#DCFCE7] px-2 py-0.5 rounded-full border border-black/30">
+                  1 chạm
+                </span>
+              </div>
+              <div className="grid grid-cols-1 gap-1.5">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setSettings((prev) => ({
+                      ...prev,
+                      columnsPerRow: 8,
+                      traceCountPerRow: 8,
+                      traceRows: 1,
+                      blankRows: 1,
+                      gridType: 'mi',
+                      gridColor: 'green',
+                    }))
+                  }
+                  className={`px-3 py-2 rounded-xl border-2 text-left text-xs font-black transition-all flex items-center justify-between ${
+                    settings.columnsPerRow === 8 && settings.gridType === 'mi'
+                      ? 'bg-[#DCFCE7] border-black text-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]'
+                      : 'bg-white border-black/25 text-zinc-800 hover:border-black'
+                  }`}
+                >
+                  <span>🐣 Bé mới tập viết (Ô to)</span>
+                  <span className="text-[10px] font-bold text-zinc-500">8 ô · Mễ tự</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setSettings((prev) => ({
+                      ...prev,
+                      columnsPerRow: 10,
+                      traceCountPerRow: 10,
+                      traceRows: 1,
+                      blankRows: 1,
+                      gridType: 'mi',
+                      gridColor: 'green',
+                    }))
+                  }
+                  className={`px-3 py-2 rounded-xl border-2 text-left text-xs font-black transition-all flex items-center justify-between ${
+                    settings.columnsPerRow === 10 && settings.gridType === 'mi'
+                      ? 'bg-[#FEF08A] border-black text-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]'
+                      : 'bg-white border-black/25 text-zinc-800 hover:border-black'
+                  }`}
+                >
+                  <span>✏️ Chuẩn tiểu học YCT</span>
+                  <span className="text-[10px] font-bold text-zinc-500">10 ô · Mễ tự</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setSettings((prev) => ({
+                      ...prev,
+                      columnsPerRow: 12,
+                      traceCountPerRow: 12,
+                      traceRows: 1,
+                      blankRows: 0,
+                      gridType: 'tian',
+                      gridColor: 'gray',
+                    }))
+                  }
+                  className={`px-3 py-2 rounded-xl border-2 text-left text-xs font-black transition-all flex items-center justify-between ${
+                    settings.columnsPerRow === 12 && settings.blankRows === 0
+                      ? 'bg-[#FCE7F3] border-black text-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]'
+                      : 'bg-white border-black/25 text-zinc-800 hover:border-black'
+                  }`}
+                >
+                  <span>📄 Tiết kiệm giấy (6 chữ/trang)</span>
+                  <span className="text-[10px] font-bold text-zinc-500">12 ô · Điền tự</span>
+                </button>
+              </div>
+            </section>
+          )}
 
           {/* 3. Trang */}
           <section className="bg-white border-2 border-black rounded-lg p-4 shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.85)] space-y-3">
@@ -1578,6 +1766,27 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
             </div>
 
             <div className="flex items-center justify-between">
+              <span className="text-xs font-bold text-zinc-800">Hán Việt</span>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={settings.showHanViet}
+                onClick={() =>
+                  setSettings((prev) => ({ ...prev, showHanViet: !prev.showHanViet }))
+                }
+                className={`w-11 h-6 rounded-full border-2 border-black transition-colors relative ${
+                  settings.showHanViet ? 'bg-black' : 'bg-zinc-200'
+                }`}
+              >
+                <span
+                  className={`block w-4 h-4 rounded-full bg-white border border-black transition-transform absolute top-0.5 ${
+                    settings.showHanViet ? 'translate-x-5' : 'translate-x-0.5'
+                  }`}
+                />
+              </button>
+            </div>
+
+            <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-zinc-800">Nghĩa</span>
               <button
                 type="button"
@@ -1641,7 +1850,9 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
                   Chọn chữ Hán để tạo file luyện viết
                 </h3>
                 <p className="text-xs text-zinc-600 font-semibold">
-                  Chọn theo từng bài học hoặc từng chữ từ giáo trình HSK của Ranxiu
+                  {isYct
+                    ? 'Chọn theo từng bài học hoặc từng chữ từ giáo trình YCT 1–6 của Ranxiu'
+                    : 'Chọn theo từng bài học hoặc từng chữ từ giáo trình HSK của Ranxiu'}
                 </p>
               </div>
               <button
@@ -1681,16 +1892,16 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
                   Cấp độ này hiện chưa có bài học từ vựng. Bạn có thể tạo bài mới hoặc nhập chữ trực tiếp.
                 </div>
               ) : (
-                activePickerLevelData.lessonGroups.map(({ lesson, chars }) => {
+                activePickerLevelData.lessonGroups.map(({ id, title, chars }) => {
                   const allSelected = chars.every((ch) => pickerSelectedChars.includes(ch));
                   return (
                     <div
-                      key={lesson.id}
+                      key={id}
                       className="border-2 border-black/20 rounded-lg p-3.5 bg-[#FAF6EE]/40 space-y-2.5"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <div className="font-black text-xs sm:text-sm text-black">
-                          {lesson.titleVi}{' '}
+                          {title}{' '}
                           <span className="text-zinc-500 font-bold">({chars.length})</span>
                         </div>
                         <button

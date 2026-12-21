@@ -26,11 +26,14 @@ import {
   Play,
   Pause,
   Link2,
+  PenTool,
+  Printer,
 } from 'lucide-react';
 import { YctLesson, YctLevelInfo, YctFlashcardItem } from './yctTypes';
 import { YctIllustration, YctCustomSlotImage } from './yctIllustrations';
 import { YctClickableText } from './YctClickableText';
 import { YctDialogueAudioBar } from './YctDialogueAudioBar';
+import { YctStrokePracticeSection } from './YctStrokePracticeSection';
 import {
   useYctMediaStore,
   getYouTubeEmbedUrl,
@@ -46,6 +49,7 @@ export type YctLessonTab =
   | 'dialogue'
   | 'story-song'
   | 'activity'
+  | 'stroke-practice'
   | 'mock-test';
 
 interface YctLessonViewProps {
@@ -59,6 +63,7 @@ interface YctLessonViewProps {
   onRequestEditImage: (slotKey: string, title: string, currentUrl?: string) => void;
   onRequestEditAudio: (slotKey: string, title: string, currentUrl?: string) => void;
   onRequestAddVideo: (songId: string, title: string) => void;
+  onOpenStrokeWorksheet: (preset?: { chars?: string; title?: string }) => void;
   isSlideMode?: boolean;
   onToggleSlideMode?: () => void;
 }
@@ -76,6 +81,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
   onRequestEditImage,
   onRequestEditAudio,
   onRequestAddVideo,
+  onOpenStrokeWorksheet,
   isSlideMode = false,
   onToggleSlideMode,
 }) => {
@@ -458,6 +464,12 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
               icon: Gamepad2,
               color: 'bg-[#FFEDD5]',
             },
+            {
+              id: 'stroke-practice',
+              label: '✏️ Tập viết nét chữ',
+              icon: PenTool,
+              color: 'bg-[#DCFCE7]',
+            },
             ...(activeLesson.mockQuestions.length > 0
               ? [
                   {
@@ -488,6 +500,17 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
           })}
         </div>
       </div>
+
+      {/* =================================================================== */}
+      {/* PHẦN TẬP VIẾT CHỮ HÁN THEO THỨ TỰ NÉT (INTERACTIVE + IN PDF A4) */}
+      {/* =================================================================== */}
+      {activeTab === 'stroke-practice' && (
+        <YctStrokePracticeSection
+          lesson={activeLesson}
+          levelInfo={levelInfo}
+          onOpenPrintWorksheet={onOpenStrokeWorksheet}
+        />
+      )}
 
       {/* =================================================================== */}
       {/* PHẦN 1: FLASHCARD TỪ VỰNG & MẪU CÂU (Y HỆT HÌNH THỨ 2 CỦA NGƯỜI DÙNG) */}
@@ -674,6 +697,33 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
                   Bấm vào ô Pinyin hoặc Nghĩa trên thẻ để bật/tắt · Bấm vào thẻ để mở lớn & tập viết
                 </p>
               </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setActiveTab('stroke-practice')}
+                className="cute-btn px-3 py-1.5 rounded-xl bg-[#FEF08A] hover:bg-amber-300 text-black text-xs font-black flex items-center gap-1.5 cursor-pointer"
+              >
+                <PenTool className="w-3.5 h-3.5" />
+                <span>Tập viết nét chữ</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const chars = [...activeLesson.vocabItems, ...activeLesson.keySentences]
+                    .map((i) => i.hanzi)
+                    .join('');
+                  onOpenStrokeWorksheet({
+                    chars,
+                    title: `YCT ${levelInfo.bookNumber} · Bài ${activeLesson.lessonNumber}: ${activeLesson.titleZh} (${activeLesson.titleVi})`,
+                  });
+                }}
+                className="cute-btn px-3 py-1.5 rounded-xl bg-[#DCFCE7] hover:bg-emerald-200 text-black text-xs font-black flex items-center gap-1.5 cursor-pointer"
+              >
+                <Printer className="w-3.5 h-3.5" />
+                <span>In phiếu viết A4</span>
+              </button>
             </div>
           </div>
 

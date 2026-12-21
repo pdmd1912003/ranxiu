@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import HanziWriter from 'hanzi-writer';
+import confetti from 'canvas-confetti';
 import {
   X,
   Volume2,
@@ -9,6 +10,8 @@ import {
   Sparkles,
   PenTool,
   RotateCcw,
+  Play,
+  CheckCircle2,
 } from 'lucide-react';
 import { YctFlashcardItem } from './yctTypes';
 import { YctIllustration } from './yctIllustrations';
@@ -36,6 +39,8 @@ export const YctFlashcardModal: React.FC<YctFlashcardModalProps> = ({
   const [showPinyin, setShowPinyin] = useState<boolean>(initialShowPinyin);
   const [showMeaning, setShowMeaning] = useState<boolean>(initialShowMeaning);
   const [showStrokeMode, setShowStrokeMode] = useState<boolean>(false);
+  const [isQuizWriting, setIsQuizWriting] = useState<boolean>(false);
+  const [quizCompletedIndices, setQuizCompletedIndices] = useState<number[]>([]);
   const containerRefs = useRef<(HTMLDivElement | null)[]>([]);
   const writersRef = useRef<HanziWriter[]>([]);
 
@@ -73,9 +78,11 @@ export const YctFlashcardModal: React.FC<YctFlashcardModalProps> = ({
   useEffect(() => {
     if (!item || !showStrokeMode || cjkChars.length === 0) return;
 
+    setIsQuizWriting(false);
+    setQuizCompletedIndices([]);
     writersRef.current = [];
     const writers: HanziWriter[] = [];
-    const boxW = cjkChars.length <= 1 ? 160 : cjkChars.length === 2 ? 125 : 95;
+    const boxW = cjkChars.length <= 1 ? 176 : cjkChars.length === 2 ? 132 : 100;
 
     cjkChars.forEach((char, idx) => {
       const el = containerRefs.current[idx];
@@ -87,15 +94,16 @@ export const YctFlashcardModal: React.FC<YctFlashcardModalProps> = ({
           height: boxW,
           padding: 8,
           strokeColor: '#18181b',
-          outlineColor: '#e4e4e7',
+          outlineColor: '#d4d4d8',
           showOutline: true,
-          strokeAnimationSpeed: 1,
-          delayBetweenStrokes: 250,
+          strokeAnimationSpeed: 0.85,
+          delayBetweenStrokes: 340,
           delayBetweenLoops: 1500,
           drawingColor: '#10b981',
+          drawingWidth: 20,
           highlightColor: '#ec4899',
           charDataLoader: (charToLoad, onComplete, onError) => {
-            fetch(`https://cdn.jsdelivr.net/npm/hanzi-writer-data@latest/${charToLoad}.json`)
+            fetch(`https://cdn.jsdelivr.net/npm/hanzi-writer-data@latest/${encodeURIComponent(charToLoad)}.json`)
               .then((r) => (r.ok ? r.json() : Promise.reject()))
               .then((data) => onComplete(data))
               .catch(() => onError && onError());
@@ -110,6 +118,40 @@ export const YctFlashcardModal: React.FC<YctFlashcardModalProps> = ({
 
     writersRef.current = writers;
   }, [item?.id, item?.hanzi, showStrokeMode, cjkChars]);
+
+  const handleStartModalQuiz = () => {
+    setIsQuizWriting(true);
+    setQuizCompletedIndices([]);
+    writersRef.current.forEach((w, idx) => {
+      w.quiz({
+        leniency: 1.35,
+        showHintAfterMisses: 2,
+        highlightOnComplete: true,
+        onComplete: () => {
+          setQuizCompletedIndices((prev) => {
+            const next = prev.includes(idx) ? prev : [...prev, idx];
+            if (next.length === cjkChars.length) {
+              try {
+                confetti({ particleCount: 45, spread: 65, origin: { y: 0.7 } });
+              } catch {
+                //
+              }
+            }
+            return next;
+          });
+        },
+      });
+    });
+  };
+
+  const handleWatchModalAnimation = () => {
+    setIsQuizWriting(false);
+    setQuizCompletedIndices([]);
+    writersRef.current.forEach((w) => {
+      w.cancelQuiz();
+      w.loopCharacterAnimation().catch(() => {});
+    });
+  };
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -215,26 +257,58 @@ export const YctFlashcardModal: React.FC<YctFlashcardModalProps> = ({
             />
           ) : (
             <div className="sm:col-span-5 border-3 border-black rounded-3xl bg-[#FAF6EE] shadow-[4px_4px_0px_#000] p-4 flex flex-col items-center justify-center gap-3">
+              {/* Toggle Watch Sample vs Kid Interactive Trace */}
+              <div className="flex items-center gap-1.5 w-full">
+                <button
+                  type="button"
+                  onClick={handleWatchModalAnimation}
+                  className={`cute-btn flex-1 py-1.5 px-2 rounded-xl text-[11px] font-black flex items-center justify-center gap-1 cursor-pointer ${
+                    !isQuizWriting ? 'bg-[#FEF08A] text-black' : 'bg-white text-zinc-700'
+                  }`}
+                >
+                  <Play className="w-3 h-3" />
+                  <span>Xem nét mẫu</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleStartModalQuiz}
+                  className={`cute-btn flex-1 py-1.5 px-2 rounded-xl text-[11px] font-black flex items-center justify-center gap-1 cursor-pointer ${
+                    isQuizWriting ? 'bg-[#DCFCE7] text-black' : 'bg-white text-zinc-700'
+                  }`}
+                >
+                  <PenTool className="w-3 h-3" />
+                  <span>Bé tự tô nét</span>
+                </button>
+              </div>
+
               <div className="flex flex-wrap items-center justify-center gap-2.5">
                 {cjkChars.map((char, idx) => {
                   const boxW =
-                    cjkChars.length <= 1 ? 160 : cjkChars.length === 2 ? 125 : 95;
+                    cjkChars.length <= 1 ? 176 : cjkChars.length === 2 ? 132 : 100;
+                  const isDone = quizCompletedIndices.includes(idx);
                   return (
                     <div
                       key={`${char}-${idx}`}
-                      className="relative border-2 border-black rounded-2xl bg-white shadow-[2px_2px_0px_#000] overflow-hidden"
+                      className={`relative border-2 rounded-2xl bg-white shadow-[2px_2px_0px_#000] overflow-hidden touch-none ${
+                        isDone ? 'border-emerald-600 ring-2 ring-emerald-300' : 'border-emerald-600/80'
+                      }`}
                       style={{ width: boxW, height: boxW }}
                     >
+                      {isDone && (
+                        <span className="absolute top-1 right-1 z-10 text-emerald-600">
+                          <CheckCircle2 className="w-4 h-4 fill-emerald-100" />
+                        </span>
+                      )}
                       <svg
                         className="absolute inset-0 w-full h-full pointer-events-none"
-                        style={{ opacity: 0.16 }}
+                        style={{ opacity: 0.25 }}
                       >
                         <line
                           x1="0"
                           y1={boxW / 2}
                           x2={boxW}
                           y2={boxW / 2}
-                          stroke="#000"
+                          stroke="#16a34a"
                           strokeDasharray="4,4"
                         />
                         <line
@@ -242,8 +316,26 @@ export const YctFlashcardModal: React.FC<YctFlashcardModalProps> = ({
                           y1="0"
                           x2={boxW / 2}
                           y2={boxW}
-                          stroke="#000"
+                          stroke="#16a34a"
                           strokeDasharray="4,4"
+                        />
+                        <line
+                          x1="0"
+                          y1="0"
+                          x2={boxW}
+                          y2={boxW}
+                          stroke="#22c55e"
+                          strokeWidth="0.7"
+                          strokeDasharray="3,4"
+                        />
+                        <line
+                          x1={boxW}
+                          y1="0"
+                          x2="0"
+                          y2={boxW}
+                          stroke="#22c55e"
+                          strokeWidth="0.7"
+                          strokeDasharray="3,4"
                         />
                       </svg>
                       <div
@@ -255,18 +347,23 @@ export const YctFlashcardModal: React.FC<YctFlashcardModalProps> = ({
                   );
                 })}
               </div>
-              <button
-                type="button"
-                onClick={() => {
-                  writersRef.current.forEach((w) =>
-                    w.loopCharacterAnimation().catch(() => {})
-                  );
-                }}
-                className="text-xs font-black text-emerald-800 hover:underline flex items-center gap-1"
-              >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>Chạy lại thứ tự nét bút</span>
-              </button>
+
+              {isQuizWriting ? (
+                <p className="text-[11px] font-black text-emerald-800 text-center">
+                  {quizCompletedIndices.length === cjkChars.length
+                    ? '🎉 Tuyệt vời! Bé đã viết xong rồi!'
+                    : `✍️ Tô từng nét vào ô Mễ tự (${quizCompletedIndices.length}/${cjkChars.length} chữ)`}
+                </p>
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleWatchModalAnimation}
+                  className="text-xs font-black text-emerald-800 hover:underline flex items-center gap-1 cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Chạy lại thứ tự nét bút</span>
+                </button>
+              )}
             </div>
           )}
 

@@ -1,4 +1,5 @@
 import { Lesson } from '../types';
+import { YctLesson } from '../yct/yctTypes';
 
 export interface HanziStrokeData {
   strokes: string[];
@@ -190,6 +191,151 @@ const COMMON_HANZI_DICT: Record<string, CharMeta> = {
   买: { pinyin: 'mǎi', hanViet: 'mãi', meaning: 'Mua' },
   卖: { pinyin: 'mài', hanViet: 'mại', meaning: 'Bán' },
   钱: { pinyin: 'qián', hanViet: 'tiền', meaning: 'Tiền' },
+  // YCT 1–6 core kid-friendly characters
+  爸: { pinyin: 'bà', hanViet: 'bá', meaning: 'Bố, ba' },
+  妈: { pinyin: 'mā', hanViet: 'mẫu', meaning: 'Mẹ, má' },
+  哥: { pinyin: 'gē', hanViet: 'ca', meaning: 'Anh trai' },
+  姐: { pinyin: 'jiě', hanViet: 'tỷ', meaning: 'Chị gái' },
+  弟: { pinyin: 'dì', hanViet: 'đệ', meaning: 'Em trai' },
+  妹: { pinyin: 'mèi', hanViet: 'muội', meaning: 'Em gái' },
+  爷: { pinyin: 'yé', hanViet: 'gia', meaning: 'Ông nội' },
+  奶: { pinyin: 'nǎi', hanViet: 'nãi', meaning: 'Bà nội, sữa' },
+  星: { pinyin: 'xīng', hanViet: 'tinh', meaning: 'Ngôi sao, tuần (星期)' },
+  期: { pinyin: 'qī', hanViet: 'kỳ', meaning: 'Kỳ, tuần (星期)' },
+  岁: { pinyin: 'suì', hanViet: 'tuế', meaning: 'Tuổi' },
+  号: { pinyin: 'hào', hanViet: 'hiệu', meaning: 'Ngày, số hiệu' },
+  个: { pinyin: 'gè', hanViet: 'cá', meaning: 'Cái, chiếc, người (lượng từ)' },
+  只: { pinyin: 'zhī', hanViet: 'chích', meaning: 'Con (lượng từ cho động vật)' },
+  条: { pinyin: 'tiáo', hanViet: 'điều', meaning: 'Con, sợi, cái (lượng từ)' },
+  本: { pinyin: 'běn', hanViet: 'bản', meaning: 'Quyển, cuốn (lượng từ)' },
+  和: { pinyin: 'hé', hanViet: 'hòa', meaning: 'Và, cùng với' },
+  也: { pinyin: 'yě', hanViet: 'dã', meaning: 'Cũng' },
+  都: { pinyin: 'dōu', hanViet: 'đô', meaning: 'Đều, tất cả' },
+  了: { pinyin: 'le', hanViet: 'liễu', meaning: 'Rồi (trợ từ)' },
+  呀: { pinyin: 'ya', hanViet: 'nha', meaning: 'À, nhé (trợ từ ngữ khí)' },
+  真: { pinyin: 'zhēn', hanViet: 'chân', meaning: 'Thật, thật là' },
+  漂: { pinyin: 'piào', hanViet: 'phiêu', meaning: 'Đẹp (trong 漂亮)' },
+  亮: { pinyin: 'liàng', hanViet: 'lượng', meaning: 'Sáng, đẹp (trong 漂亮)' },
+  长: { pinyin: 'cháng', hanViet: 'trường', meaning: 'Dài' },
+  猫: { pinyin: 'māo', hanViet: 'miêu', meaning: 'Con mèo' },
+  狗: { pinyin: 'gǒu', hanViet: 'cẩu', meaning: 'Con chó' },
+  鸟: { pinyin: 'niǎo', hanViet: 'điểu', meaning: 'Con chim' },
+  鱼: { pinyin: 'yú', hanViet: 'ngư', meaning: 'Con cá' },
+  兔: { pinyin: 'tù', hanViet: 'thố', meaning: 'Con thỏ' },
+  牛: { pinyin: 'niú', hanViet: 'ngưu', meaning: 'Con bò, con trâu' },
+  羊: { pinyin: 'yáng', hanViet: 'dương', meaning: 'Con cừu, con dê' },
+  鼠: { pinyin: 'shǔ', hanViet: 'thử', meaning: 'Con chuột' },
+  虎: { pinyin: 'hǔ', hanViet: 'hổ', meaning: 'Con hổ' },
+  龙: { pinyin: 'lóng', hanViet: 'long', meaning: 'Con rồng' },
+  蛇: { pinyin: 'shé', hanViet: 'xà', meaning: 'Con rắn' },
+  马: { pinyin: 'mǎ', hanViet: 'mã', meaning: 'Con ngựa' },
+  猴: { pinyin: 'hóu', hanViet: 'hầu', meaning: 'Con khỉ' },
+  鸡: { pinyin: 'jī', hanViet: 'kê', meaning: 'Con gà' },
+  猪: { pinyin: 'zhū', hanViet: 'trư', meaning: 'Con lợn, heo' },
+  熊: { pinyin: 'xióng', hanViet: 'hùng', meaning: 'Con gấu' },
+  眼: { pinyin: 'yǎn', hanViet: 'nhãn', meaning: 'Mắt (trong 眼睛)' },
+  睛: { pinyin: 'jīng', hanViet: 'tinh', meaning: 'Tròng mắt (trong 眼睛)' },
+  头: { pinyin: 'tóu', hanViet: 'đầu', meaning: 'Đầu' },
+  发: { pinyin: 'fa', hanViet: 'phát', meaning: 'Tóc (trong 头发)' },
+  鼻: { pinyin: 'bí', hanViet: 'tỵ', meaning: 'Mũi (trong 鼻子)' },
+  子: { pinyin: 'zi', hanViet: 'tử', meaning: 'Con, hậu tố danh từ' },
+  耳: { pinyin: 'ěr', hanViet: 'nhĩ', meaning: 'Tai (trong 耳朵)' },
+  朵: { pinyin: 'duo', hanViet: 'đóa', meaning: 'Đóa hoa, tai (trong 耳朵)' },
+  嘴: { pinyin: 'zuǐ', hanViet: 'chủy', meaning: 'Miệng' },
+  腿: { pinyin: 'tuǐ', hanViet: 'thối', meaning: 'Chân, đùi' },
+  脚: { pinyin: 'jiǎo', hanViet: 'cước', meaning: 'Bàn chân' },
+  尾: { pinyin: 'wěi', hanViet: 'vĩ', meaning: 'Đuôi (trong 尾巴)' },
+  巴: { pinyin: 'ba', hanViet: 'ba', meaning: 'Đuôi (trong 尾巴)' },
+  肩: { pinyin: 'jiān', hanViet: 'kiên', meaning: 'Vai (trong 肩膀)' },
+  膀: { pinyin: 'bǎng', hanViet: 'bảng', meaning: 'Vai, cánh (trong 肩膀)' },
+  膝: { pinyin: 'xī', hanViet: 'tất', meaning: 'Đầu gối (trong 膝盖)' },
+  盖: { pinyin: 'gài', hanViet: 'cái', meaning: 'Che đậy, đầu gối (trong 膝盖)' },
+  儿: { pinyin: 'ér', hanViet: 'nhi', meaning: 'Trẻ em, âm uốn lưỡi' },
+  身: { pinyin: 'shēn', hanViet: 'thân', meaning: 'Thân thể, cơ thể' },
+  体: { pinyin: 'tǐ', hanViet: 'thể', meaning: 'Thể chất, cơ thể' },
+  百: { pinyin: 'bǎi', hanViet: 'bách', meaning: 'Trăm (100)' },
+  找: { pinyin: 'zhǎo', hanViet: 'trảo', meaning: 'Tìm, tìm kiếm' },
+  到: { pinyin: 'dào', hanViet: 'đáo', meaning: 'Đến, tới' },
+  回: { pinyin: 'huí', hanViet: 'hồi', meaning: 'Về, quay lại' },
+  画: { pinyin: 'huà', hanViet: 'họa', meaning: 'Vẽ, bức tranh' },
+  跳: { pinyin: 'tiào', hanViet: 'khiêu', meaning: 'Nhảy' },
+  舞: { pinyin: 'wǔ', hanViet: 'vũ', meaning: 'Múa, khiêu vũ' },
+  睡: { pinyin: 'shuì', hanViet: 'thụy', meaning: 'Ngủ' },
+  现: { pinyin: 'xiàn', hanViet: 'hiện', meaning: 'Hiện tại (trong 现在)' },
+  早: { pinyin: 'zǎo', hanViet: 'tảo', meaning: 'Sớm, buổi sáng' },
+  晚: { pinyin: 'wǎn', hanViet: 'vãn', meaning: 'Muộn, buổi tối' },
+  太: { pinyin: 'tài', hanViet: 'thái', meaning: 'Quá, lắm' },
+  极: { pinyin: 'jí', hanViet: 'cực', meaning: 'Cực kỳ, vô cùng' },
+  商: { pinyin: 'shāng', hanViet: 'thương', meaning: 'Thương mại, cửa hàng' },
+  店: { pinyin: 'diàn', hanViet: 'điếm', meaning: 'Cửa hàng, tiệm' },
+  校: { pinyin: 'xiào', hanViet: 'hiệu', meaning: 'Trường học (trong 学校)' },
+  医: { pinyin: 'yī', hanViet: 'y', meaning: 'Y học, bác sĩ' },
+  院: { pinyin: 'yuàn', hanViet: 'viện', meaning: 'Viện, bệnh viện (医院)' },
+  餐: { pinyin: 'cān', hanViet: 'xan', meaning: 'Bữa ăn, nhà hàng' },
+  加: { pinyin: 'jiā', hanViet: 'gia', meaning: 'Thêm, cố lên (加油)' },
+  油: { pinyin: 'yóu', hanViet: 'du', meaning: 'Dầu, cố lên (加油)' },
+  饭: { pinyin: 'fàn', hanViet: 'phạn', meaning: 'Cơm, bữa ăn' },
+  面: { pinyin: 'miàn', hanViet: 'miến', meaning: 'Mì, sợi mì, bề mặt' },
+  米: { pinyin: 'mǐ', hanViet: 'mễ', meaning: 'Gạo, mét' },
+  苹: { pinyin: 'píng', hanViet: 'bình', meaning: 'Táo (trong 苹果)' },
+  果: { pinyin: 'guǒ', hanViet: 'quả', meaning: 'Quả, trái cây' },
+  香: { pinyin: 'xiāng', hanViet: 'hương', meaning: 'Thơm (trong 香蕉)' },
+  蕉: { pinyin: 'jiāo', hanViet: 'tiêu', meaning: 'Chuối (trong 香蕉)' },
+  蛋: { pinyin: 'dàn', hanViet: 'đản', meaning: 'Trứng, bánh ngọt (蛋糕)' },
+  糕: { pinyin: 'gāo', hanViet: 'cao', meaning: 'Bánh ngọt (trong 蛋糕)' },
+  冰: { pinyin: 'bīng', hanViet: 'băng', meaning: 'Đá lạnh, kem' },
+  竹: { pinyin: 'zhú', hanViet: 'trúc', meaning: 'Cây tre, trúc' },
+  外: { pinyin: 'wài', hanViet: 'ngoại', meaning: 'Bên ngoài' },
+  美: { pinyin: 'měi', hanViet: 'mỹ', meaning: 'Đẹp, nước Mỹ' },
+  英: { pinyin: 'yīng', hanViet: 'anh', meaning: 'Nước Anh, anh hùng' },
+  北: { pinyin: 'běi', hanViet: 'bắc', meaning: 'Phương Bắc (北京)' },
+  京: { pinyin: 'jīng', hanViet: 'kinh', meaning: 'Kinh đô (北京)' },
+  热: { pinyin: 'rè', hanViet: 'nhiệt', meaning: 'Nóng, náo nhiệt' },
+  闹: { pinyin: 'nào', hanViet: 'náo', meaning: 'Ồn ào, nhộn nhịp (热闹)' },
+  冷: { pinyin: 'lěng', hanViet: 'lãnh', meaning: 'Lạnh' },
+  气: { pinyin: 'qì', hanViet: 'khí', meaning: 'Khí, thời tiết (天气)' },
+  雨: { pinyin: 'yǔ', hanViet: 'vũ', meaning: 'Mưa' },
+  红: { pinyin: 'hóng', hanViet: 'hồng', meaning: 'Màu đỏ' },
+  黄: { pinyin: 'huáng', hanViet: 'hoàng', meaning: 'Màu vàng' },
+  蓝: { pinyin: 'lán', hanViet: 'lam', meaning: 'Màu xanh dương' },
+  绿: { pinyin: 'lǜ', hanViet: 'lục', meaning: 'Màu xanh lá' },
+  白: { pinyin: 'bái', hanViet: 'bạch', meaning: 'Màu trắng' },
+  色: { pinyin: 'sè', hanViet: 'sắc', meaning: 'Màu sắc' },
+  颜: { pinyin: 'yán', hanViet: 'nhan', meaning: 'Màu sắc (trong 颜色)' },
+  游: { pinyin: 'yóu', hanViet: 'du', meaning: 'Bơi, du lịch' },
+  泳: { pinyin: 'yǒng', hanViet: 'vịnh', meaning: 'Bơi lội (trong 游泳)' },
+  打: { pinyin: 'dǎ', hanViet: 'đả', meaning: 'Đánh, chơi (thể thao)' },
+  篮: { pinyin: 'lán', hanViet: 'lam', meaning: 'Cái rổ, bóng rổ (篮球)' },
+  球: { pinyin: 'qiú', hanViet: 'cầu', meaning: 'Quả bóng' },
+  踢: { pinyin: 'tī', hanViet: 'thích', meaning: 'Đá (bóng)' },
+  足: { pinyin: 'zú', hanViet: 'túc', meaning: 'Chân, bóng đá (足球)' },
+  飞: { pinyin: 'fēi', hanViet: 'phi', meaning: 'Bay (trong 飞机)' },
+  机: { pinyin: 'jī', hanViet: 'cơ', meaning: 'Máy móc (trong 飞机)' },
+  快: { pinyin: 'kuài', hanViet: 'khoái', meaning: 'Nhanh, vui vẻ (快乐)' },
+  乐: { pinyin: 'lè', hanViet: 'lạc', meaning: 'Vui vẻ (trong 快乐)' },
+  努: { pinyin: 'nǔ', hanViet: 'nỗ', meaning: 'Cố gắng (trong 努力)' },
+  力: { pinyin: 'lì', hanViet: 'lực', meaning: 'Sức lực (trong 努力)' },
+  当: { pinyin: 'dāng', hanViet: 'đương', meaning: 'Làm, trở thành' },
+  完: { pinyin: 'wán', hanViet: 'hoàn', meaning: 'Xong, hoàn thành' },
+  恭: { pinyin: 'gōng', hanViet: 'cung', meaning: 'Chúc mừng (trong 恭喜)' },
+  王: { pinyin: 'wáng', hanViet: 'vương', meaning: 'Vua, họ Vương' },
+  李: { pinyin: 'lǐ', hanViet: 'lý', meaning: 'Họ Lý, quả mận' },
+  张: { pinyin: 'zhāng', hanViet: 'trương', meaning: 'Họ Trương, tờ (lượng từ)' },
+  刘: { pinyin: 'liú', hanViet: 'lưu', meaning: 'Họ Lưu' },
+  强: { pinyin: 'qiáng', hanViet: 'cường', meaning: 'Mạnh mẽ' },
+  海: { pinyin: 'hǎi', hanViet: 'hải', meaning: 'Biển' },
+  静: { pinyin: 'jìng', hanViet: 'tĩnh', meaning: 'Yên tĩnh' },
+  成: { pinyin: 'chéng', hanViet: 'thành', meaning: 'Thành công, trở thành' },
+  豆: { pinyin: 'dòu', hanViet: 'đậu', meaning: 'Hạt đậu' },
+  秘: { pinyin: 'mì', hanViet: 'bí', meaning: 'Bí mật (trong 秘密)' },
+  密: { pinyin: 'mì', hanViet: 'mật', meaning: 'Bí mật, dày đặc' },
+  寒: { pinyin: 'hán', hanViet: 'hàn', meaning: 'Lạnh, kỳ nghỉ đông (寒假)' },
+  假: { pinyin: 'jià', hanViet: 'giả', meaning: 'Kỳ nghỉ (trong 寒假)' },
+  旅: { pinyin: 'lǚ', hanViet: 'lữ', meaning: 'Du lịch (trong 旅游)' },
+  标: { pinyin: 'biāo', hanViet: 'tiêu', meaning: 'Tiêu chuẩn (标准)' },
+  准: { pinyin: 'zhǔn', hanViet: 'chuẩn', meaning: 'Chuẩn mực (标准)' },
+  教: { pinyin: 'jiào', hanViet: 'giáo', meaning: 'Dạy học, giáo trình' },
+  程: { pinyin: 'chéng', hanViet: 'trình', meaning: 'Hành trình, giáo trình' },
 };
 
 /**
@@ -244,6 +390,67 @@ export function buildCharMetadataIndex(lessons: Lesson[]): Record<string, CharMe
             pinyin: guessedPinyin,
             hanViet: guessedHv,
             meaning: `Trong “${clean}”: ${card.meaning}`,
+          };
+        }
+      });
+    }
+  }
+
+  return index;
+}
+
+/**
+ * Build a character metadata lookup map specifically for YCT lessons (vocabItems + keySentences)
+ * merged with the rich built-in kid-friendly dictionary.
+ */
+export function buildYctCharMetadataIndex(yctLessons: YctLesson[]): Record<string, CharMeta> {
+  const index: Record<string, CharMeta> = { ...COMMON_HANZI_DICT };
+
+  // First pass: exact single-character YCT vocab items
+  for (const lesson of yctLessons) {
+    for (const item of lesson.vocabItems || []) {
+      const clean = item.hanzi
+        .replace(/[①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭]/g, '')
+        .replace(/\([^)]*\)/g, '')
+        .replace(/（[^）]*）/g, '')
+        .trim();
+      const chars = clean.match(/[\u4e00-\u9fff]/g) || [];
+      if (chars.length === 1) {
+        const ch = chars[0];
+        index[ch] = {
+          pinyin: item.pinyin.trim(),
+          hanViet: (index[ch]?.hanViet || '').trim(),
+          meaning: item.meaning.trim(),
+        };
+      }
+    }
+  }
+
+  // Second pass: derive pinyin & context meaning from multi-character YCT vocab items if missing
+  for (const lesson of yctLessons) {
+    for (const item of [...(lesson.vocabItems || []), ...(lesson.keySentences || [])]) {
+      const clean = item.hanzi
+        .replace(/[①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭]/g, '')
+        .replace(/\([^)]*\)/g, '')
+        .replace(/（[^）]*）/g, '')
+        .trim();
+      const chars = clean.match(/[\u4e00-\u9fff]/g) || [];
+      if (chars.length <= 1) continue;
+
+      const pinyinTokens = item.pinyin
+        .replace(/[.,!?，。！？()（）]/g, ' ')
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+
+      chars.forEach((ch, idx) => {
+        if (!index[ch]) {
+          const guessedPinyin =
+            pinyinTokens.length === chars.length ? pinyinTokens[idx] : '';
+          index[ch] = {
+            pinyin: guessedPinyin,
+            hanViet: '',
+            meaning: `Trong “${clean}”: ${item.meaning}`,
           };
         }
       });
