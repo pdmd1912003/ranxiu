@@ -26,7 +26,7 @@ import { YctIllustration, YctCustomSlotImage } from './yctIllustrations';
 import { YctFlashcardModal } from './YctFlashcardModal';
 import { YctCertificateModal } from './YctCertificateModal';
 import { RanxiuLogo } from '../components/RanxiuLogo';
-import { StrokeWorksheetPage } from '../components/StrokeWorksheetPage';
+import { CreateFileHubPage } from '../components/CreateFileHubPage';
 import { YctLessonView } from './YctLessonView';
 import {
   YctMediaPickerModal,
@@ -280,10 +280,10 @@ export const YctPortalApp: React.FC<YctPortalAppProps> = ({
                     ? 'bg-[#FCE7F3] text-black shadow-[1px_1px_0px_rgba(0,0,0,0.75)]'
                     : 'bg-[#FAF6EE] hover:bg-pink-100 text-black'
                 }`}
-                title="Tạo & in phiếu luyện viết chữ Hán theo thứ tự nét cho bé YCT (PDF A4)"
+                title="Tạo & in phiếu luyện viết thứ tự nét và phiếu từ vựng YCT (PDF A4)"
               >
                 <FileText className="w-3 h-3 text-pink-700" />
-                <span className="hidden md:inline">Tạo File Viết</span>
+                <span className="hidden md:inline">Tạo File</span>
               </button>
 
               <button
@@ -418,7 +418,7 @@ export const YctPortalApp: React.FC<YctPortalAppProps> = ({
                     className="cute-btn px-3.5 py-2 rounded-lg bg-[#FCE7F3] hover:bg-pink-200 text-black font-black text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer"
                   >
                     <FileText className="w-4 h-4 text-pink-700" />
-                    <span>Tạo File Tập Viết YCT</span>
+                    <span>Tạo File YCT</span>
                   </button>
                 </div>
               </div>
@@ -763,10 +763,10 @@ export const YctPortalApp: React.FC<YctPortalAppProps> = ({
         )}
 
         {/* ================================================================= */}
-        {/* MÀN HÌNH 5: TẠO FILE LUYỆN VIẾT THEO THỨ TỰ NÉT DÀNH RIÊNG CHO YCT */}
+        {/* MÀN HÌNH 5: THƯ VIỆN TẠO FILE (CHỮ HÁN & MẪU TỪ VỰNG) CHO YCT */}
         {/* ================================================================= */}
         {viewMode === 'stroke-worksheet' && (
-          <StrokeWorksheetPage
+          <CreateFileHubPage
             portalMode="yct"
             yctLevels={YCT_LEVELS}
             yctLessons={ALL_YCT_LESSONS}

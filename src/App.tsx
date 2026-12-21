@@ -8,7 +8,7 @@ import { LessonDetailView, LessonTabType } from './components/LessonDetailView';
 import { TeacherCreatorModal } from './components/TeacherCreatorModal';
 import { EditItemModal, EditModalTarget } from './components/EditItemModal';
 import { StrokeOrderModal } from './components/StrokeOrderModal';
-import { StrokeWorksheetPage } from './components/StrokeWorksheetPage';
+import { CreateFileHubPage } from './components/CreateFileHubPage';
 import { TeacherLoginScreen } from './components/TeacherLoginScreen';
 import { ChangePasswordModal } from './components/ChangePasswordModal';
 import { YctPortalApp } from './yct/YctPortalApp';
@@ -410,8 +410,9 @@ export default function App() {
         )}
 
         {currentView === 'stroke-worksheet' && (
-          <StrokeWorksheetPage
+          <CreateFileHubPage
             lessons={lessons}
+            portalMode="hsk"
             initialChars={worksheetPreset?.chars}
             initialTitle={worksheetPreset?.title}
             onBack={handleGoHome}

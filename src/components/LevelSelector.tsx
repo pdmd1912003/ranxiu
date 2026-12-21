@@ -44,7 +44,7 @@ export const LevelSelector: React.FC<LevelSelectorProps> = ({
             className="cute-btn px-4 py-2.5 bg-[#FCE7F3] hover:bg-pink-200 text-black font-extrabold text-xs sm:text-sm rounded-lg flex items-center gap-2"
           >
             <FileText className="w-4 h-4" />
-            <span>Luyện Viết Thứ Tự Nét</span>
+            <span>Tạo File</span>
           </button>
 
           <button

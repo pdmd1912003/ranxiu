@@ -135,7 +135,7 @@ export const TopNav: React.FC<TopNavProps> = ({
             }`}
           >
             <FileText className="w-3.5 h-3.5 shrink-0" />
-            <span>Tạo File Viết</span>
+            <span>Tạo File</span>
           </button>
         </nav>
 

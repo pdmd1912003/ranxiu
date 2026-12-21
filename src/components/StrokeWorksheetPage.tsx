@@ -98,7 +98,7 @@ const YCT_DEFAULT_SETTINGS: WorksheetSettings = {
 const DEFAULT_CHARS = '永远学习汉字';
 const YCT_DEFAULT_CHARS = '你好我叫星星';
 
-const GRID_COLOR_MAP: Record<
+export const GRID_COLOR_MAP: Record<
   GridColor,
   { border: string; guide: string; swatch: string; label: string }
 > = {
@@ -108,7 +108,7 @@ const GRID_COLOR_MAP: Record<
   gray: { border: '#9ca3af', guide: '#d1d5db', swatch: '#9ca3af', label: 'Xám' },
 };
 
-const GRID_OPTIONS: Array<{ id: GridType; label: string }> = [
+export const GRID_OPTIONS: Array<{ id: GridType; label: string }> = [
   { id: 'tian', label: 'Điền tự' },
   { id: 'mi', label: 'Mễ tự' },
   { id: 'square', label: 'Ô vuông' },
@@ -116,7 +116,7 @@ const GRID_OPTIONS: Array<{ id: GridType; label: string }> = [
   { id: 'jiu', label: 'Cửu cung' },
 ];
 
-const TRACE_STYLE_OPTIONS: Array<{ id: TraceStyle; label: string }> = [
+export const TRACE_STYLE_OPTIONS: Array<{ id: TraceStyle; label: string }> = [
   { id: 'faded', label: 'Tô mờ' },
   { id: 'hollow', label: 'Chữ rỗng' },
   { id: 'dashed', label: 'Rỗng nét đứt' },
@@ -156,13 +156,15 @@ interface StrokeWorksheetPageProps {
   yctLessons?: YctLesson[];
   initialChars?: string;
   initialTitle?: string;
+  initialTemplateMode?: TemplateMode;
+  backLabel?: string;
   onBack: () => void;
 }
 
 /**
  * Miniature SVG icon for Grid Type buttons & full cell background guide lines.
  */
-const GridGuideSvg: React.FC<{
+export const GridGuideSvg: React.FC<{
   type: GridType;
   guideColor: string;
   borderColor?: string;
@@ -376,6 +378,8 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
   yctLessons = [],
   initialChars,
   initialTitle,
+  initialTemplateMode,
+  backLabel = 'Thư viện mẫu',
   onBack,
 }) => {
   const isYct = portalMode === 'yct';
@@ -386,6 +390,7 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
   );
   const [settings, setSettings] = useState<WorksheetSettings>(() => ({
     ...baseDefaults,
+    templateMode: initialTemplateMode || baseDefaults.templateMode,
     title: initialTitle || '',
   }));
   const [customMetaOverrides, setCustomMetaOverrides] = useState<Record<string, Partial<CharMeta>>>({});
@@ -402,7 +407,7 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
   const previewContainerRef = useRef<HTMLDivElement | null>(null);
   const [previewScale, setPreviewScale] = useState<number>(1);
 
-  // Sync if user opens from a different lesson
+  // Sync if user opens from a different lesson or template card
   useEffect(() => {
     if (initialChars) {
       setRawInput(initialChars);
@@ -410,7 +415,10 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
     if (initialTitle !== undefined) {
       setSettings((prev) => ({ ...prev, title: initialTitle }));
     }
-  }, [initialChars, initialTitle]);
+    if (initialTemplateMode) {
+      setSettings((prev) => ({ ...prev, templateMode: initialTemplateMode }));
+    }
+  }, [initialChars, initialTitle, initialTemplateMode]);
 
   // Measure preview container width to scale A4 pages cleanly
   useEffect(() => {
@@ -782,10 +790,10 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-1.5 text-xs font-extrabold text-zinc-600 hover:text-black transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-extrabold text-zinc-600 hover:text-black transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Quay lại</span>
+            <span>{backLabel}</span>
           </button>
 
           <div className="flex flex-wrap items-center gap-2.5">
