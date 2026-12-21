@@ -898,21 +898,36 @@ export const StrokeWorksheetPage: React.FC<StrokeWorksheetPageProps> = ({
                       boxSizing: 'border-box',
                     }}
                   >
-                    {/* Subtle Ranxiu Watermark */}
+                    {/* Subtle Ranxiu Monochrome Logo + Text Watermark */}
                     <div
                       className="pointer-events-none select-none absolute inset-0 flex items-center justify-center overflow-hidden"
                       aria-hidden="true"
                     >
-                      <span
-                        className="font-black tracking-widest uppercase text-zinc-900"
+                      <div
+                        className="inline-flex items-center gap-4"
                         style={{
-                          fontSize: '96px',
-                          opacity: 0.035,
+                          opacity: 0.055,
                           transform: 'rotate(-24deg)',
                         }}
                       >
-                        {isYct ? 'RANXIU YCT' : 'RANXIU'}
-                      </span>
+                        <img
+                          src="/ranxiu-logo.png"
+                          alt=""
+                          className="object-contain shrink-0"
+                          style={{
+                            width: '104px',
+                            height: '104px',
+                            filter: 'grayscale(100%) brightness(0.3) contrast(1.4)',
+                          }}
+                          draggable={false}
+                        />
+                        <span
+                          className="font-black tracking-[0.12em] uppercase text-zinc-900 leading-none whitespace-nowrap"
+                          style={{ fontSize: '82px' }}
+                        >
+                          {isYct ? 'RANXIU YCT' : 'RANXIU'}
+                        </span>
+                      </div>
                     </div>
 
                     {/* Page 1 Worksheet Header */}
