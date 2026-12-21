@@ -269,7 +269,7 @@ export const YctStrokePracticeSection: React.FC<YctStrokePracticeSectionProps> =
 
   if (lessonChars.length === 0) {
     return (
-      <section className="bg-white rounded-[2rem] border-3 border-black shadow-[5px_5px_0px_#000] p-6 text-center space-y-2">
+      <section className="bg-white rounded-xl border-[1.5px] border-zinc-900 shadow-[2px_2px_0px_rgba(0,0,0,0.8)] p-6 text-center space-y-2">
         <p className="text-sm font-black text-zinc-700">
           Bài học này chưa có chữ Hán để luyện viết.
         </p>
@@ -278,11 +278,11 @@ export const YctStrokePracticeSection: React.FC<YctStrokePracticeSectionProps> =
   }
 
   return (
-    <section className="bg-white rounded-[2rem] border-3 border-black shadow-[5px_5px_0px_#000] p-4 sm:p-6 space-y-5">
+    <section className="bg-white rounded-xl border-[1.5px] border-zinc-900 shadow-[2px_2px_0px_rgba(0,0,0,0.8)] p-4 sm:p-6 space-y-5">
       {/* Header Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-black/10 pb-3.5">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-2xl bg-[#FEF08A] border-2 border-black flex items-center justify-center font-hanzi text-2xl shadow-[2px_2px_0px_#000] shrink-0">
+          <div className="w-11 h-11 rounded-lg bg-[#FEF08A] border-[1.5px] border-zinc-900 flex items-center justify-center font-hanzi text-2xl shadow-[1px_1px_0px_rgba(0,0,0,0.75)] shrink-0">
             笔
           </div>
           <div>
@@ -331,9 +331,9 @@ export const YctStrokePracticeSection: React.FC<YctStrokePracticeSectionProps> =
                   setSelectedIdx(idx);
                   playChineseAudio(entry.char, { rate: 0.85 });
                 }}
-                className={`relative min-w-[54px] px-2 py-1.5 rounded-2xl border-2 flex flex-col items-center transition-all cursor-pointer ${
+                className={`relative min-w-[54px] px-2 py-1.5 rounded-lg border-2 flex flex-col items-center transition-all cursor-pointer ${
                   isSelected
-                    ? 'bg-[#FEF08A] border-black text-black shadow-[2px_2px_0px_#000] -translate-y-0.5'
+                    ? 'bg-[#FEF08A] border-black text-black shadow-[1px_1px_0px_rgba(0,0,0,0.75)] -translate-y-0.5'
                     : isDone
                     ? 'bg-[#DCFCE7]/80 border-emerald-700 text-black hover:border-black'
                     : 'bg-[#FAF6EE] border-black/25 text-zinc-800 hover:border-black hover:bg-white'
@@ -363,7 +363,7 @@ export const YctStrokePracticeSection: React.FC<YctStrokePracticeSectionProps> =
       {activeEntry && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           {/* LEFT: Interactive Kid Writing Pad */}
-          <div className="lg:col-span-5 bg-[#FFFDF7] border-2 border-black rounded-3xl p-4 sm:p-5 shadow-[3px_3px_0px_#000] flex flex-col items-center gap-3.5">
+          <div className="lg:col-span-5 bg-[#FFFDF7] border-[1.5px] border-zinc-900 rounded-xl p-4 sm:p-5 shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.8)] flex flex-col items-center gap-3.5">
             {/* Mode Switcher Tabs */}
             <div className="grid grid-cols-2 gap-2 w-full">
               <button
@@ -395,7 +395,7 @@ export const YctStrokePracticeSection: React.FC<YctStrokePracticeSectionProps> =
             {/* Status / Feedback Pill */}
             <div className="min-h-[26px] flex items-center justify-center">
               {justFinished ? (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#DCFCE7] border-2 border-black text-xs font-black text-emerald-950 animate-bounce">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#DCFCE7] border-[1.5px] border-zinc-900 text-xs font-black text-emerald-950 animate-bounce">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
                   Giỏi lắm! Bé đã viết đúng chữ “{activeEntry.char}” 🎉
                 </span>
@@ -418,7 +418,7 @@ export const YctStrokePracticeSection: React.FC<YctStrokePracticeSectionProps> =
 
             {/* 260x260 HanziWriter Interactive Box */}
             <div
-              className="relative border-3 border-emerald-600 rounded-2xl bg-white shadow-[3px_3px_0px_rgba(0,0,0,0.85)] overflow-hidden touch-none select-none"
+              className="relative border-2 border-emerald-600 rounded-lg bg-white shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.8)] overflow-hidden touch-none select-none"
               style={{ width: 260, height: 260 }}
             >
               {/* Mễ tự / Điền tự Grid Background */}
@@ -550,9 +550,9 @@ export const YctStrokePracticeSection: React.FC<YctStrokePracticeSectionProps> =
           {/* RIGHT: Character Info & Visual Step-by-Step Stroke Breakdown */}
           <div className="lg:col-span-7 space-y-4">
             {/* Character Info Card */}
-            <div className="bg-[#FAF6EE] border-2 border-black rounded-3xl p-4 sm:p-5 shadow-[3px_3px_0px_#000] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="bg-[#FAF6EE] border-[1.5px] border-zinc-900 rounded-xl p-4 sm:p-5 shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.8)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div className="flex items-center gap-4">
-                <div className="w-16 h-16 rounded-2xl bg-white border-2 border-black shadow-[2px_2px_0px_#000] flex items-center justify-center font-hanzi text-5xl text-black shrink-0">
+                <div className="w-16 h-16 rounded-lg bg-white border-[1.5px] border-zinc-900 shadow-[1px_1px_0px_rgba(0,0,0,0.75)] flex items-center justify-center font-hanzi text-5xl text-black shrink-0">
                   {activeEntry.char}
                 </div>
                 <div className="space-y-1">
@@ -603,7 +603,7 @@ export const YctStrokePracticeSection: React.FC<YctStrokePracticeSectionProps> =
             </div>
 
             {/* Visual Step-by-Step Stroke Order Boxes (Red = New Stroke) */}
-            <div className="bg-white border-2 border-black rounded-3xl p-4 sm:p-5 shadow-[3px_3px_0px_#000] space-y-3">
+            <div className="bg-white border-[1.5px] border-zinc-900 rounded-xl p-4 sm:p-5 shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.8)] space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-sm font-black text-black">
                   🔢 Thứ tự từng nét viết ({totalStrokes} bước · Nét mới tô màu đỏ)
@@ -700,7 +700,7 @@ export const YctStrokePracticeSection: React.FC<YctStrokePracticeSectionProps> =
                 </div>
               )}
 
-              <div className="bg-[#DCFCE7]/60 border border-emerald-700/30 rounded-2xl p-3 text-xs font-bold text-emerald-950 flex items-center justify-between gap-3">
+              <div className="bg-[#DCFCE7]/60 border border-emerald-700/30 rounded-lg p-3 text-xs font-bold text-emerald-950 flex items-center justify-between gap-3">
                 <span>
                   💡 Mẹo dạy lớp YCT: Cho bé xem nét mẫu 1 lượt, bấm <strong>“Bé tự tô nét”</strong> để tô trên màn hình, rồi in phiếu A4 về nhà luyện thêm!
                 </span>

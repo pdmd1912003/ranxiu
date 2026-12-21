@@ -140,13 +140,13 @@ export const YctMediaPickerModal: React.FC<YctMediaPickerModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="bg-[#FFFDF7] rounded-[2rem] border-3 border-black shadow-[8px_8px_0px_#000] p-5 sm:p-6 w-full max-w-lg space-y-4 select-none max-h-[92vh] overflow-y-auto"
+        className="bg-[#FFFDF7] rounded-xl border-[1.5px] border-zinc-900 shadow-[2.5px_2.5px_0px_rgba(0,0,0,0.8)] p-5 sm:p-6 w-full max-w-lg space-y-4 select-none max-h-[92vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
         <div className="flex items-center justify-between border-b-2 border-black/15 pb-3">
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-2xl bg-[#FEF08A] border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_#000]">
+            <div className="w-10 h-10 rounded-lg bg-[#FEF08A] border-[1.5px] border-zinc-900 flex items-center justify-center shadow-[1px_1px_0px_rgba(0,0,0,0.75)]">
               {target.mediaType === 'image' && <ImageIcon className="w-5 h-5 text-black" />}
               {target.mediaType === 'audio' && <Volume2 className="w-5 h-5 text-black" />}
               {target.mediaType === 'video' && <Video className="w-5 h-5 text-black" />}
@@ -173,7 +173,7 @@ export const YctMediaPickerModal: React.FC<YctMediaPickerModalProps> = ({
         </div>
 
         {/* Mode Switcher: Tải File Lên vs Nhập URL */}
-        <div className="grid grid-cols-2 gap-2.5 bg-[#FAF6EE] p-1.5 rounded-2xl border-2 border-black">
+        <div className="grid grid-cols-2 gap-2.5 bg-[#FAF6EE] p-1.5 rounded-lg border-[1.5px] border-zinc-900">
           <button
             type="button"
             onClick={() => {
@@ -182,7 +182,7 @@ export const YctMediaPickerModal: React.FC<YctMediaPickerModalProps> = ({
             }}
             className={`py-2 px-3 rounded-xl text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
               mode === 'file'
-                ? 'bg-[#DCFCE7] text-black border-2 border-black shadow-[2px_2px_0px_#000]'
+                ? 'bg-[#DCFCE7] text-black border-[1.5px] border-zinc-900 shadow-[1px_1px_0px_rgba(0,0,0,0.75)]'
                 : 'text-zinc-600 hover:text-black'
             }`}
           >
@@ -198,7 +198,7 @@ export const YctMediaPickerModal: React.FC<YctMediaPickerModalProps> = ({
             }}
             className={`py-2 px-3 rounded-xl text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
               mode === 'url'
-                ? 'bg-[#FEF08A] text-black border-2 border-black shadow-[2px_2px_0px_#000]'
+                ? 'bg-[#FEF08A] text-black border-[1.5px] border-zinc-900 shadow-[1px_1px_0px_rgba(0,0,0,0.75)]'
                 : 'text-zinc-600 hover:text-black'
             }`}
           >
@@ -218,7 +218,7 @@ export const YctMediaPickerModal: React.FC<YctMediaPickerModalProps> = ({
               value={videoTitle}
               onChange={(e) => setVideoTitle(e.target.value)}
               placeholder="VD: Video bài hát vui nhộn cho bé..."
-              className="w-full px-3.5 py-2 rounded-xl bg-white border-2 border-black text-xs font-bold text-black focus:outline-none"
+              className="w-full px-3.5 py-2 rounded-xl bg-white border-[1.5px] border-zinc-900 text-xs font-bold text-black focus:outline-none"
             />
           </div>
         )}
@@ -235,9 +235,9 @@ export const YctMediaPickerModal: React.FC<YctMediaPickerModalProps> = ({
             />
             <div
               onClick={() => fileInputRef.current?.click()}
-              className="border-3 border-dashed border-black rounded-2xl bg-[#FAF6EE] hover:bg-[#FEF9C3]/50 p-6 text-center cursor-pointer transition-colors space-y-2"
+              className="border-3 border-dashed border-black rounded-lg bg-[#FAF6EE] hover:bg-[#FEF9C3]/50 p-6 text-center cursor-pointer transition-colors space-y-2"
             >
-              <div className="w-12 h-12 rounded-2xl bg-white border-2 border-black shadow-[2px_2px_0px_#000] mx-auto flex items-center justify-center">
+              <div className="w-12 h-12 rounded-lg bg-white border-[1.5px] border-zinc-900 shadow-[1px_1px_0px_rgba(0,0,0,0.75)] mx-auto flex items-center justify-center">
                 <Upload className="w-6 h-6 text-emerald-700" />
               </div>
               <p className="text-xs sm:text-sm font-black text-black">
@@ -277,7 +277,7 @@ export const YctMediaPickerModal: React.FC<YctMediaPickerModalProps> = ({
                     ? 'https://example.com/audio-nghe-yct1.mp3'
                     : 'https://www.youtube.com/watch?v=... hoặc https://.../video.mp4'
                 }
-                className="flex-1 px-3.5 py-2.5 rounded-xl bg-white border-2 border-black text-xs font-bold text-black focus:outline-none"
+                className="flex-1 px-3.5 py-2.5 rounded-xl bg-white border-[1.5px] border-zinc-900 text-xs font-bold text-black focus:outline-none"
               />
               <button
                 type="button"
@@ -292,14 +292,14 @@ export const YctMediaPickerModal: React.FC<YctMediaPickerModalProps> = ({
 
         {/* Error Message */}
         {errorMsg && (
-          <div className="p-3 rounded-xl bg-[#FFE4E6] border-2 border-black text-xs font-black text-rose-900">
+          <div className="p-3 rounded-xl bg-[#FFE4E6] border-[1.5px] border-zinc-900 text-xs font-black text-rose-900">
             {errorMsg}
           </div>
         )}
 
         {/* Preview Box */}
         {previewData && (
-          <div className="p-3.5 rounded-2xl bg-white border-2 border-black space-y-2">
+          <div className="p-3.5 rounded-lg bg-white border-[1.5px] border-zinc-900 space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-black text-zinc-600 flex items-center gap-1">
                 <Sparkles className="w-3.5 h-3.5 text-amber-500" />

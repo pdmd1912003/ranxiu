@@ -191,7 +191,7 @@ export const YctDialogueAudioBar: React.FC<YctDialogueAudioBarProps> = ({
     <div className="space-y-3">
       {/* Toast thông báo */}
       {toastMsg && (
-        <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#DCFCE7] border border-black text-black text-xs font-black shadow-[1px_1px_0px_#000]">
+        <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#DCFCE7] border border-black text-black text-xs font-black shadow-[1px_1px_0px_rgba(0,0,0,0.7)]">
           {isUploading ? (
             <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
           ) : (
@@ -202,16 +202,16 @@ export const YctDialogueAudioBar: React.FC<YctDialogueAudioBarProps> = ({
       )}
 
       {/* Main Player Bar (Tương tự phần Bài Khóa bên trang HSK) */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-3 rounded-2xl border-2 border-black shadow-[2px_2px_0px_#000]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-3 rounded-lg border-[1.5px] border-zinc-900 shadow-[1px_1px_0px_rgba(0,0,0,0.75)]">
         <div className="flex items-center gap-3">
           {/* Nút Play / Pause lớn */}
           <button
             type="button"
             onClick={handleTogglePlay}
-            className={`w-10 h-10 rounded-xl border-2 border-black flex items-center justify-center shrink-0 cursor-pointer transition-all ${
+            className={`w-10 h-10 rounded-xl border-[1.5px] border-zinc-900 flex items-center justify-center shrink-0 cursor-pointer transition-all ${
               isPlaying
-                ? 'bg-[#FCE7F3] text-black shadow-[1px_1px_0px_#000]'
-                : 'bg-[#DCFCE7] hover:bg-emerald-300 text-black shadow-[2px_2px_0px_#000]'
+                ? 'bg-[#FCE7F3] text-black shadow-[1px_1px_0px_rgba(0,0,0,0.7)]'
+                : 'bg-[#DCFCE7] hover:bg-emerald-300 text-black shadow-[1px_1px_0px_rgba(0,0,0,0.75)]'
             }`}
             title={
               isPlaying
@@ -266,7 +266,7 @@ export const YctDialogueAudioBar: React.FC<YctDialogueAudioBarProps> = ({
           <button
             type="button"
             onClick={() => setIsMediaPanelOpen(!isMediaPanelOpen)}
-            className="cute-btn flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-black border-2 border-black bg-[#FCE7F3] hover:bg-pink-200 text-black cursor-pointer"
+            className="cute-btn flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-black border-[1.5px] border-zinc-900 bg-[#FCE7F3] hover:bg-pink-200 text-black cursor-pointer"
             title="Gắn hoặc thay đổi file audio hội thoại (Tải file, Dán URL, hoặc Thu âm)"
           >
             <Headphones className="w-3.5 h-3.5" />
@@ -277,7 +277,7 @@ export const YctDialogueAudioBar: React.FC<YctDialogueAudioBarProps> = ({
             <button
               type="button"
               onClick={handleClearAudio}
-              className="p-1.5 rounded-xl bg-white hover:bg-red-50 text-red-600 hover:text-red-800 border-2 border-black cursor-pointer"
+              className="p-1.5 rounded-xl bg-white hover:bg-red-50 text-red-600 hover:text-red-800 border-[1.5px] border-zinc-900 cursor-pointer"
               title="Xóa audio hội thoại này, quay về giọng đọc mặc định"
             >
               <Trash2 className="w-4 h-4" />
@@ -288,7 +288,7 @@ export const YctDialogueAudioBar: React.FC<YctDialogueAudioBarProps> = ({
 
       {/* Khung cài đặt Audio 3 cột: 1. Tải file (.mp3, .m4a) | 2. Dán link URL | 3. Thu âm giáo viên */}
       {isMediaPanelOpen && (
-        <div className="p-4 rounded-2xl bg-white border-2 border-black shadow-[3px_3px_0px_#000] space-y-3 animate-in fade-in zoom-in-95 duration-150">
+        <div className="p-4 rounded-lg bg-white border-[1.5px] border-zinc-900 shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.8)] space-y-3 animate-in fade-in zoom-in-95 duration-150">
           <div className="flex items-center justify-between pb-2 border-b border-black/10">
             <h5 className="text-xs font-black text-black flex items-center gap-1.5">
               <Headphones className="w-3.5 h-3.5 text-emerald-700" />

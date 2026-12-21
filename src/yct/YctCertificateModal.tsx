@@ -41,13 +41,13 @@ export const YctCertificateModal: React.FC<YctCertificateModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="bg-[#FFFDF7] rounded-[2rem] border-3 border-black shadow-[8px_8px_0px_#000] p-5 sm:p-7 w-full max-w-2xl max-h-[94vh] overflow-y-auto relative select-none"
+        className="bg-[#FFFDF7] rounded-xl border-[1.5px] border-zinc-900 shadow-[2.5px_2.5px_0px_rgba(0,0,0,0.8)] p-5 sm:p-7 w-full max-w-2xl max-h-[94vh] overflow-y-auto relative select-none"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Bar */}
         <div className="flex items-center justify-between border-b-2 border-black/10 pb-3 mb-4">
           <div className="flex items-center gap-2">
-            <div className="w-9 h-9 rounded-2xl bg-[#FEF08A] border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_#000]">
+            <div className="w-9 h-9 rounded-lg bg-[#FEF08A] border-[1.5px] border-zinc-900 flex items-center justify-center shadow-[1px_1px_0px_rgba(0,0,0,0.75)]">
               <Award className="w-5 h-5 text-amber-700" />
             </div>
             <div>
@@ -62,14 +62,14 @@ export const YctCertificateModal: React.FC<YctCertificateModalProps> = ({
 
           <button
             onClick={onClose}
-            className="cute-btn p-2 bg-white hover:bg-rose-100 rounded-2xl border-2 border-black"
+            className="cute-btn p-2 bg-white hover:bg-rose-100 rounded-lg border-[1.5px] border-zinc-900"
           >
             <X className="w-5 h-5 text-black" />
           </button>
         </div>
 
         {/* Inputs to customize student name */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-4 bg-[#FAF6EE] p-3 rounded-2xl border-2 border-black/20">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-4 bg-[#FAF6EE] p-3 rounded-lg border-2 border-black/20">
           <div>
             <label className="block text-[11px] font-black text-zinc-700 mb-1">
               Tên bé nhận bằng khen:
@@ -78,7 +78,7 @@ export const YctCertificateModal: React.FC<YctCertificateModalProps> = ({
               type="text"
               value={studentName}
               onChange={(e) => setStudentName(e.target.value)}
-              className="w-full px-3 py-1.5 rounded-xl bg-white border-2 border-black text-xs font-bold text-black"
+              className="w-full px-3 py-1.5 rounded-xl bg-white border-[1.5px] border-zinc-900 text-xs font-bold text-black"
             />
           </div>
           <div>
@@ -89,7 +89,7 @@ export const YctCertificateModal: React.FC<YctCertificateModalProps> = ({
               type="text"
               value={teacherName}
               onChange={(e) => setTeacherName(e.target.value)}
-              className="w-full px-3 py-1.5 rounded-xl bg-white border-2 border-black text-xs font-bold text-black"
+              className="w-full px-3 py-1.5 rounded-xl bg-white border-[1.5px] border-zinc-900 text-xs font-bold text-black"
             />
           </div>
           <div>
@@ -100,7 +100,7 @@ export const YctCertificateModal: React.FC<YctCertificateModalProps> = ({
               type="text"
               value={awardDate}
               onChange={(e) => setAwardDate(e.target.value)}
-              className="w-full px-3 py-1.5 rounded-xl bg-white border-2 border-black text-xs font-bold text-black"
+              className="w-full px-3 py-1.5 rounded-xl bg-white border-[1.5px] border-zinc-900 text-xs font-bold text-black"
             />
           </div>
         </div>
@@ -134,7 +134,7 @@ export const YctCertificateModal: React.FC<YctCertificateModalProps> = ({
         </div>
 
         {/* Certificate Frame */}
-        <div className="relative rounded-3xl border-4 border-amber-500 bg-gradient-to-b from-[#FFFDF5] via-white to-[#FEF9C3]/40 p-6 sm:p-8 shadow-[6px_6px_0px_#000] text-center space-y-5 overflow-hidden">
+        <div className="relative rounded-xl border-4 border-amber-500 bg-gradient-to-b from-[#FFFDF5] via-white to-[#FEF9C3]/40 p-6 sm:p-8 shadow-[2px_2px_0px_rgba(0,0,0,0.8)] text-center space-y-5 overflow-hidden">
           <div className="flex items-center justify-center gap-2 text-2xl">
             <span>🌹</span>
             <span>🌟</span>
@@ -160,7 +160,7 @@ export const YctCertificateModal: React.FC<YctCertificateModalProps> = ({
             <p className="text-xs font-bold text-zinc-500 mb-1">
               Khen tặng em (同学):
             </p>
-            <div className="inline-block px-6 py-2 rounded-2xl bg-[#FEF08A] border-2 border-black shadow-[3px_3px_0px_#000] text-xl sm:text-2xl font-black text-black">
+            <div className="inline-block px-6 py-2 rounded-lg bg-[#FEF08A] border-[1.5px] border-zinc-900 shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.8)] text-xl sm:text-2xl font-black text-black">
               {studentName || 'Bé Chăm Ngoan'}
             </div>
           </div>
@@ -211,7 +211,7 @@ export const YctCertificateModal: React.FC<YctCertificateModalProps> = ({
         <div className="mt-5 flex items-center justify-center gap-3">
           <button
             onClick={handleCelebrate}
-            className="cute-btn px-6 py-3 rounded-2xl bg-[#DCFCE7] hover:bg-emerald-300 text-black font-black text-sm flex items-center gap-2 cursor-pointer"
+            className="cute-btn px-6 py-3 rounded-lg bg-[#DCFCE7] hover:bg-emerald-300 text-black font-black text-sm flex items-center gap-2 cursor-pointer"
           >
             <Sparkles className="w-4 h-4 text-emerald-700" />
             <span>Trao Bằng Khen & Bắn Pháo Hoa Chúc Mừng 🎉</span>
@@ -220,7 +220,7 @@ export const YctCertificateModal: React.FC<YctCertificateModalProps> = ({
             onClick={() =>
               playChineseAudio('恭喜你学完YCT标准教程1，表现优秀，特颁此奖状表示鼓励。')
             }
-            className="cute-btn px-4 py-3 rounded-2xl bg-[#FCE7F3] hover:bg-pink-200 text-black font-black text-xs flex items-center gap-1.5 cursor-pointer"
+            className="cute-btn px-4 py-3 rounded-lg bg-[#FCE7F3] hover:bg-pink-200 text-black font-black text-xs flex items-center gap-1.5 cursor-pointer"
           >
             <Volume2 className="w-4 h-4" />
             <span>Đọc lời khen</span>

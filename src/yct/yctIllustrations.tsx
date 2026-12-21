@@ -34,18 +34,18 @@ export const YctIllustration: React.FC<YctIllustrationProps> = ({
 
   const sizeClass =
     size === 'sm'
-      ? 'w-16 h-16 rounded-2xl'
+      ? 'w-16 h-16 rounded-lg'
       : size === 'md'
-      ? 'w-28 h-28 rounded-2xl'
+      ? 'w-28 h-28 rounded-lg'
       : size === 'match'
       ? 'w-full h-full rounded-xl'
       : size === 'fill'
-      ? 'w-full h-full min-h-[220px] rounded-3xl'
-      : 'w-48 h-48 sm:w-56 sm:h-56 rounded-3xl';
+      ? 'w-full h-full min-h-[220px] rounded-xl'
+      : 'w-48 h-48 sm:w-56 sm:h-56 rounded-xl';
 
   const frameClass = frameless
     ? 'border-0 shadow-none'
-    : 'border-3 border-black shadow-[4px_4px_0px_#000]';
+    : 'border-[1.5px] border-zinc-900 shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.8)]';
 
   const renderEditBadge = () => {
     if (!onRequestEditImage) return null;
@@ -60,7 +60,7 @@ export const YctIllustration: React.FC<YctIllustrationProps> = ({
             customImgUrl
           );
         }}
-        className="absolute bottom-2 right-2 z-20 px-2.5 py-1 rounded-xl bg-white/95 hover:bg-[#FEF08A] border-2 border-black shadow-[2px_2px_0px_#000] text-[11px] font-black text-black flex items-center gap-1 cursor-pointer transition-transform hover:scale-105"
+        className="absolute bottom-2 right-2 z-20 px-2.5 py-1 rounded-xl bg-white/95 hover:bg-[#FEF08A] border-[1.5px] border-zinc-900 shadow-[1px_1px_0px_rgba(0,0,0,0.75)] text-[11px] font-black text-black flex items-center gap-1 cursor-pointer transition-transform hover:scale-105"
         title="Tải hình lên hoặc nhập URL hình ảnh"
       >
         <Camera className="w-3.5 h-3.5 text-pink-600" />
@@ -122,7 +122,7 @@ export const YctIllustration: React.FC<YctIllustrationProps> = ({
                 : size === 'md'
                 ? 'text-6xl'
                 : 'text-7xl sm:text-8xl'
-            } font-black leading-none drop-shadow-[2px_2px_0px_#000]`}
+            } font-black leading-none drop-shadow-[1px_1px_0px_rgba(0,0,0,0.75)]`}
             style={{ color: info.accent }}
           >
             {info.num}
@@ -133,7 +133,7 @@ export const YctIllustration: React.FC<YctIllustrationProps> = ({
         </div>
 
         {size !== 'sm' && size !== 'match' && (
-          <div className="mt-2 flex items-center gap-1.5 bg-white/95 px-3 py-1 rounded-full border-2 border-black shadow-[2px_2px_0px_#000]">
+          <div className="mt-2 flex items-center gap-1.5 bg-white/95 px-3 py-1 rounded-full border-[1.5px] border-zinc-900 shadow-[1px_1px_0px_rgba(0,0,0,0.75)]">
             <span className="text-xl">{info.handEmoji}</span>
             <span className="text-xs font-black text-black">
               Số {info.num}
@@ -173,7 +173,7 @@ export const YctIllustration: React.FC<YctIllustrationProps> = ({
         className={`${sizeClass} ${frameClass} ${className} relative flex flex-col items-center justify-between p-3 overflow-hidden select-none bg-white`}
       >
         <div
-          className="w-full py-1.5 px-2 rounded-xl border-2 border-black text-center font-black text-xs text-black flex items-center justify-around"
+          className="w-full py-1.5 px-2 rounded-xl border-[1.5px] border-zinc-900 text-center font-black text-xs text-black flex items-center justify-around"
           style={{ backgroundColor: w.color }}
         >
           <span>📅</span>
@@ -407,7 +407,7 @@ export const YctIllustration: React.FC<YctIllustrationProps> = ({
       </div>
 
       {(size === 'lg' || size === 'fill') && scene.badgeText && (
-        <div className="mt-3 px-3.5 py-1 rounded-full bg-white/95 border-2 border-black shadow-[2px_2px_0px_#000] text-xs font-black text-black text-center line-clamp-1">
+        <div className="mt-3 px-3.5 py-1 rounded-full bg-white/95 border-[1.5px] border-zinc-900 shadow-[1px_1px_0px_rgba(0,0,0,0.75)] text-xs font-black text-black text-center line-clamp-1">
           {scene.badgeText}
         </div>
       )}
@@ -436,7 +436,7 @@ export const YctCustomSlotImage: React.FC<YctCustomSlotImageProps> = ({
   title,
   fallbackEmoji,
   bgColor = '#FFFDF7',
-  sizeClass = 'w-16 h-16 rounded-2xl',
+  sizeClass = 'w-16 h-16 rounded-lg',
   emojiClass = 'text-2xl',
   badgeLabel,
   onRequestEditImage,
@@ -446,7 +446,7 @@ export const YctCustomSlotImage: React.FC<YctCustomSlotImageProps> = ({
 
   return (
     <div
-      className={`${sizeClass} relative border-2 border-black shadow-[2px_2px_0px_#000] flex flex-col items-center justify-center overflow-hidden shrink-0 group select-none`}
+      className={`${sizeClass} relative border-[1.5px] border-zinc-900 shadow-[1px_1px_0px_rgba(0,0,0,0.75)] flex flex-col items-center justify-center overflow-hidden shrink-0 group select-none`}
       style={{ backgroundColor: customUrl ? '#FFFFFF' : bgColor }}
     >
       {customUrl ? (
@@ -467,7 +467,7 @@ export const YctCustomSlotImage: React.FC<YctCustomSlotImageProps> = ({
             e.stopPropagation();
             onRequestEditImage(slotKey, title, customUrl);
           }}
-          className="absolute bottom-0.5 right-0.5 z-10 p-1 rounded-lg bg-white/95 hover:bg-[#FEF08A] border border-black shadow-[1px_1px_0px_#000] text-[9px] font-black text-black flex items-center gap-0.5 cursor-pointer"
+          className="absolute bottom-0.5 right-0.5 z-10 p-1 rounded-lg bg-white/95 hover:bg-[#FEF08A] border border-black shadow-[1px_1px_0px_rgba(0,0,0,0.7)] text-[9px] font-black text-black flex items-center gap-0.5 cursor-pointer"
           title="Tải hình lên hoặc dán URL hình ảnh"
         >
           <Camera className="w-2.5 h-2.5 text-pink-600" />

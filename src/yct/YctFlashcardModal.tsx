@@ -195,13 +195,13 @@ export const YctFlashcardModal: React.FC<YctFlashcardModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="bg-[#FFFDF7] rounded-[2rem] border-3 border-black shadow-[8px_8px_0px_#000] p-4 sm:p-6 flex flex-col gap-4 w-full max-w-4xl select-none relative max-h-[94vh] overflow-y-auto"
+        className="bg-[#FFFDF7] rounded-xl border-[1.5px] border-zinc-900 shadow-[2.5px_2.5px_0px_rgba(0,0,0,0.8)] p-4 sm:p-6 flex flex-col gap-4 w-full max-w-4xl select-none relative max-h-[94vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Compact Header (Đã bỏ 2 nút Hiện Pinyin / Hiện Nghĩa vì bấm trực tiếp trong thẻ) */}
         <div className="flex items-center justify-between gap-2 border-b-2 border-black/15 pb-2.5">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-xl bg-[#FEF08A] border-2 border-black flex items-center justify-center text-base shadow-[2px_2px_0px_#000]">
+            <div className="w-8 h-8 rounded-xl bg-[#FEF08A] border-[1.5px] border-zinc-900 flex items-center justify-center text-base shadow-[1px_1px_0px_rgba(0,0,0,0.75)]">
               🐼
             </div>
             <div>
@@ -234,7 +234,7 @@ export const YctFlashcardModal: React.FC<YctFlashcardModalProps> = ({
 
             <button
               onClick={onClose}
-              className="cute-btn p-1.5 bg-white hover:bg-rose-100 rounded-xl border-2 border-black"
+              className="cute-btn p-1.5 bg-white hover:bg-rose-100 rounded-xl border-[1.5px] border-zinc-900"
               title="Đóng thẻ [Esc]"
             >
               <X className="w-5 h-5 text-black" />
@@ -256,7 +256,7 @@ export const YctFlashcardModal: React.FC<YctFlashcardModalProps> = ({
               onRequestEditImage={onRequestEditImage}
             />
           ) : (
-            <div className="sm:col-span-5 border-3 border-black rounded-3xl bg-[#FAF6EE] shadow-[4px_4px_0px_#000] p-4 flex flex-col items-center justify-center gap-3">
+            <div className="sm:col-span-5 border-[1.5px] border-zinc-900 rounded-xl bg-[#FAF6EE] shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.8)] p-4 flex flex-col items-center justify-center gap-3">
               {/* Toggle Watch Sample vs Kid Interactive Trace */}
               <div className="flex items-center gap-1.5 w-full">
                 <button
@@ -289,7 +289,7 @@ export const YctFlashcardModal: React.FC<YctFlashcardModalProps> = ({
                   return (
                     <div
                       key={`${char}-${idx}`}
-                      className={`relative border-2 rounded-2xl bg-white shadow-[2px_2px_0px_#000] overflow-hidden touch-none ${
+                      className={`relative border-2 rounded-lg bg-white shadow-[1px_1px_0px_rgba(0,0,0,0.75)] overflow-hidden touch-none ${
                         isDone ? 'border-emerald-600 ring-2 ring-emerald-300' : 'border-emerald-600/80'
                       }`}
                       style={{ width: boxW, height: boxW }}
@@ -372,7 +372,7 @@ export const YctFlashcardModal: React.FC<YctFlashcardModalProps> = ({
             {/* Ô TRÊN: HÁN TỰ LỚN, RÕ NÉT */}
             <div
               onClick={handlePlayNormal}
-              className="flex-1 border-3 border-black rounded-3xl bg-[#FFFDF7] hover:bg-[#FEF9C3]/35 p-5 flex flex-col justify-center items-center text-center cursor-pointer relative transition-colors shadow-[4px_4px_0px_#000]"
+              className="flex-1 border-[1.5px] border-zinc-900 rounded-xl bg-[#FFFDF7] hover:bg-[#FEF9C3]/35 p-5 flex flex-col justify-center items-center text-center cursor-pointer relative transition-colors shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.8)]"
               title="Bấm vào chữ Hán để nghe phát âm"
             >
               <span className="absolute top-3 left-4 text-xs font-black uppercase tracking-wider text-zinc-400">
@@ -384,7 +384,7 @@ export const YctFlashcardModal: React.FC<YctFlashcardModalProps> = ({
                   e.stopPropagation();
                   handlePlayNormal();
                 }}
-                className="absolute top-3 right-3.5 p-2 rounded-xl bg-[#FEF08A] border-2 border-black shadow-[2px_2px_0px_#000] hover:bg-amber-300"
+                className="absolute top-3 right-3.5 p-2 rounded-xl bg-[#FEF08A] border-[1.5px] border-zinc-900 shadow-[1px_1px_0px_rgba(0,0,0,0.75)] hover:bg-amber-300"
                 title="Nghe phát âm"
               >
                 <Volume2 className="w-5 h-5 text-black" />
@@ -404,7 +404,7 @@ export const YctFlashcardModal: React.FC<YctFlashcardModalProps> = ({
             </div>
 
             {/* Ô DƯỚI: NGHĨA & PINYIN (Bấm trực tiếp vào từng thanh để Bật / Tắt) */}
-            <div className="flex-1 border-3 border-black rounded-3xl bg-[#FAF6EE] p-4 sm:p-5 flex flex-col justify-center gap-3 shadow-[4px_4px_0px_#000]">
+            <div className="flex-1 border-[1.5px] border-zinc-900 rounded-xl bg-[#FAF6EE] p-4 sm:p-5 flex flex-col justify-center gap-3 shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.8)]">
               <span className="text-xs font-black uppercase tracking-wider text-zinc-500">
                 NGHĨA & PINYIN (BẤM ĐỂ BẬT / TẮT)
               </span>
@@ -412,7 +412,7 @@ export const YctFlashcardModal: React.FC<YctFlashcardModalProps> = ({
               {/* Thanh Pinyin */}
               <div
                 onClick={() => setShowPinyin((p) => !p)}
-                className={`py-3 px-4 rounded-2xl border-2 border-black cursor-pointer text-center transition-all ${
+                className={`py-3 px-4 rounded-lg border-[1.5px] border-zinc-900 cursor-pointer text-center transition-all ${
                   showPinyin
                     ? 'bg-[#DCFCE7] text-emerald-950'
                     : 'bg-zinc-200/70 border-dashed text-zinc-500'
@@ -433,7 +433,7 @@ export const YctFlashcardModal: React.FC<YctFlashcardModalProps> = ({
               {/* Thanh Nghĩa tiếng Việt */}
               <div
                 onClick={() => setShowMeaning((m) => !m)}
-                className={`py-3 px-4 rounded-2xl border-2 border-black cursor-pointer text-center transition-all ${
+                className={`py-3 px-4 rounded-lg border-[1.5px] border-zinc-900 cursor-pointer text-center transition-all ${
                   showMeaning
                     ? 'bg-[#FCE7F3] text-black'
                     : 'bg-zinc-200/70 border-dashed text-zinc-500'
@@ -487,7 +487,7 @@ export const YctFlashcardModal: React.FC<YctFlashcardModalProps> = ({
               type="button"
               disabled={currentIndex <= 0}
               onClick={() => currentIndex > 0 && onSelectCard(deck[currentIndex - 1])}
-              className="cute-btn py-2.5 px-4 bg-[#FAF6EE] hover:bg-amber-100 disabled:opacity-40 rounded-2xl text-xs sm:text-sm font-black flex items-center gap-1 cursor-pointer"
+              className="cute-btn py-2.5 px-4 bg-[#FAF6EE] hover:bg-amber-100 disabled:opacity-40 rounded-lg text-xs sm:text-sm font-black flex items-center gap-1 cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
               <span>Thẻ trước</span>
@@ -500,7 +500,7 @@ export const YctFlashcardModal: React.FC<YctFlashcardModalProps> = ({
             <button
               type="button"
               onClick={handlePlayNormal}
-              className="cute-btn py-2.5 px-5 bg-[#FEF08A] hover:bg-amber-300 text-black rounded-2xl text-xs sm:text-sm font-black flex items-center gap-1.5 cursor-pointer"
+              className="cute-btn py-2.5 px-5 bg-[#FEF08A] hover:bg-amber-300 text-black rounded-lg text-xs sm:text-sm font-black flex items-center gap-1.5 cursor-pointer"
             >
               <Volume2 className="w-4 h-4" />
               <span>Phát âm</span>
@@ -509,7 +509,7 @@ export const YctFlashcardModal: React.FC<YctFlashcardModalProps> = ({
             <button
               type="button"
               onClick={handlePlaySlow}
-              className="cute-btn py-2.5 px-4 bg-[#DBEAFE] hover:bg-blue-200 text-black rounded-2xl text-xs sm:text-sm font-black flex items-center gap-1.5 cursor-pointer"
+              className="cute-btn py-2.5 px-4 bg-[#DBEAFE] hover:bg-blue-200 text-black rounded-lg text-xs sm:text-sm font-black flex items-center gap-1.5 cursor-pointer"
             >
               <span>🐢</span>
               <span>Đọc chậm</span>
@@ -523,7 +523,7 @@ export const YctFlashcardModal: React.FC<YctFlashcardModalProps> = ({
               onClick={() =>
                 currentIndex < deck.length - 1 && onSelectCard(deck[currentIndex + 1])
               }
-              className="cute-btn py-2.5 px-4 bg-[#FAF6EE] hover:bg-amber-100 disabled:opacity-40 rounded-2xl text-xs sm:text-sm font-black flex items-center gap-1 cursor-pointer"
+              className="cute-btn py-2.5 px-4 bg-[#FAF6EE] hover:bg-amber-100 disabled:opacity-40 rounded-lg text-xs sm:text-sm font-black flex items-center gap-1 cursor-pointer"
             >
               <span>Thẻ tiếp</span>
               <ChevronRight className="w-4 h-4" />

@@ -298,7 +298,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
   return (
     <div className="space-y-5 pb-12">
       {/* Thanh điều hướng bài học gọn nhẹ */}
-      <div className="bg-white rounded-3xl border-3 border-black shadow-[4px_4px_0px_#000] p-3.5 sm:p-4 space-y-3">
+      <div className="bg-white rounded-xl border-[1.5px] border-zinc-900 shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.8)] p-3.5 sm:p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
             <button
@@ -318,7 +318,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
                   onSelectLesson(found);
                 }
               }}
-              className="px-3 py-1.5 rounded-xl bg-[#FEF9C3] border-2 border-black text-xs font-black text-black shadow-[2px_2px_0px_#000] cursor-pointer focus:outline-none"
+              className="px-3 py-1.5 rounded-xl bg-[#FEF9C3] border-[1.5px] border-zinc-900 text-xs font-black text-black shadow-[1px_1px_0px_rgba(0,0,0,0.75)] cursor-pointer focus:outline-none"
             >
               {lessons.map((les) => (
                 <option key={les.id} value={les.id}>
@@ -372,7 +372,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
               fullLessonDeck
             )
           }
-          className="rounded-2xl border-2 border-black p-3.5 sm:p-4 shadow-[3px_3px_0px_#000] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 cursor-pointer hover:translate-y-[-1px] transition-transform"
+          className="rounded-lg border-[1.5px] border-zinc-900 p-3.5 sm:p-4 shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.8)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 cursor-pointer hover:translate-y-[-1px] transition-transform"
           style={{ backgroundColor: activeLesson.themeColor }}
         >
           <div className="flex items-center gap-3.5">
@@ -381,7 +381,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
               title={`Hình đại diện Bài ${activeLesson.lessonNumber}`}
               fallbackEmoji={activeLesson.themeEmoji}
               bgColor="#FFFFFF"
-              sizeClass="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl"
+              sizeClass="w-14 h-14 sm:w-16 sm:h-16 rounded-lg"
               emojiClass="text-2xl sm:text-3xl"
               badgeLabel={`Bài ${activeLesson.lessonNumber}`}
               onRequestEditImage={onRequestEditImage}
@@ -519,10 +519,10 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
       {/* - Hình minh hoạ và Hán tự phóng to rõ, không bị co cụm              */}
       {/* =================================================================== */}
       {(activeTab === 'flashcard-deck' || activeTab === 'all') && currentDeckCard && (
-        <section className="bg-white rounded-[2rem] border-3 border-black shadow-[6px_6px_0px_#000] p-5 sm:p-7 space-y-5">
+        <section className="bg-white rounded-xl border-[1.5px] border-zinc-900 shadow-[2px_2px_0px_rgba(0,0,0,0.8)] p-5 sm:p-7 space-y-5">
           <div className="flex items-center justify-between gap-2 border-b-2 border-black/10 pb-3">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-[#FCE7F3] border-2 border-black flex items-center justify-center text-lg shadow-[2px_2px_0px_#000]">
+              <div className="w-9 h-9 rounded-xl bg-[#FCE7F3] border-[1.5px] border-zinc-900 flex items-center justify-center text-lg shadow-[1px_1px_0px_rgba(0,0,0,0.75)]">
                 🃏
               </div>
               <div>
@@ -556,7 +556,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
               {/* Ô PHẢI TRÊN: HÁN TỰ LỚN */}
               <div
                 onClick={() => playChineseAudio(currentDeckCard.hanzi)}
-                className="flex-1 border-3 border-black rounded-3xl bg-[#FFFDF7] hover:bg-[#FEF9C3]/40 p-5 flex flex-col items-center justify-center text-center cursor-pointer relative shadow-[4px_4px_0px_#000] transition-colors"
+                className="flex-1 border-[1.5px] border-zinc-900 rounded-xl bg-[#FFFDF7] hover:bg-[#FEF9C3]/40 p-5 flex flex-col items-center justify-center text-center cursor-pointer relative shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.8)] transition-colors"
                 title="Bấm vào Hán tự để nghe phát âm"
               >
                 <span className="absolute top-3 left-4 text-xs font-black uppercase text-zinc-400">
@@ -568,7 +568,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
                     e.stopPropagation();
                     playChineseAudio(currentDeckCard.hanzi);
                   }}
-                  className="absolute top-3 right-3.5 p-2 rounded-xl bg-[#FEF08A] border-2 border-black shadow-[2px_2px_0px_#000] hover:bg-amber-300"
+                  className="absolute top-3 right-3.5 p-2 rounded-xl bg-[#FEF08A] border-[1.5px] border-zinc-900 shadow-[1px_1px_0px_rgba(0,0,0,0.75)] hover:bg-amber-300"
                   title="Nghe phát âm"
                 >
                   <Volume2 className="w-5 h-5 text-black" />
@@ -587,14 +587,14 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
               </div>
 
               {/* Ô PHẢI DƯỚI: NGHĨA, PINYIN */}
-              <div className="flex-1 border-3 border-black rounded-3xl bg-[#FAF6EE] p-4 sm:p-5 flex flex-col justify-center gap-3 shadow-[4px_4px_0px_#000]">
+              <div className="flex-1 border-[1.5px] border-zinc-900 rounded-xl bg-[#FAF6EE] p-4 sm:p-5 flex flex-col justify-center gap-3 shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.8)]">
                 <span className="text-xs font-black uppercase text-zinc-500">
                   NGHĨA & PINYIN (BẤM ĐỂ BẬT / TẮT)
                 </span>
 
                 <div
                   onClick={() => setShowPinyin((p) => !p)}
-                  className={`py-3 px-4 rounded-2xl border-2 border-black cursor-pointer text-center transition-all ${
+                  className={`py-3 px-4 rounded-lg border-[1.5px] border-zinc-900 cursor-pointer text-center transition-all ${
                     showPinyin
                       ? 'bg-[#DCFCE7] text-emerald-950'
                       : 'bg-zinc-200/70 border-dashed text-zinc-500'
@@ -614,7 +614,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
 
                 <div
                   onClick={() => setShowMeaning((m) => !m)}
-                  className={`py-3 px-4 rounded-2xl border-2 border-black cursor-pointer text-center transition-all ${
+                  className={`py-3 px-4 rounded-lg border-[1.5px] border-zinc-900 cursor-pointer text-center transition-all ${
                     showMeaning
                       ? 'bg-[#FCE7F3] text-black'
                       : 'bg-zinc-200/70 border-dashed text-zinc-500'
@@ -641,7 +641,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
               type="button"
               disabled={deckIndex <= 0}
               onClick={() => setDeckIndex((i) => Math.max(0, i - 1))}
-              className="cute-btn px-4 py-2.5 rounded-2xl bg-[#FAF6EE] hover:bg-amber-100 disabled:opacity-40 text-xs sm:text-sm font-black flex items-center gap-1 cursor-pointer"
+              className="cute-btn px-4 py-2.5 rounded-lg bg-[#FAF6EE] hover:bg-amber-100 disabled:opacity-40 text-xs sm:text-sm font-black flex items-center gap-1 cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
               <span>Thẻ trước</span>
@@ -651,7 +651,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
               <button
                 type="button"
                 onClick={() => playChineseAudio(currentDeckCard.hanzi)}
-                className="cute-btn px-5 py-2.5 rounded-2xl bg-[#FEF08A] hover:bg-amber-300 text-xs sm:text-sm font-black flex items-center gap-1.5 cursor-pointer"
+                className="cute-btn px-5 py-2.5 rounded-lg bg-[#FEF08A] hover:bg-amber-300 text-xs sm:text-sm font-black flex items-center gap-1.5 cursor-pointer"
               >
                 <Volume2 className="w-4 h-4" />
                 <span>Phát âm</span>
@@ -659,7 +659,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenFlashcard(currentDeckCard, fullLessonDeck)}
-                className="cute-btn px-5 py-2.5 rounded-2xl bg-[#DBEAFE] hover:bg-blue-200 text-xs sm:text-sm font-black flex items-center gap-1.5 cursor-pointer"
+                className="cute-btn px-5 py-2.5 rounded-lg bg-[#DBEAFE] hover:bg-blue-200 text-xs sm:text-sm font-black flex items-center gap-1.5 cursor-pointer"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>Phóng to & Tập viết nét chữ</span>
@@ -670,7 +670,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
               type="button"
               disabled={deckIndex >= fullLessonDeck.length - 1}
               onClick={() => setDeckIndex((i) => Math.min(fullLessonDeck.length - 1, i + 1))}
-              className="cute-btn px-4 py-2.5 rounded-2xl bg-[#FAF6EE] hover:bg-amber-100 disabled:opacity-40 text-xs sm:text-sm font-black flex items-center gap-1 cursor-pointer"
+              className="cute-btn px-4 py-2.5 rounded-lg bg-[#FAF6EE] hover:bg-amber-100 disabled:opacity-40 text-xs sm:text-sm font-black flex items-center gap-1 cursor-pointer"
             >
               <span>Thẻ tiếp</span>
               <ChevronRight className="w-4 h-4" />
@@ -683,10 +683,10 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
       {/* PHẦN 2: CÙNG HỌC NHÉ · TỪ VỰNG TRONG BÀI (KHÔNG CHỒNG 2 DIV, TO RÕ) */}
       {/* =================================================================== */}
       {(activeTab === 'all' || activeTab === 'vocab') && (
-        <section className="bg-white rounded-[2rem] border-3 border-black shadow-[6px_6px_0px_#000] p-5 sm:p-6 space-y-5">
+        <section className="bg-white rounded-xl border-[1.5px] border-zinc-900 shadow-[2px_2px_0px_rgba(0,0,0,0.8)] p-5 sm:p-6 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-black/10 pb-3">
             <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-2xl bg-[#DCFCE7] border-2 border-black flex items-center justify-center text-xl shadow-[2px_2px_0px_#000]">
+              <div className="w-10 h-10 rounded-lg bg-[#DCFCE7] border-[1.5px] border-zinc-900 flex items-center justify-center text-xl shadow-[1px_1px_0px_rgba(0,0,0,0.75)]">
                 🎨
               </div>
               <div>
@@ -745,7 +745,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
                 {/* CỘT PHẢI: Ô TRÊN [HÁN TỰ LỚN] + Ô DƯỚI [NGHĨA, PINYIN] */}
                 <div className="col-span-7 flex flex-col justify-between gap-3">
                   {/* Ô TRÊN: HÁN TỰ LỚN */}
-                  <div className="flex-1 border-3 border-black rounded-3xl bg-[#FFFDF7] group-hover:bg-[#FEF9C3]/35 p-3.5 flex items-center justify-center text-center relative shadow-[4px_4px_0px_#000] transition-colors">
+                  <div className="flex-1 border-[1.5px] border-zinc-900 rounded-xl bg-[#FFFDF7] group-hover:bg-[#FEF9C3]/35 p-3.5 flex items-center justify-center text-center relative shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.8)] transition-colors">
                     <span className="absolute top-2 left-3 text-[10px] font-black uppercase text-zinc-400">
                       HÁN TỰ {vocab.isBonus ? '(*)' : ''}
                     </span>
@@ -757,7 +757,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
                           vocab.hanzi.replace(/[①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭]/g, '').trim()
                         );
                       }}
-                      className="absolute top-2 right-2.5 p-1.5 rounded-xl bg-[#FEF08A] border-2 border-black shadow-[1.5px_1.5px_0px_#000] hover:bg-amber-300"
+                      className="absolute top-2 right-2.5 p-1.5 rounded-xl bg-[#FEF08A] border-[1.5px] border-zinc-900 shadow-[1px_1px_0px_rgba(0,0,0,0.75)] hover:bg-amber-300"
                       title="Nghe phát âm"
                     >
                       <Volume2 className="w-4 h-4 text-black" />
@@ -777,7 +777,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
                   </div>
 
                   {/* Ô DƯỚI: NGHĨA, PINYIN (Bấm trực tiếp để Bật / Tắt) */}
-                  <div className="flex-1 border-3 border-black rounded-3xl bg-[#FAF6EE] p-3 flex flex-col justify-center gap-2 shadow-[4px_4px_0px_#000]">
+                  <div className="flex-1 border-[1.5px] border-zinc-900 rounded-xl bg-[#FAF6EE] p-3 flex flex-col justify-center gap-2 shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.8)]">
                     <span className="text-[10px] font-black uppercase text-zinc-500">
                       NGHĨA & PINYIN (BẤM ĐỂ BẬT / TẮT)
                     </span>
@@ -787,7 +787,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
                         e.stopPropagation();
                         setShowPinyin((p) => !p);
                       }}
-                      className={`py-1.5 px-3 rounded-xl border-2 border-black text-center transition-all ${
+                      className={`py-1.5 px-3 rounded-xl border-[1.5px] border-zinc-900 text-center transition-all ${
                         showPinyin
                           ? 'bg-[#DCFCE7] text-emerald-950'
                           : 'bg-zinc-200/70 border-dashed text-zinc-500'
@@ -807,7 +807,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
                         e.stopPropagation();
                         setShowMeaning((m) => !m);
                       }}
-                      className={`py-1.5 px-3 rounded-xl border-2 border-black text-center transition-all ${
+                      className={`py-1.5 px-3 rounded-xl border-[1.5px] border-zinc-900 text-center transition-all ${
                         showMeaning
                           ? 'bg-[#FCE7F3] text-black'
                           : 'bg-zinc-200/70 border-dashed text-zinc-500'
@@ -838,7 +838,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
                   <div
                     key={ks.id}
                     onClick={() => onOpenFlashcard(ks, fullLessonDeck)}
-                    className="border-3 border-black rounded-3xl p-3.5 bg-[#FFFDF7] hover:bg-[#FEF9C3]/40 shadow-[4px_4px_0px_#000] flex items-center gap-3.5 cursor-pointer"
+                    className="border-[1.5px] border-zinc-900 rounded-xl p-3.5 bg-[#FFFDF7] hover:bg-[#FEF9C3]/40 shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.8)] flex items-center gap-3.5 cursor-pointer"
                   >
                     <YctIllustration
                       item={ks}
@@ -871,7 +871,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
                         e.stopPropagation();
                         playChineseAudio(ks.hanzi);
                       }}
-                      className="p-2 rounded-xl bg-[#FCE7F3] border-2 border-black shrink-0"
+                      className="p-2 rounded-xl bg-[#FCE7F3] border-[1.5px] border-zinc-900 shrink-0"
                     >
                       <Volume2 className="w-4 h-4 text-black" />
                     </button>
@@ -888,10 +888,10 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
       {/* =================================================================== */}
       {(activeTab === 'all' || activeTab === 'dialogue') &&
         activeLesson.dialogues.length > 0 && (
-          <section className="bg-white rounded-[2rem] border-3 border-black shadow-[6px_6px_0px_#000] p-5 sm:p-6 space-y-5">
+          <section className="bg-white rounded-xl border-[1.5px] border-zinc-900 shadow-[2px_2px_0px_rgba(0,0,0,0.8)] p-5 sm:p-6 space-y-5">
             <div className="flex items-center justify-between border-b-2 border-black/10 pb-3">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-2xl bg-[#DBEAFE] border-2 border-black flex items-center justify-center text-xl shadow-[2px_2px_0px_#000]">
+                <div className="w-10 h-10 rounded-lg bg-[#DBEAFE] border-[1.5px] border-zinc-900 flex items-center justify-center text-xl shadow-[1px_1px_0px_rgba(0,0,0,0.75)]">
                   💬
                 </div>
                 <div>
@@ -920,7 +920,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
                 return (
                   <div
                     key={dlg.id}
-                    className="rounded-3xl border-2 border-black bg-[#FAF6EE] p-4 sm:p-5 shadow-[4px_4px_0px_#000] space-y-4"
+                    className="rounded-xl border-[1.5px] border-zinc-900 bg-[#FAF6EE] p-4 sm:p-5 shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.8)] space-y-4"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/15 pb-3">
                       <div className="flex items-center gap-2.5">
@@ -929,7 +929,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
                           title={dlg.title}
                           fallbackEmoji={dlg.sceneEmoji}
                           bgColor="#FFFFFF"
-                          sizeClass="w-12 h-12 rounded-2xl"
+                          sizeClass="w-12 h-12 rounded-lg"
                           emojiClass="text-2xl"
                           onRequestEditImage={onRequestEditImage}
                         />
@@ -957,7 +957,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
                           <div
                             key={line.id}
                             onClick={() => onOpenFlashcard(lineCard, dlgDeck)}
-                            className="rounded-2xl border-2 border-black p-4 shadow-[3px_3px_0px_#000] cursor-pointer hover:translate-y-[-1px] transition-all flex items-start gap-3"
+                            className="rounded-lg border-[1.5px] border-zinc-900 p-4 shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.8)] cursor-pointer hover:translate-y-[-1px] transition-all flex items-start gap-3"
                             style={{ backgroundColor: line.speakerColor }}
                           >
                             <YctCustomSlotImage
@@ -965,7 +965,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
                               title={`${line.speaker}: ${line.hanzi}`}
                               fallbackEmoji={line.speakerAvatar}
                               bgColor="#FFFFFF"
-                              sizeClass="w-14 h-14 rounded-2xl"
+                              sizeClass="w-14 h-14 rounded-lg"
                               emojiClass="text-xl"
                               badgeLabel={`#${idx + 1}`}
                               onRequestEditImage={onRequestEditImage}
@@ -1039,11 +1039,11 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
               return (
                 <section
                   key={story.id}
-                  className="bg-white rounded-[2rem] border-3 border-black shadow-[6px_6px_0px_#000] p-5 sm:p-6 space-y-4"
+                  className="bg-white rounded-xl border-[1.5px] border-zinc-900 shadow-[2px_2px_0px_rgba(0,0,0,0.8)] p-5 sm:p-6 space-y-4"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-black/10 pb-3">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-10 h-10 rounded-2xl bg-[#FEF3C7] border-2 border-black flex items-center justify-center text-xl shadow-[2px_2px_0px_#000]">
+                      <div className="w-10 h-10 rounded-lg bg-[#FEF3C7] border-[1.5px] border-zinc-900 flex items-center justify-center text-xl shadow-[1px_1px_0px_rgba(0,0,0,0.75)]">
                         📖
                       </div>
                       <div>
@@ -1065,7 +1065,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
                         const fullText = story.panels.map((p) => p.hanzi).join(' ');
                         playChineseAudio(fullText);
                       }}
-                      className="cute-btn px-3.5 py-2 rounded-2xl bg-[#DCFCE7] hover:bg-emerald-300 text-black text-xs font-black flex items-center gap-1.5 cursor-pointer"
+                      className="cute-btn px-3.5 py-2 rounded-lg bg-[#DCFCE7] hover:bg-emerald-300 text-black text-xs font-black flex items-center gap-1.5 cursor-pointer"
                     >
                       <Volume2 className="w-4 h-4" />
                       <span>Nghe toàn bộ câu chuyện</span>
@@ -1079,7 +1079,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
                         <div
                           key={panel.id}
                           onClick={() => onOpenFlashcard(panelCard, storyDeck)}
-                          className="rounded-3xl border-2 border-black p-4 shadow-[4px_4px_0px_#000] cursor-pointer hover:translate-y-[-2px] transition-all flex items-start gap-3.5"
+                          className="rounded-xl border-[1.5px] border-zinc-900 p-4 shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.8)] cursor-pointer hover:translate-y-[-2px] transition-all flex items-start gap-3.5"
                           style={{ backgroundColor: panel.bgColor }}
                         >
                           <YctCustomSlotImage
@@ -1087,7 +1087,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
                             title={`Tranh ${panel.panelNumber}: ${panel.hanzi}`}
                             fallbackEmoji={panel.emoji}
                             bgColor="#FFFFFF"
-                            sizeClass="w-20 h-20 rounded-2xl"
+                            sizeClass="w-20 h-20 rounded-lg"
                             emojiClass="text-3xl"
                             badgeLabel={`Tranh ${panel.panelNumber}`}
                             onRequestEditImage={onRequestEditImage}
@@ -1185,11 +1185,11 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
               return (
                 <section
                   key={song.id}
-                  className="bg-gradient-to-r from-[#DCFCE7]/60 via-white to-[#FEF9C3]/60 rounded-[2rem] border-3 border-black shadow-[6px_6px_0px_#000] p-5 sm:p-6 space-y-4"
+                  className="bg-gradient-to-r from-[#DCFCE7]/60 via-white to-[#FEF9C3]/60 rounded-xl border-[1.5px] border-zinc-900 shadow-[2px_2px_0px_rgba(0,0,0,0.8)] p-5 sm:p-6 space-y-4"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-black/10 pb-3">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-10 h-10 rounded-2xl bg-[#FCE7F3] border-2 border-black flex items-center justify-center text-xl shadow-[2px_2px_0px_#000]">
+                      <div className="w-10 h-10 rounded-lg bg-[#FCE7F3] border-[1.5px] border-zinc-900 flex items-center justify-center text-xl shadow-[1px_1px_0px_rgba(0,0,0,0.75)]">
                         🎬
                       </div>
                       <div>
@@ -1206,7 +1206,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
                       <button
                         type="button"
                         onClick={() => onRequestAddVideo(song.id, song.titleVi)}
-                        className="cute-btn px-3.5 py-2 rounded-2xl bg-[#FEF08A] hover:bg-amber-300 text-black text-xs font-black flex items-center gap-1.5 cursor-pointer"
+                        className="cute-btn px-3.5 py-2 rounded-lg bg-[#FEF08A] hover:bg-amber-300 text-black text-xs font-black flex items-center gap-1.5 cursor-pointer"
                       >
                         <Video className="w-4 h-4 text-pink-600" />
                         <span>+ Thêm / Chọn Video (Từ File hoặc URL)</span>
@@ -1215,7 +1215,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
                   </div>
 
                   {videosForSong.length > 0 && (
-                    <div className="flex flex-wrap items-center gap-2 bg-white/90 p-2.5 rounded-2xl border-2 border-black">
+                    <div className="flex flex-wrap items-center gap-2 bg-white/90 p-2.5 rounded-lg border-[1.5px] border-zinc-900">
                       <span className="text-xs font-black text-zinc-700 mr-1">
                         🎞️ Chọn Video phát ({videosForSong.length}):
                       </span>
@@ -1224,8 +1224,8 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
                         return (
                           <div
                             key={vid.id}
-                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border-2 border-black text-xs font-black transition-all ${
-                              isSelected ? 'bg-[#DCFCE7] shadow-[2px_2px_0px_#000]' : 'bg-[#FAF6EE]'
+                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border-[1.5px] border-zinc-900 text-xs font-black transition-all ${
+                              isSelected ? 'bg-[#DCFCE7] shadow-[1px_1px_0px_rgba(0,0,0,0.75)]' : 'bg-[#FAF6EE]'
                             }`}
                           >
                             <button
@@ -1255,7 +1255,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
                     <div className="lg:col-span-7">
                       {activeVideoObj ? (
-                        <div className="w-full aspect-video rounded-3xl border-3 border-black shadow-[5px_5px_0px_#000] overflow-hidden bg-black relative">
+                        <div className="w-full aspect-video rounded-xl border-[1.5px] border-zinc-900 shadow-[2px_2px_0px_rgba(0,0,0,0.8)] overflow-hidden bg-black relative">
                           {ytEmbedUrl ? (
                             <iframe
                               src={ytEmbedUrl}
@@ -1274,7 +1274,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
                           )}
                         </div>
                       ) : (
-                        <div className="w-full aspect-video rounded-3xl border-3 border-black shadow-[5px_5px_0px_#000] bg-gradient-to-br from-[#1e1b4b] via-[#312e81] to-[#4c1d95] text-white p-5 flex flex-col justify-between relative overflow-hidden">
+                        <div className="w-full aspect-video rounded-xl border-[1.5px] border-zinc-900 shadow-[2px_2px_0px_rgba(0,0,0,0.8)] bg-gradient-to-br from-[#1e1b4b] via-[#312e81] to-[#4c1d95] text-white p-5 flex flex-col justify-between relative overflow-hidden">
                           <div className="flex items-center justify-between z-10">
                             <span className="px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs border border-white/30 text-xs font-black flex items-center gap-1.5">
                               <span>🎤 Sân Khấu Video Ca Nhạc YCT</span>
@@ -1282,7 +1282,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
                             <button
                               type="button"
                               onClick={() => onRequestAddVideo(song.id, song.titleVi)}
-                              className="px-3 py-1.5 rounded-xl bg-[#FEF08A] hover:bg-amber-300 text-black border-2 border-black text-xs font-black flex items-center gap-1 cursor-pointer shadow-[2px_2px_0px_#000]"
+                              className="px-3 py-1.5 rounded-xl bg-[#FEF08A] hover:bg-amber-300 text-black border-[1.5px] border-zinc-900 text-xs font-black flex items-center gap-1 cursor-pointer shadow-[1px_1px_0px_rgba(0,0,0,0.75)]"
                             >
                               <Upload className="w-3.5 h-3.5" />
                               <span>Tải Video File / Dán URL</span>
@@ -1312,7 +1312,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
                             <button
                               type="button"
                               onClick={toggleKaraokeVideo}
-                              className="px-4 py-2 rounded-xl bg-[#DCFCE7] hover:bg-emerald-300 text-black border-2 border-black text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-[2px_2px_0px_#000]"
+                              className="px-4 py-2 rounded-xl bg-[#DCFCE7] hover:bg-emerald-300 text-black border-[1.5px] border-zinc-900 text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-[1px_1px_0px_rgba(0,0,0,0.75)]"
                             >
                               {isKaraokePlaying ? (
                                 <>
@@ -1335,7 +1335,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
                       )}
                     </div>
 
-                    <div className="lg:col-span-5 flex flex-col justify-between bg-white rounded-3xl border-3 border-black p-4 shadow-[4px_4px_0px_#000] space-y-2.5 max-h-[360px] overflow-y-auto">
+                    <div className="lg:col-span-5 flex flex-col justify-between bg-white rounded-xl border-[1.5px] border-zinc-900 p-4 shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.8)] space-y-2.5 max-h-[360px] overflow-y-auto">
                       <div className="flex items-center justify-between border-b border-black/10 pb-2">
                         <span className="text-xs font-black text-black">
                           🎶 Lời bài hát (Click để xem Flashcard):
@@ -1362,9 +1362,9 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
                             <div
                               key={line.id}
                               onClick={() => onOpenFlashcard(lineCard, songDeck)}
-                              className={`rounded-2xl border-2 border-black p-2.5 flex items-center justify-between gap-2 cursor-pointer transition-all ${
+                              className={`rounded-lg border-[1.5px] border-zinc-900 p-2.5 flex items-center justify-between gap-2 cursor-pointer transition-all ${
                                 isHighlighted
-                                  ? 'bg-[#FEF08A] scale-[1.01] shadow-[2px_2px_0px_#000]'
+                                  ? 'bg-[#FEF08A] scale-[1.01] shadow-[1px_1px_0px_rgba(0,0,0,0.75)]'
                                   : 'bg-[#FAF6EE] hover:bg-[#FEF9C3]/50'
                               }`}
                             >
@@ -1418,10 +1418,10 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
       {/* =================================================================== */}
       {(activeTab === 'all' || activeTab === 'activity') && (
         <div className="space-y-6">
-          <section className="bg-white rounded-[2rem] border-3 border-black shadow-[6px_6px_0px_#000] p-4 sm:p-6 space-y-4">
+          <section className="bg-white rounded-xl border-[1.5px] border-zinc-900 shadow-[2px_2px_0px_rgba(0,0,0,0.8)] p-4 sm:p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2.5 border-b-2 border-black/10 pb-3">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-2xl bg-[#FFEDD5] border-2 border-black flex items-center justify-center text-xl shadow-[2px_2px_0px_#000]">
+                <div className="w-10 h-10 rounded-lg bg-[#FFEDD5] border-[1.5px] border-zinc-900 flex items-center justify-center text-xl shadow-[1px_1px_0px_rgba(0,0,0,0.75)]">
                   🧩
                 </div>
                 <div>
@@ -1483,7 +1483,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
             {isAddingMatchPair && (
               <form
                 onSubmit={handleAddCustomPair}
-                className="bg-[#FAF6EE] rounded-2xl border-2 border-black p-4 space-y-3"
+                className="bg-[#FAF6EE] rounded-lg border-[1.5px] border-zinc-900 p-4 space-y-3"
               >
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-black text-black">
@@ -1505,21 +1505,21 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
                     value={newPairHanzi}
                     onChange={(e) => setNewPairHanzi(e.target.value)}
                     placeholder="Hán tự (VD: 小猫) *"
-                    className="px-3 py-2 rounded-xl bg-white border-2 border-black text-xs font-bold text-black"
+                    className="px-3 py-2 rounded-xl bg-white border-[1.5px] border-zinc-900 text-xs font-bold text-black"
                   />
                   <input
                     type="text"
                     value={newPairPinyin}
                     onChange={(e) => setNewPairPinyin(e.target.value)}
                     placeholder="Pinyin (VD: xiǎo māo)"
-                    className="px-3 py-2 rounded-xl bg-white border-2 border-black text-xs font-bold text-black"
+                    className="px-3 py-2 rounded-xl bg-white border-[1.5px] border-zinc-900 text-xs font-bold text-black"
                   />
                   <input
                     type="text"
                     value={newPairMeaning}
                     onChange={(e) => setNewPairMeaning(e.target.value)}
                     placeholder="Nghĩa (VD: Con mèo nhỏ)"
-                    className="px-3 py-2 rounded-xl bg-white border-2 border-black text-xs font-bold text-black"
+                    className="px-3 py-2 rounded-xl bg-white border-[1.5px] border-zinc-900 text-xs font-bold text-black"
                   />
                 </div>
 
@@ -1557,7 +1557,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
                       }
                       onChange={(e) => setNewPairImageUrl(e.target.value)}
                       placeholder="Hoặc dán đường dẫn URL hình minh hoạ..."
-                      className="w-full px-3 py-2 rounded-xl bg-white border-2 border-black text-xs font-bold text-black"
+                      className="w-full px-3 py-2 rounded-xl bg-white border-[1.5px] border-zinc-900 text-xs font-bold text-black"
                     />
                   </div>
 
@@ -1573,7 +1573,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
 
             {/* Thanh chuyển lượt (4 cặp / màn hình) để máy màn hình nhỏ không cần cuộn */}
             {!showAllMatchAtOnce && totalMatchPages > 1 && (
-              <div className="flex items-center justify-between gap-2 bg-[#FAF6EE] px-3.5 py-2 rounded-2xl border-2 border-black">
+              <div className="flex items-center justify-between gap-2 bg-[#FAF6EE] px-3.5 py-2 rounded-lg border-[1.5px] border-zinc-900">
                 <button
                   type="button"
                   disabled={safeMatchPage <= 0}
@@ -1598,9 +1598,9 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
                         setSelectedRightPairId(null);
                         setMatchPage(pIdx);
                       }}
-                      className={`px-3 py-1 rounded-xl border-2 border-black text-xs font-black cursor-pointer ${
+                      className={`px-3 py-1 rounded-xl border-[1.5px] border-zinc-900 text-xs font-black cursor-pointer ${
                         safeMatchPage === pIdx
-                          ? 'bg-[#FEF08A] text-black shadow-[2px_2px_0px_#000]'
+                          ? 'bg-[#FEF08A] text-black shadow-[1px_1px_0px_rgba(0,0,0,0.75)]'
                           : 'bg-white text-zinc-600'
                       }`}
                     >
@@ -1629,12 +1629,12 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
             {/* Mỗi hàng có chiều cao bằng nhau (h-24 sm:h-28), chỉ 1 lớp div duy nhất */}
             <div className="grid grid-cols-2 gap-2.5 sm:gap-5 items-stretch">
               {/* Header Cột Trái */}
-              <div className="px-2.5 py-1.5 rounded-xl bg-[#DBEAFE] border-2 border-black text-[11px] sm:text-xs font-black text-black text-center">
+              <div className="px-2.5 py-1.5 rounded-xl bg-[#DBEAFE] border-[1.5px] border-zinc-900 text-[11px] sm:text-xs font-black text-black text-center">
                 1️⃣ HÁN TỰ (Bấm chọn chữ)
               </div>
 
               {/* Header Cột Phải */}
-              <div className="px-2.5 py-1.5 rounded-xl bg-[#FCE7F3] border-2 border-black text-[11px] sm:text-xs font-black text-black text-center">
+              <div className="px-2.5 py-1.5 rounded-xl bg-[#FCE7F3] border-[1.5px] border-zinc-900 text-[11px] sm:text-xs font-black text-black text-center">
                 2️⃣ HÌNH MINH HOẠ (Bấm nối hình)
               </div>
 
@@ -1678,16 +1678,16 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
                     {/* Ô BÊN TRÁI: HÁN TỰ */}
                     <div
                       onClick={() => handleClickLeftHanzi(leftPair)}
-                      className={`h-24 sm:h-28 rounded-2xl border-3 border-black px-3 sm:px-4 flex items-center justify-between gap-2 cursor-pointer transition-all select-none ${
+                      className={`h-24 sm:h-28 rounded-lg border-[1.5px] border-zinc-900 px-3 sm:px-4 flex items-center justify-between gap-2 cursor-pointer transition-all select-none ${
                         isLeftMatched
-                          ? 'bg-[#DCFCE7] border-emerald-800 shadow-[2px_2px_0px_#000]'
+                          ? 'bg-[#DCFCE7] border-emerald-800 shadow-[1px_1px_0px_rgba(0,0,0,0.75)]'
                           : isLeftSelected
-                          ? 'bg-[#FEF08A] ring-4 ring-pink-500 shadow-[4px_4px_0px_#000] scale-[1.01]'
-                          : 'bg-[#FFFDF7] hover:bg-[#FEF9C3]/40 shadow-[3px_3px_0px_#000]'
+                          ? 'bg-[#FEF08A] ring-4 ring-pink-500 shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.8)] scale-[1.01]'
+                          : 'bg-[#FFFDF7] hover:bg-[#FEF9C3]/40 shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.8)]'
                       }`}
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white border-2 border-black text-[11px] font-black flex items-center justify-center shrink-0">
+                        <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white border-[1.5px] border-zinc-900 text-[11px] font-black flex items-center justify-center shrink-0">
                           {safeMatchPage * MATCH_PAGE_SIZE + rowIdx + 1}
                         </span>
                         <div className="min-w-0">
@@ -1739,14 +1739,14 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
                     {rightPair && rightCardItem ? (
                       <div
                         onClick={() => handleClickRightIllustration(rightPair)}
-                        className={`h-24 sm:h-28 rounded-2xl border-3 border-black overflow-hidden relative cursor-pointer transition-all select-none ${
+                        className={`h-24 sm:h-28 rounded-lg border-[1.5px] border-zinc-900 overflow-hidden relative cursor-pointer transition-all select-none ${
                           isRightMatched
-                            ? 'ring-3 ring-emerald-600 shadow-[2px_2px_0px_#000]'
+                            ? 'ring-3 ring-emerald-600 shadow-[1px_1px_0px_rgba(0,0,0,0.75)]'
                             : isRightWrong
                             ? 'ring-4 ring-rose-500 animate-pulse'
                             : isRightSelected
-                            ? 'ring-4 ring-pink-500 shadow-[4px_4px_0px_#000] scale-[1.01]'
-                            : 'hover:scale-[1.01] shadow-[3px_3px_0px_#000]'
+                            ? 'ring-4 ring-pink-500 shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.8)] scale-[1.01]'
+                            : 'hover:scale-[1.01] shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.8)]'
                         }`}
                       >
                         {/* Nhãn góc trái trên */}
@@ -1796,10 +1796,10 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
               return (
                 <section
                   key={act.id}
-                  className="bg-white rounded-[2rem] border-3 border-black shadow-[6px_6px_0px_#000] p-5 sm:p-6 space-y-4"
+                  className="bg-white rounded-xl border-[1.5px] border-zinc-900 shadow-[2px_2px_0px_rgba(0,0,0,0.8)] p-5 sm:p-6 space-y-4"
                 >
                   <div className="flex items-center gap-2.5 border-b-2 border-black/10 pb-3">
-                    <div className="w-10 h-10 rounded-2xl bg-[#FEF9C3] border-2 border-black flex items-center justify-center text-xl shadow-[2px_2px_0px_#000]">
+                    <div className="w-10 h-10 rounded-lg bg-[#FEF9C3] border-[1.5px] border-zinc-900 flex items-center justify-center text-xl shadow-[1px_1px_0px_rgba(0,0,0,0.75)]">
                       🎯
                     </div>
                     <div>
@@ -1829,7 +1829,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
                             title={`${item.hanzi} (${item.meaning})`}
                             fallbackEmoji={item.emoji}
                             bgColor="#FAF6EE"
-                            sizeClass="w-16 h-16 rounded-2xl"
+                            sizeClass="w-16 h-16 rounded-lg"
                             emojiClass="text-3xl"
                             onRequestEditImage={onRequestEditImage}
                           />
@@ -1859,10 +1859,10 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
       {/* =================================================================== */}
       {(activeTab === 'all' || activeTab === 'mock-test') &&
         activeLesson.mockQuestions.length > 0 && (
-          <section className="bg-white rounded-[2rem] border-3 border-black shadow-[6px_6px_0px_#000] p-5 sm:p-6 space-y-5">
+          <section className="bg-white rounded-xl border-[1.5px] border-zinc-900 shadow-[2px_2px_0px_rgba(0,0,0,0.8)] p-5 sm:p-6 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-black/10 pb-3">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-2xl bg-[#FFE4E6] border-2 border-black flex items-center justify-center text-xl shadow-[2px_2px_0px_#000]">
+                <div className="w-10 h-10 rounded-lg bg-[#FFE4E6] border-[1.5px] border-zinc-900 flex items-center justify-center text-xl shadow-[1px_1px_0px_rgba(0,0,0,0.75)]">
                   🏆
                 </div>
                 <div>
@@ -1907,7 +1907,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
             </div>
 
             {masterLessonListeningAudio && (
-              <div className="p-3.5 rounded-2xl bg-[#DBEAFE]/60 border-2 border-black flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div className="p-3.5 rounded-lg bg-[#DBEAFE]/60 border-[1.5px] border-zinc-900 flex flex-col sm:flex-row items-center justify-between gap-3">
                 <span className="text-xs font-black text-blue-950 flex items-center gap-1.5">
                   <span>🎧 File Audio Phần Thi Nghe (Bài {activeLesson.lessonNumber}):</span>
                 </span>
@@ -1934,7 +1934,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
                 return (
                   <div
                     key={q.id}
-                    className="rounded-3xl border-2 border-black bg-[#FAF6EE] p-4 shadow-[4px_4px_0px_#000] flex flex-col justify-between gap-3"
+                    className="rounded-xl border-[1.5px] border-zinc-900 bg-[#FAF6EE] p-4 shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.8)] flex flex-col justify-between gap-3"
                   >
                     <div className="space-y-2.5">
                       <div className="flex flex-wrap items-center justify-between gap-1.5">
@@ -2010,14 +2010,14 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
 
                       <div
                         onClick={() => onOpenFlashcard(qCard)}
-                        className="p-3 rounded-2xl bg-white border-2 border-black flex items-center gap-3 cursor-pointer hover:bg-amber-50/50"
+                        className="p-3 rounded-lg bg-white border-[1.5px] border-zinc-900 flex items-center gap-3 cursor-pointer hover:bg-amber-50/50"
                       >
                         <YctCustomSlotImage
                           slotKey={`mock-q-img:${q.id}`}
                           title={`Hình câu hỏi ${q.questionNumber} (Bài ${activeLesson.lessonNumber})`}
                           fallbackEmoji={q.visualEmoji}
                           bgColor="#FAF6EE"
-                          sizeClass="w-16 h-16 rounded-2xl"
+                          sizeClass="w-16 h-16 rounded-lg"
                           emojiClass="text-3xl"
                           onRequestEditImage={onRequestEditImage}
                         />
@@ -2049,7 +2049,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
                               key={ans}
                               type="button"
                               onClick={() => handleSelectAnswer(q.id, ans, q.correctAnswer)}
-                              className={`cute-btn py-2.5 px-3 rounded-2xl font-black text-sm flex items-center justify-center gap-1.5 cursor-pointer ${
+                              className={`cute-btn py-2.5 px-3 rounded-lg font-black text-sm flex items-center justify-center gap-1.5 cursor-pointer ${
                                 isChosen
                                   ? ans === q.correctAnswer
                                     ? 'bg-[#DCFCE7] text-emerald-950 ring-2 ring-black'
@@ -2073,7 +2073,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
                               onClick={() =>
                                 handleSelectAnswer(q.id, opt.label, q.correctAnswer)
                               }
-                              className={`cute-btn p-2.5 rounded-2xl text-left text-xs font-bold flex items-center gap-2 cursor-pointer relative ${
+                              className={`cute-btn p-2.5 rounded-lg text-left text-xs font-bold flex items-center gap-2 cursor-pointer relative ${
                                 isChosen
                                   ? opt.label === q.correctAnswer
                                     ? 'bg-[#DCFCE7] text-emerald-950 ring-2 ring-black'
@@ -2142,9 +2142,9 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
         )}
 
       {/* Nút Trao Bằng Khen YCT ở cuối bài */}
-      <div className="bg-gradient-to-r from-[#FEF08A] via-[#FCE7F3] to-[#DCFCE7] rounded-[2rem] border-3 border-black shadow-[6px_6px_0px_#000] p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="bg-gradient-to-r from-[#FEF08A] via-[#FCE7F3] to-[#DCFCE7] rounded-xl border-[1.5px] border-zinc-900 shadow-[2px_2px_0px_rgba(0,0,0,0.8)] p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-2xl bg-white border-2 border-black flex items-center justify-center text-2xl shadow-[2px_2px_0px_#000]">
+          <div className="w-11 h-11 rounded-lg bg-white border-[1.5px] border-zinc-900 flex items-center justify-center text-2xl shadow-[1px_1px_0px_rgba(0,0,0,0.75)]">
             🎓
           </div>
           <div>
