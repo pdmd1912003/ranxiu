@@ -41,6 +41,7 @@ export const YctFlashcardModal: React.FC<YctFlashcardModalProps> = ({
   const [showStrokeMode, setShowStrokeMode] = useState<boolean>(false);
   const [isQuizWriting, setIsQuizWriting] = useState<boolean>(false);
   const [quizCompletedIndices, setQuizCompletedIndices] = useState<number[]>([]);
+  const [cardSlideDir, setCardSlideDir] = useState<'next' | 'prev' | 'pop'>('pop');
   const containerRefs = useRef<(HTMLDivElement | null)[]>([]);
   const writersRef = useRef<HanziWriter[]>([]);
 
@@ -158,6 +159,7 @@ export const YctFlashcardModal: React.FC<YctFlashcardModalProps> = ({
       if (e.key === 'Escape') {
         onClose();
       } else if (e.key === 'ArrowLeft' && currentIndex > 0 && onSelectCard) {
+        setCardSlideDir('prev');
         onSelectCard(deck[currentIndex - 1]);
       } else if (
         e.key === 'ArrowRight' &&
@@ -165,6 +167,7 @@ export const YctFlashcardModal: React.FC<YctFlashcardModalProps> = ({
         currentIndex < deck.length - 1 &&
         onSelectCard
       ) {
+        setCardSlideDir('next');
         onSelectCard(deck[currentIndex + 1]);
       }
     };
@@ -246,7 +249,17 @@ export const YctFlashcardModal: React.FC<YctFlashcardModalProps> = ({
         {/* BỐ CỤC CHUẨN HÌNH 2: KHÔNG CÓ KHUNG BAO NGOÀI THỪA, KHÔNG CHỒNG 2 DIV */}
         {/* Trái: [Hình minh hoạ 1 div duy nhất] | Phải: [Hán tự lớn] / [Nghĩa, Pinyin] */}
         {/* =============================================================== */}
-        <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-5 items-stretch min-h-[300px] sm:min-h-[340px]">
+        <div className="overflow-x-clip">
+        <div
+          key={item.id || item.hanzi}
+          className={`grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-5 items-stretch min-h-[300px] sm:min-h-[340px] ${
+            cardSlideDir === 'next'
+              ? 'flashcard-slide-next'
+              : cardSlideDir === 'prev'
+              ? 'flashcard-slide-prev'
+              : 'flashcard-pop-in'
+          }`}
+        >
           {/* CỘT TRÁI: HÌNH MINH HOẠ (Chỉ 1 div duy nhất, không lồng 2 div) */}
           {!showStrokeMode ? (
             <YctIllustration
@@ -479,6 +492,7 @@ export const YctFlashcardModal: React.FC<YctFlashcardModalProps> = ({
             </div>
           </div>
         </div>
+        </div>
 
         {/* Bottom Audio & Deck Navigation (Y hệt hàng nút dưới cùng của Hình 2) */}
         <div className="w-full flex flex-wrap items-center justify-between gap-2 pt-1">
@@ -486,7 +500,12 @@ export const YctFlashcardModal: React.FC<YctFlashcardModalProps> = ({
             <button
               type="button"
               disabled={currentIndex <= 0}
-              onClick={() => currentIndex > 0 && onSelectCard(deck[currentIndex - 1])}
+              onClick={() => {
+                if (currentIndex > 0) {
+                  setCardSlideDir('prev');
+                  onSelectCard(deck[currentIndex - 1]);
+                }
+              }}
               className="cute-btn py-2.5 px-4 bg-[#FAF6EE] hover:bg-amber-100 disabled:opacity-40 rounded-lg text-xs sm:text-sm font-black flex items-center gap-1 cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
@@ -520,9 +539,12 @@ export const YctFlashcardModal: React.FC<YctFlashcardModalProps> = ({
             <button
               type="button"
               disabled={currentIndex >= deck.length - 1}
-              onClick={() =>
-                currentIndex < deck.length - 1 && onSelectCard(deck[currentIndex + 1])
-              }
+              onClick={() => {
+                if (currentIndex < deck.length - 1) {
+                  setCardSlideDir('next');
+                  onSelectCard(deck[currentIndex + 1]);
+                }
+              }}
               className="cute-btn py-2.5 px-4 bg-[#FAF6EE] hover:bg-amber-100 disabled:opacity-40 rounded-lg text-xs sm:text-sm font-black flex items-center gap-1 cursor-pointer"
             >
               <span>Thẻ tiếp</span>

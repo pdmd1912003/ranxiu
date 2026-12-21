@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import {
   ArrowLeft,
   Volume2,
@@ -248,10 +248,63 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
   // Quản lý việc lọc / hiển thị từ vựng theo từng bài khóa
   const [selectedVocabTextId, setSelectedVocabTextId] = useState<string>('all');
   const [activeFlashcardWord, setActiveFlashcardWord] = useState<FlashCard | null>(null);
+  const [tabDirection, setTabDirection] = useState<'right' | 'left' | 'fade'>('fade');
+
+  // Refs for smooth sliding active-tab indicator pill
+  const tabBarRef = useRef<HTMLDivElement | null>(null);
+  const tabButtonRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const lessonButtonRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const [tabIndicator, setTabIndicator] = useState<{
+    left: number;
+    width: number;
+    bg: string;
+    ready: boolean;
+  }>({ left: 0, width: 0, bg: '#DCFCE7', ready: false });
+
+  const TAB_ORDER: LessonTabType[] = [
+    'vocab-list',
+    'flashcards',
+    'reading',
+    'grammar',
+    'exercises',
+    'hanzi-writer',
+  ];
+
+  const TAB_BG_COLORS: Record<LessonTabType, string> = {
+    'vocab-list': '#DCFCE7',
+    flashcards: '#FCE7F3',
+    reading: '#DCFCE7',
+    grammar: '#FCE7F3',
+    exercises: '#FEF08A',
+    'hanzi-writer': '#DCFCE7',
+  };
 
   useEffect(() => {
     setSelectedVocabTextId('all');
   }, [currentLessonId]);
+
+  // Keep sliding active-tab pill aligned on tab change, lesson change, or window resize
+  useLayoutEffect(() => {
+    const updateIndicator = () => {
+      const btn = tabButtonRefs.current[activeTab];
+      if (!btn) return;
+      setTabIndicator({
+        left: btn.offsetLeft,
+        width: btn.offsetWidth,
+        bg: TAB_BG_COLORS[activeTab] || '#DCFCE7',
+        ready: true,
+      });
+    };
+
+    updateIndicator();
+    const ro = new ResizeObserver(updateIndicator);
+    if (tabBarRef.current) ro.observe(tabBarRef.current);
+    window.addEventListener('resize', updateIndicator);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', updateIndicator);
+    };
+  }, [activeTab, currentLessonId, lessons.length]);
 
   const vocabGroups = useMemo(() => {
     if (!currentLesson) return [];
@@ -267,13 +320,34 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
   }, [vocabGroups, selectedVocabTextId]);
 
   const handleSelectLesson = (lesson: Lesson) => {
+    const prevIdx = selectedLessonIndex;
+    const nextIdx = lessons.findIndex((l) => l.id === lesson.id);
+    if (nextIdx !== -1 && nextIdx !== prevIdx) {
+      setTabDirection(nextIdx > prevIdx ? 'right' : 'left');
+    } else {
+      setTabDirection('fade');
+    }
     setCurrentLessonId(lesson.id);
     onSelectLessonChange?.(lesson.id);
+    lessonButtonRefs.current[lesson.id]?.scrollIntoView({
+      behavior: 'smooth',
+      inline: 'nearest',
+      block: 'nearest',
+    });
   };
 
   const handleSwitchTab = (tab: LessonTabType) => {
+    if (tab === activeTab) return;
+    const prevIdx = TAB_ORDER.indexOf(activeTab);
+    const nextIdx = TAB_ORDER.indexOf(tab);
+    setTabDirection(nextIdx >= prevIdx ? 'right' : 'left');
     setActiveTab(tab);
     onSelectTabChange?.(tab);
+    tabButtonRefs.current[tab]?.scrollIntoView({
+      behavior: 'smooth',
+      inline: 'nearest',
+      block: 'nearest',
+    });
   };
 
   // Extract unique Chinese characters in current lesson for Hanzi Writer tab
@@ -383,11 +457,14 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
           {lessons.map((les, idx) => (
             <button
               key={les.id}
+              ref={(el) => {
+                lessonButtonRefs.current[les.id] = el;
+              }}
               onClick={() => handleSelectLesson(les)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-black border-2 border-black whitespace-nowrap transition-all ${
+              className={`px-3 py-1.5 rounded-xl text-xs font-black border-2 border-black whitespace-nowrap transition-all duration-200 ease-out cursor-pointer ${
                 selectedLessonIndex === idx
-                  ? 'bg-[#DCFCE7] text-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]'
-                  : 'bg-white text-zinc-700 hover:bg-[#FAF6EE]'
+                  ? 'bg-[#DCFCE7] text-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)] -translate-y-0.5'
+                  : 'bg-white text-zinc-700 hover:bg-[#FAF6EE] hover:-translate-y-0.5'
               }`}
               title={les.titleVi}
             >
@@ -397,14 +474,33 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
         </div>
       )}
 
-      {/* Lesson Navigation Tabs */}
-      <div className="flex items-center gap-1.5 p-1.5 bg-white border-2 border-black rounded-lg shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.85)] overflow-x-auto">
+      {/* Lesson Navigation Tabs (with smooth sliding pill indicator) */}
+      <div
+        ref={tabBarRef}
+        className="relative flex items-center gap-1.5 p-1.5 bg-white border-2 border-black rounded-lg shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.85)] overflow-x-auto"
+      >
+        {/* Sliding Active Pill Background */}
+        {tabIndicator.ready && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1.5 bottom-1.5 left-0 rounded-xl border border-black transition-[transform,width,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            style={{
+              width: `${tabIndicator.width}px`,
+              transform: `translate3d(${tabIndicator.left}px, 0, 0)`,
+              backgroundColor: tabIndicator.bg,
+            }}
+          />
+        )}
+
         <button
+          ref={(el) => {
+            tabButtonRefs.current['vocab-list'] = el;
+          }}
           onClick={() => handleSwitchTab('vocab-list')}
-          className={`flex-1 py-2 px-3 text-xs font-black rounded-xl transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
+          className={`relative z-10 flex-1 py-2 px-3 text-xs font-black rounded-xl transition-colors duration-200 flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
             activeTab === 'vocab-list'
-              ? 'bg-[#DCFCE7] text-black border border-black'
-              : 'text-zinc-700 hover:bg-[#FAF6EE]'
+              ? 'text-black'
+              : 'text-zinc-700 hover:bg-[#FAF6EE]/80'
           }`}
         >
           <List className="w-4 h-4" />
@@ -412,11 +508,14 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
         </button>
 
         <button
+          ref={(el) => {
+            tabButtonRefs.current['flashcards'] = el;
+          }}
           onClick={() => handleSwitchTab('flashcards')}
-          className={`flex-1 py-2 px-3 text-xs font-black rounded-xl transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
+          className={`relative z-10 flex-1 py-2 px-3 text-xs font-black rounded-xl transition-colors duration-200 flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
             activeTab === 'flashcards'
-              ? 'bg-[#FCE7F3] text-black border border-black'
-              : 'text-zinc-700 hover:bg-[#FAF6EE]'
+              ? 'text-black'
+              : 'text-zinc-700 hover:bg-[#FAF6EE]/80'
           }`}
         >
           <CreditCard className="w-4 h-4" />
@@ -424,11 +523,14 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
         </button>
 
         <button
+          ref={(el) => {
+            tabButtonRefs.current['reading'] = el;
+          }}
           onClick={() => handleSwitchTab('reading')}
-          className={`flex-1 py-2 px-3 text-xs font-black rounded-xl transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
+          className={`relative z-10 flex-1 py-2 px-3 text-xs font-black rounded-xl transition-colors duration-200 flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
             activeTab === 'reading'
-              ? 'bg-[#DCFCE7] text-black border border-black'
-              : 'text-zinc-700 hover:bg-[#FAF6EE]'
+              ? 'text-black'
+              : 'text-zinc-700 hover:bg-[#FAF6EE]/80'
           }`}
         >
           <FileText className="w-4 h-4" />
@@ -437,11 +539,14 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
 
         {grammarList.length > 0 && (
           <button
+            ref={(el) => {
+              tabButtonRefs.current['grammar'] = el;
+            }}
             onClick={() => handleSwitchTab('grammar')}
-            className={`flex-1 py-2 px-3 text-xs font-black rounded-xl transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
+            className={`relative z-10 flex-1 py-2 px-3 text-xs font-black rounded-xl transition-colors duration-200 flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
               activeTab === 'grammar'
-                ? 'bg-[#FCE7F3] text-black border border-black'
-                : 'text-zinc-700 hover:bg-[#FAF6EE]'
+                ? 'text-black'
+                : 'text-zinc-700 hover:bg-[#FAF6EE]/80'
             }`}
           >
             <Sparkles className="w-4 h-4" />
@@ -450,11 +555,14 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
         )}
 
         <button
+          ref={(el) => {
+            tabButtonRefs.current['exercises'] = el;
+          }}
           onClick={() => handleSwitchTab('exercises')}
-          className={`flex-1 py-2 px-3 text-xs font-black rounded-xl transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
+          className={`relative z-10 flex-1 py-2 px-3 text-xs font-black rounded-xl transition-colors duration-200 flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
             activeTab === 'exercises'
-              ? 'bg-[#FEF08A] text-black border border-black'
-              : 'text-zinc-700 hover:bg-[#FAF6EE]'
+              ? 'text-black'
+              : 'text-zinc-700 hover:bg-[#FAF6EE]/80'
           }`}
         >
           <CheckSquare className="w-4 h-4" />
@@ -462,11 +570,14 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
         </button>
 
         <button
+          ref={(el) => {
+            tabButtonRefs.current['hanzi-writer'] = el;
+          }}
           onClick={() => handleSwitchTab('hanzi-writer')}
-          className={`flex-1 py-2 px-3 text-xs font-black rounded-xl transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
+          className={`relative z-10 flex-1 py-2 px-3 text-xs font-black rounded-xl transition-colors duration-200 flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
             activeTab === 'hanzi-writer'
-              ? 'bg-[#DCFCE7] text-black border border-black'
-              : 'text-zinc-700 hover:bg-[#FAF6EE]'
+              ? 'text-black'
+              : 'text-zinc-700 hover:bg-[#FAF6EE]/80'
           }`}
         >
           <Brush className="w-4 h-4" />
@@ -474,7 +585,19 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
         </button>
       </div>
 
-      {/* Main Content Stage */}
+      {/* Main Content Stage (Smooth directional tab transition) */}
+      <div
+        key={`${currentLesson.id}-${activeTab}`}
+        className={
+          isSlideModeActive
+            ? ''
+            : tabDirection === 'right'
+            ? 'tab-panel-enter-right'
+            : tabDirection === 'left'
+            ? 'tab-panel-enter-left'
+            : 'tab-panel-fade'
+        }
+      >
       {activeTab === 'flashcards' && (
         <FlashcardDeck
           cards={currentLesson.flashcards}
@@ -872,6 +995,7 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
           </div>
         </div>
       )}
+      </div>
 
       {/* Modal Flashcard hiển thị chạy đồng thời tất cả các chữ Hán của từ */}
       {activeFlashcardWord && (

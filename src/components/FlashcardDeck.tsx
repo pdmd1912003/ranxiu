@@ -45,11 +45,15 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
   const [reviewIds, setReviewIds] = useState<Set<string>>(new Set());
   const [filterMode, setFilterMode] = useState<'all' | 'unmastered'>('all');
   const [isPlayingAudio, setIsPlayingAudio] = useState<boolean>(false);
+  const [slideDirection, setSlideDirection] = useState<'next' | 'prev' | 'pop'>('pop');
+  const [slideTick, setSlideTick] = useState<number>(0);
 
   // Reset index and flip state only when switching to a different lesson
   useEffect(() => {
     setCurrentIndex(0);
     setIsFlipped(false);
+    setSlideDirection('pop');
+    setSlideTick((t) => t + 1);
   }, [lessonTitle]);
 
   // Keep deck cards synchronized when cards are edited/added without losing current card index
@@ -68,12 +72,16 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
   const handleNext = useCallback(() => {
     if (activeCards.length === 0) return;
     setIsFlipped(false);
+    setSlideDirection('next');
+    setSlideTick((t) => t + 1);
     setCurrentIndex((prev) => (prev + 1) % activeCards.length);
   }, [activeCards.length]);
 
   const handlePrev = useCallback(() => {
     if (activeCards.length === 0) return;
     setIsFlipped(false);
+    setSlideDirection('prev');
+    setSlideTick((t) => t + 1);
     setCurrentIndex((prev) => (prev - 1 + activeCards.length) % activeCards.length);
   }, [activeCards.length]);
 
@@ -108,6 +116,8 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
     setDeck(shuffled);
     setCurrentIndex(0);
     setIsFlipped(false);
+    setSlideDirection('pop');
+    setSlideTick((t) => t + 1);
   };
 
   const handleMarkMastered = (cardId: string) => {
@@ -149,6 +159,8 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
     setReviewIds(new Set());
     setCurrentIndex(0);
     setIsFlipped(false);
+    setSlideDirection('pop');
+    setSlideTick((t) => t + 1);
   };
 
   // Keyboard navigation
@@ -311,11 +323,21 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
         </div>
       </div>
 
-      {/* Main 3D Flashcard Stage */}
-      <div className="relative max-w-2xl mx-auto w-full perspective-1000 my-4">
+      {/* Main 3D Flashcard Stage (Directional slide transition + silky 3D flip) */}
+      <div className="relative max-w-2xl mx-auto w-full perspective-1000 my-4 overflow-x-clip">
+        <div
+          key={`${currentCard.id}-${slideTick}`}
+          className={
+            slideDirection === 'next'
+              ? 'flashcard-slide-next'
+              : slideDirection === 'prev'
+              ? 'flashcard-slide-prev'
+              : 'flashcard-pop-in'
+          }
+        >
         <div
           onClick={handleFlip}
-          className={`w-full min-h-[380px] sm:min-h-[420px] rounded-xl cursor-pointer transition-transform duration-500 transform-style-3d relative select-none border-2 border-black bg-white text-black shadow-[3px_3px_0px_rgba(0,0,0,0.85)] hover:shadow-[3.5px_3.5px_0px_rgba(0,0,0,0.88)] ${
+          className={`w-full min-h-[380px] sm:min-h-[420px] rounded-xl cursor-pointer transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] transform-style-3d relative select-none border-2 border-black bg-white text-black shadow-[3px_3px_0px_rgba(0,0,0,0.85)] hover:shadow-[3.5px_3.5px_0px_rgba(0,0,0,0.88)] ${
             isFlipped ? 'rotate-y-180' : ''
           }`}
         >
@@ -472,6 +494,7 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
               </span>
             </div>
           </div>
+        </div>
         </div>
       </div>
 

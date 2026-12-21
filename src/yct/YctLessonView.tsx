@@ -98,11 +98,45 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
   } = useYctMediaStore();
 
   const [activeTab, setActiveTab] = useState<YctLessonTab>('all');
+  const [yctTabDirection, setYctTabDirection] = useState<'right' | 'left' | 'fade'>('fade');
   const [showPinyin, setShowPinyin] = useState<boolean>(true);
   const [showMeaning, setShowMeaning] = useState<boolean>(true);
 
   // State cho bộ Flashcard Deck trực tiếp trong bài
   const [deckIndex, setDeckIndex] = useState<number>(0);
+  const [deckSlideDir, setDeckSlideDir] = useState<'next' | 'prev' | 'pop'>('pop');
+  const [deckSlideTick, setDeckSlideTick] = useState<number>(0);
+
+  const YCT_TAB_ORDER: YctLessonTab[] = [
+    'all',
+    'vocab',
+    'flashcard-deck',
+    'dialogue',
+    'story-song',
+    'activity',
+    'stroke-practice',
+    'mock-test',
+  ];
+
+  const handleSwitchYctTab = (nextTab: YctLessonTab) => {
+    if (nextTab === activeTab) return;
+    const prevIdx = YCT_TAB_ORDER.indexOf(activeTab);
+    const nextIdx = YCT_TAB_ORDER.indexOf(nextTab);
+    setYctTabDirection(nextIdx >= prevIdx ? 'right' : 'left');
+    setActiveTab(nextTab);
+  };
+
+  const handleDeckPrev = () => {
+    setDeckSlideDir('prev');
+    setDeckSlideTick((t) => t + 1);
+    setDeckIndex((i) => Math.max(0, i - 1));
+  };
+
+  const handleDeckNext = () => {
+    setDeckSlideDir('next');
+    setDeckSlideTick((t) => t + 1);
+    setDeckIndex((i) => Math.min(fullLessonDeck.length - 1, i + 1));
+  };
 
   // State cho Bài thi mẫu (lưu đáp án học sinh chọn)
   const [userAnswers, setUserAnswers] = useState<Record<string, string>>({});
@@ -486,10 +520,10 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
             return (
               <button
                 key={tab.id}
-                onClick={() => setActiveTab(tab.id as YctLessonTab)}
-                className={`cute-btn px-3 py-1.5 rounded-xl text-xs font-black flex items-center gap-1.5 cursor-pointer ${
+                onClick={() => handleSwitchYctTab(tab.id as YctLessonTab)}
+                className={`cute-btn px-3 py-1.5 rounded-xl text-xs font-black flex items-center gap-1.5 cursor-pointer transition-all duration-200 ease-out ${
                   isActive
-                    ? `${tab.color} text-black ring-2 ring-black`
+                    ? `${tab.color} text-black ring-2 ring-black -translate-y-0.5`
                     : 'bg-white text-zinc-700 hover:bg-zinc-50'
                 }`}
               >
@@ -500,6 +534,18 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
           })}
         </div>
       </div>
+
+      {/* Main YCT Lesson Content Stage (Smooth directional tab transition) */}
+      <div
+        key={`${activeLesson.id}-${activeTab}`}
+        className={`space-y-5 ${
+          yctTabDirection === 'right'
+            ? 'tab-panel-enter-right'
+            : yctTabDirection === 'left'
+            ? 'tab-panel-enter-left'
+            : 'tab-panel-fade'
+        }`}
+      >
 
       {/* =================================================================== */}
       {/* PHẦN TẬP VIẾT CHỮ HÁN THEO THỨ TỰ NÉT (INTERACTIVE + IN PDF A4) */}
@@ -537,7 +583,17 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
           </div>
 
           {/* BỐ CỤC Y HỆT HÌNH 2: Trái là 1 khối Hình minh hoạ duy nhất | Phải trên là Hán tự lớn | Phải dưới là Nghĩa & Pinyin */}
-          <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-5 items-stretch min-h-[300px] sm:min-h-[340px]">
+          <div className="overflow-x-clip">
+          <div
+            key={`${currentDeckCard.id}-${deckSlideTick}`}
+            className={`grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-5 items-stretch min-h-[300px] sm:min-h-[340px] ${
+              deckSlideDir === 'next'
+                ? 'flashcard-slide-next'
+                : deckSlideDir === 'prev'
+                ? 'flashcard-slide-prev'
+                : 'flashcard-pop-in'
+            }`}
+          >
             {/* CỘT TRÁI: HÌNH MINH HOẠ (Chỉ 1 div duy nhất, không chồng 2 div) */}
             <div
               onClick={() => onOpenFlashcard(currentDeckCard, fullLessonDeck)}
@@ -634,13 +690,14 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
               </div>
             </div>
           </div>
+          </div>
 
           {/* Hàng nút điều hướng dưới cùng (Không có viền thừa bao ngoài) */}
           <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1">
             <button
               type="button"
               disabled={deckIndex <= 0}
-              onClick={() => setDeckIndex((i) => Math.max(0, i - 1))}
+              onClick={handleDeckPrev}
               className="cute-btn px-4 py-2.5 rounded-lg bg-[#FAF6EE] hover:bg-amber-100 disabled:opacity-40 text-xs sm:text-sm font-black flex items-center gap-1 cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
@@ -669,7 +726,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
             <button
               type="button"
               disabled={deckIndex >= fullLessonDeck.length - 1}
-              onClick={() => setDeckIndex((i) => Math.min(fullLessonDeck.length - 1, i + 1))}
+              onClick={handleDeckNext}
               className="cute-btn px-4 py-2.5 rounded-lg bg-[#FAF6EE] hover:bg-amber-100 disabled:opacity-40 text-xs sm:text-sm font-black flex items-center gap-1 cursor-pointer"
             >
               <span>Thẻ tiếp</span>
@@ -2140,6 +2197,7 @@ export const YctLessonView: React.FC<YctLessonViewProps> = ({
             </div>
           </section>
         )}
+      </div>
 
       {/* Nút Trao Bằng Khen YCT ở cuối bài */}
       <div className="bg-gradient-to-r from-[#FEF08A] via-[#FCE7F3] to-[#DCFCE7] rounded-xl border-[1.5px] border-zinc-900 shadow-[2px_2px_0px_rgba(0,0,0,0.8)] p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">

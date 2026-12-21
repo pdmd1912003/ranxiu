@@ -49,6 +49,108 @@
   transform: rotateY(180deg);
 }
 
+/* Smooth GPU-accelerated Tab & Flashcard Transitions */
+@keyframes tabSlideFromRight {
+  from {
+    opacity: 0;
+    transform: translate3d(20px, 0, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes tabSlideFromLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-20px, 0, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes tabFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes flashcardSlideNext {
+  0% {
+    opacity: 0;
+    transform: translate3d(44px, 4px, 0) scale(0.965) rotate(1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes flashcardSlidePrev {
+  0% {
+    opacity: 0;
+    transform: translate3d(-44px, 4px, 0) scale(0.965) rotate(-1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes flashcardPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.tab-panel-enter-right {
+  animation: tabSlideFromRight 280ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.tab-panel-enter-left {
+  animation: tabSlideFromLeft 280ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.tab-panel-fade {
+  animation: tabFadeUp 240ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.flashcard-slide-next {
+  animation: flashcardSlideNext 320ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.flashcard-slide-prev {
+  animation: flashcardSlidePrev 320ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.flashcard-pop-in {
+  animation: flashcardPopIn 260ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-panel-enter-right,
+  .tab-panel-enter-left,
+  .tab-panel-fade,
+  .flashcard-slide-next,
+  .flashcard-slide-prev,
+  .flashcard-pop-in {
+    animation: none !important;
+  }
+}
+
 /* Cute Neubrutalism shadows & buttons (refined, comfortable visual weight) */
 .cute-card {
   background-color: #ffffff;
