@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, useMemo } from 'react';
+import React, { useEffect, useRef, useState, useMemo, useCallback } from 'react';
 import HanziWriter from 'hanzi-writer';
 import { X, RotateCcw, Volume2 } from 'lucide-react';
 import { FlashCard } from '../types';
@@ -16,6 +16,89 @@ export const VocabWordFlashcardModal: React.FC<VocabWordFlashcardModalProps> = (
   const [isLoading, setIsLoading] = useState(true);
   const containerRefs = useRef<(HTMLDivElement | null)[]>([]);
   const writersRef = useRef<HanziWriter[]>([]);
+  const animationRunIdRef = useRef(0);
+  const loopTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const sleepResolveRef = useRef<((shouldContinue: boolean) => void) | null>(null);
+
+  const cancelPendingSleep = useCallback(() => {
+    if (loopTimerRef.current) {
+      clearTimeout(loopTimerRef.current);
+      loopTimerRef.current = null;
+    }
+    if (sleepResolveRef.current) {
+      sleepResolveRef.current(false);
+      sleepResolveRef.current = null;
+    }
+  }, []);
+
+  const waitFor = useCallback(
+    (ms: number, runId: number): Promise<boolean> =>
+      new Promise((resolve) => {
+        if (animationRunIdRef.current !== runId) {
+          resolve(false);
+          return;
+        }
+        cancelPendingSleep();
+        sleepResolveRef.current = resolve;
+        loopTimerRef.current = setTimeout(() => {
+          loopTimerRef.current = null;
+          sleepResolveRef.current = null;
+          resolve(animationRunIdRef.current === runId);
+        }, ms);
+      }),
+    [cancelPendingSleep]
+  );
+
+  // Chạy nét viết tuần tự từng chữ: chữ trước viết xong mới chuyển sang chữ tiếp theo
+  const runSequentialAnimation = useCallback(
+    async (writers: HanziWriter[]) => {
+      const runId = ++animationRunIdRef.current;
+      cancelPendingSleep();
+
+      if (writers.length === 0) {
+        setIsLoading(false);
+        return;
+      }
+
+      // Chờ dữ liệu nét bút của các chữ tải xong (không chặn nếu 1 chữ lỗi)
+      await Promise.allSettled(writers.map((w) => w.getCharacterData()));
+      if (animationRunIdRef.current !== runId) return;
+
+      setIsLoading(false);
+
+      while (animationRunIdRef.current === runId) {
+        // Đưa toàn bộ chữ về trạng thái nét mờ (outline) trước mỗi lượt chạy
+        await Promise.allSettled(
+          writers.map((w) => w.hideCharacter({ duration: 0 }))
+        );
+        if (animationRunIdRef.current !== runId) return;
+
+        for (let i = 0; i < writers.length; i++) {
+          if (animationRunIdRef.current !== runId) return;
+          try {
+            const res = await writers[i].animateCharacter();
+            if (animationRunIdRef.current !== runId) return;
+            if (res && typeof res === 'object' && 'canceled' in res && res.canceled) {
+              return;
+            }
+          } catch {
+            // Bỏ qua nếu chữ không có dữ liệu nét viết để tiếp tục chữ kế tiếp
+          }
+
+          // Nghỉ nhịp ngắn giữa các chữ để mắt chuyển sang chữ tiếp theo tự nhiên
+          if (i < writers.length - 1) {
+            const shouldContinue = await waitFor(300, runId);
+            if (!shouldContinue) return;
+          }
+        }
+
+        // Nghỉ sau khi hoàn thành cả từ rồi lặp lại từ chữ đầu tiên
+        const shouldLoop = await waitFor(1600, runId);
+        if (!shouldLoop) return;
+      }
+    },
+    [cancelPendingSleep, waitFor]
+  );
 
   // Lấy các chữ Hán trong từ (hỗ trợ từ 1, 2, 3 hoặc nhiều chữ)
   const cleanHanzi = useMemo(() => {
@@ -38,12 +121,14 @@ export const VocabWordFlashcardModal: React.FC<VocabWordFlashcardModalProps> = (
     return { w: 95, h: 95 };
   }, [cjkChars.length]);
 
-  // Khởi tạo và chạy animation cùng lúc cho tất cả các chữ Hán
+  // Khởi tạo và chạy animation tuần tự từng chữ Hán
   useEffect(() => {
     if (!card || cjkChars.length === 0) return;
 
     setIsLoading(true);
-    // Hủy các writer cũ
+    // Hủy các writer và vòng lặp cũ
+    animationRunIdRef.current += 1;
+    cancelPendingSleep();
     writersRef.current = [];
 
     // Tự động phát âm thanh khi mở flashcard để hỗ trợ ghi nhớ
@@ -64,6 +149,7 @@ export const VocabWordFlashcardModal: React.FC<VocabWordFlashcardModalProps> = (
           strokeColor: '#1a1a1a',
           outlineColor: '#e4e4e7',
           showOutline: true,
+          showCharacter: false,
           strokeAnimationSpeed: 1,
           delayBetweenStrokes: 280,
           delayBetweenLoops: 1600,
@@ -83,11 +169,6 @@ export const VocabWordFlashcardModal: React.FC<VocabWordFlashcardModalProps> = (
         });
 
         writers.push(writer);
-
-        // Chạy lặp lại animation đồng thời cùng lúc cho tất cả các chữ
-        writer
-          .loopCharacterAnimation()
-          .catch(() => {});
       } catch (err) {
         console.warn('HanziWriter init error for char:', char, err);
       }
@@ -95,15 +176,27 @@ export const VocabWordFlashcardModal: React.FC<VocabWordFlashcardModalProps> = (
 
     writersRef.current = writers;
 
-    const timer = setTimeout(() => {
+    // Fallback tránh kẹt trạng thái loading nếu mạng chậm
+    const loadingFallbackTimer = setTimeout(() => {
       setIsLoading(false);
-    }, 600);
+    }, 1500);
+
+    runSequentialAnimation(writers);
 
     return () => {
-      clearTimeout(timer);
+      clearTimeout(loadingFallbackTimer);
+      animationRunIdRef.current += 1;
+      cancelPendingSleep();
+      writers.forEach((w) => {
+        try {
+          w.pauseAnimation();
+        } catch {
+          //
+        }
+      });
       writersRef.current = [];
     };
-  }, [card?.id, cjkChars, boxSize, cleanHanzi]);
+  }, [card?.id, cjkChars, boxSize, cleanHanzi, cancelPendingSleep, runSequentialAnimation]);
 
   // Đóng khi bấm phím Escape
   useEffect(() => {
@@ -117,13 +210,7 @@ export const VocabWordFlashcardModal: React.FC<VocabWordFlashcardModalProps> = (
   if (!card) return null;
 
   const handleReplayAll = () => {
-    writersRef.current.forEach((w) => {
-      try {
-        w.loopCharacterAnimation();
-      } catch {
-        //
-      }
-    });
+    runSequentialAnimation(writersRef.current);
   };
 
   const handlePlayAudio = () => {
@@ -169,7 +256,7 @@ export const VocabWordFlashcardModal: React.FC<VocabWordFlashcardModalProps> = (
           </div>
         </div>
 
-        {/* Chữ Hán: Chạy cùng lúc tất cả các chữ trên các ô mễ tự Tianzige */}
+        {/* Chữ Hán: Chạy tuần tự từng chữ trên các ô mễ tự Tianzige */}
         <div className="relative w-full flex items-center justify-center py-2">
           {isLoading && (
             <div className="absolute inset-0 flex items-center justify-center bg-white/70 z-10 rounded-lg">
