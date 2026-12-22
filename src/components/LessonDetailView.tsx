@@ -14,6 +14,10 @@ import {
   BookOpen,
   CheckSquare,
   Printer,
+  GripVertical,
+  ArrowUp,
+  ArrowDown,
+  Check,
 } from 'lucide-react';
 import { LevelInfo, Lesson, LevelId, FlashCard, ReadingText, GrammarNote, ComprehensiveExerciseSection } from '../types';
 import { FlashcardDeck } from './FlashcardDeck';
@@ -84,6 +88,10 @@ export function groupFlashcardsByReadingText(
     let matchedIdx = -1;
 
     // 0. Explicit assignment: if teacher assigned card.readingTextId to a specific Bài khóa
+    if (card.readingTextId === 'supplemental') {
+      unassignedCards.push(card);
+      return;
+    }
     if (card.readingTextId) {
       matchedIdx = groups.findIndex((g) => g.id === card.readingTextId);
     }
@@ -175,6 +183,11 @@ interface LessonDetailViewProps {
     readingTextId?: string,
     readingTextTitle?: string
   ) => void;
+  onReorderFlashcards?: (
+    levelId: LevelId,
+    lessonId: string,
+    reorderedFlashcards: FlashCard[]
+  ) => void;
   onEditText?: (text: ReadingText, levelId: LevelId, lessonId: string) => void;
   onUpdateTextAudio?: (
     levelId: LevelId,
@@ -210,6 +223,7 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
   onToggleSlideMode,
   onEditCard,
   onAddCardToReadingText,
+  onReorderFlashcards,
   onEditText,
   onUpdateTextAudio,
   onUpdateGrammarNote,
@@ -249,6 +263,24 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
   const [selectedVocabTextId, setSelectedVocabTextId] = useState<string>('all');
   const [activeFlashcardWord, setActiveFlashcardWord] = useState<FlashCard | null>(null);
   const [tabDirection, setTabDirection] = useState<'right' | 'left' | 'fade'>('fade');
+
+  // Kéo thả sắp xếp thứ tự từ vựng (đồng bộ Firestore)
+  const [draggedCardId, setDraggedCardId] = useState<string | null>(null);
+  const [dropTarget, setDropTarget] = useState<{
+    groupId: string;
+    cardId: string | null;
+    position: 'before' | 'after';
+  } | null>(null);
+  const [reorderSavedNotice, setReorderSavedNotice] = useState<boolean>(false);
+  const reorderNoticeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (reorderNoticeTimerRef.current) {
+        clearTimeout(reorderNoticeTimerRef.current);
+      }
+    };
+  }, []);
 
   // Refs for smooth sliding active-tab indicator pill
   const tabBarRef = useRef<HTMLDivElement | null>(null);
@@ -318,6 +350,110 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
     if (selectedVocabTextId === 'all') return vocabGroups;
     return vocabGroups.filter((g) => g.id === selectedVocabTextId);
   }, [vocabGroups, selectedVocabTextId]);
+
+  const commitFlashcardReorder = (nextFlashcards: FlashCard[] | null) => {
+    if (!nextFlashcards || !currentLesson || !onReorderFlashcards) return;
+    onReorderFlashcards(levelInfo.id, currentLesson.id, nextFlashcards);
+    setReorderSavedNotice(true);
+    if (reorderNoticeTimerRef.current) {
+      clearTimeout(reorderNoticeTimerRef.current);
+    }
+    reorderNoticeTimerRef.current = setTimeout(() => {
+      setReorderSavedNotice(false);
+    }, 2400);
+  };
+
+  const computeReorderedFlashcards = (
+    sourceCardId: string,
+    targetGroupId: string,
+    targetCardId: string | null,
+    position: 'before' | 'after'
+  ): FlashCard[] | null => {
+    if (!currentLesson) return null;
+    const allFlashcards = currentLesson.flashcards || [];
+    const sourceGroup = vocabGroups.find((g) => g.cards.some((c) => c.id === sourceCardId));
+    const targetGroup = vocabGroups.find((g) => g.id === targetGroupId);
+    if (!sourceGroup || !targetGroup) return null;
+
+    // Trường hợp 1: Sắp xếp lại thứ tự trong cùng 1 nhóm Bài khóa
+    if (sourceGroup.id === targetGroup.id) {
+      if (sourceCardId === targetCardId) return null;
+      const groupCards = [...sourceGroup.cards];
+      const fromIdx = groupCards.findIndex((c) => c.id === sourceCardId);
+      if (fromIdx === -1) return null;
+      const [movedCard] = groupCards.splice(fromIdx, 1);
+
+      if (targetCardId) {
+        const tIdx = groupCards.findIndex((c) => c.id === targetCardId);
+        if (tIdx === -1) return null;
+        const insertIdx = position === 'after' ? tIdx + 1 : tIdx;
+        groupCards.splice(insertIdx, 0, movedCard);
+      } else {
+        groupCards.push(movedCard);
+      }
+
+      const unchanged = groupCards.every((c, idx) => c.id === sourceGroup.cards[idx]?.id);
+      if (unchanged) return null;
+
+      const groupIdSet = new Set(sourceGroup.cards.map((c) => c.id));
+      let cursor = 0;
+      return allFlashcards.map((c) => (groupIdSet.has(c.id) ? groupCards[cursor++] : c));
+    }
+
+    // Trường hợp 2: Kéo từ sang nhóm Bài khóa khác (cập nhật readingTextId tương ứng)
+    const sourceCard = allFlashcards.find((c) => c.id === sourceCardId);
+    if (!sourceCard) return null;
+
+    const updatedReadingTextId = targetGroup.readingText
+      ? targetGroup.readingText.id
+      : targetGroup.id === 'supplemental'
+      ? 'supplemental'
+      : sourceCard.readingTextId;
+
+    const movedCard: FlashCard = {
+      ...sourceCard,
+      readingTextId: updatedReadingTextId,
+    };
+
+    const withoutSource = allFlashcards.filter((c) => c.id !== sourceCardId);
+
+    if (targetCardId) {
+      const tIdx = withoutSource.findIndex((c) => c.id === targetCardId);
+      if (tIdx !== -1) {
+        const insertIdx = position === 'after' ? tIdx + 1 : tIdx;
+        withoutSource.splice(insertIdx, 0, movedCard);
+        return withoutSource;
+      }
+    }
+
+    const lastTargetCard = targetGroup.cards[targetGroup.cards.length - 1];
+    if (lastTargetCard) {
+      const lastIdx = withoutSource.findIndex((c) => c.id === lastTargetCard.id);
+      if (lastIdx !== -1) {
+        withoutSource.splice(lastIdx + 1, 0, movedCard);
+        return withoutSource;
+      }
+    }
+
+    withoutSource.push(movedCard);
+    return withoutSource;
+  };
+
+  const handleMoveCardInGroup = (groupId: string, cardId: string, delta: -1 | 1) => {
+    const group = vocabGroups.find((g) => g.id === groupId);
+    if (!group) return;
+    const idx = group.cards.findIndex((c) => c.id === cardId);
+    const targetIdx = idx + delta;
+    if (idx === -1 || targetIdx < 0 || targetIdx >= group.cards.length) return;
+    const targetCard = group.cards[targetIdx];
+    const next = computeReorderedFlashcards(
+      cardId,
+      groupId,
+      targetCard.id,
+      delta < 0 ? 'before' : 'after'
+    );
+    commitFlashcardReorder(next);
+  };
 
   const handleSelectLesson = (lesson: Lesson) => {
     const prevIdx = selectedLessonIndex;
@@ -639,12 +775,18 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
                     Từ Vựng Theo Từng Bài Khóa · {currentLesson.titleVi}
                   </h3>
                   <p className="text-xs text-zinc-500 font-medium">
-                    Từ mới được chia nhỏ tương ứng theo từng bài khóa để dễ học và nắm bắt
+                    Từ mới được chia nhỏ theo từng bài khóa · Kéo thả biểu tượng <span className="font-black text-zinc-700">⋮⋮</span> để sắp xếp thứ tự khớp với audio
                   </p>
                 </div>
               </div>
 
               <div className="flex items-center gap-2 self-start sm:self-auto">
+                {reorderSavedNotice && (
+                  <span className="inline-flex items-center gap-1 text-xs font-black text-emerald-950 px-2.5 py-1 rounded-xl bg-[#DCFCE7] border-2 border-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)] animate-in fade-in duration-150">
+                    <Check className="w-3.5 h-3.5" />
+                    <span>Đã lưu thứ tự</span>
+                  </span>
+                )}
                 <span className="text-xs font-black text-black px-3 py-1 rounded-xl bg-[#DCFCE7] border-2 border-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)] shrink-0">
                   Tổng {currentLesson.flashcards.length} từ
                 </span>
@@ -773,9 +915,41 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
 
                 {/* Vocabulary Cards List */}
                 {group.cards.length === 0 ? (
-                  <div className="p-6 text-center space-y-2.5 bg-white">
+                  <div
+                    onDragOver={(e) => {
+                      if (!onReorderFlashcards || !draggedCardId) return;
+                      e.preventDefault();
+                      e.dataTransfer.dropEffect = 'move';
+                      if (dropTarget?.groupId !== group.id || dropTarget?.cardId !== null) {
+                        setDropTarget({ groupId: group.id, cardId: null, position: 'after' });
+                      }
+                    }}
+                    onDragLeave={() => {
+                      if (dropTarget?.groupId === group.id && dropTarget?.cardId === null) {
+                        setDropTarget(null);
+                      }
+                    }}
+                    onDrop={(e) => {
+                      if (!onReorderFlashcards) return;
+                      e.preventDefault();
+                      const sourceId = draggedCardId || e.dataTransfer.getData('text/plain');
+                      if (sourceId) {
+                        const next = computeReorderedFlashcards(sourceId, group.id, null, 'after');
+                        commitFlashcardReorder(next);
+                      }
+                      setDraggedCardId(null);
+                      setDropTarget(null);
+                    }}
+                    className={`p-6 text-center space-y-2.5 transition-colors ${
+                      dropTarget?.groupId === group.id && dropTarget?.cardId === null
+                        ? 'bg-[#DCFCE7]/50 border-2 border-dashed border-emerald-600'
+                        : 'bg-white'
+                    }`}
+                  >
                     <p className="text-xs font-bold text-zinc-500">
-                      Chưa có từ vựng nào trong phần này.
+                      {draggedCardId
+                        ? `Thả từ vựng vào đây để chuyển sang ${group.title}`
+                        : 'Chưa có từ vựng nào trong phần này.'}
                     </p>
                     {onAddCardToReadingText && (
                       <button
@@ -798,18 +972,144 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
                   <div className="divide-y-2 divide-black/10">
                     {group.cards.map((card, idx) => {
                       const cleanHanzi = card.hanzi.replace(/\([^)]*\)/g, '').trim();
+                      const isDraggingThis = draggedCardId === card.id;
+                      const isDropBefore =
+                        dropTarget?.groupId === group.id &&
+                        dropTarget?.cardId === card.id &&
+                        dropTarget?.position === 'before' &&
+                        draggedCardId !== card.id;
+                      const isDropAfter =
+                        dropTarget?.groupId === group.id &&
+                        dropTarget?.cardId === card.id &&
+                        dropTarget?.position === 'after' &&
+                        draggedCardId !== card.id;
+
                       return (
                         <div
                           key={card.id}
-                          className="p-4 sm:px-6 hover:bg-[#FAF6EE]/60 transition-colors flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+                          draggable={Boolean(onReorderFlashcards)}
+                          onDragStart={(e) => {
+                            if (!onReorderFlashcards) return;
+                            setDraggedCardId(card.id);
+                            e.dataTransfer.effectAllowed = 'move';
+                            e.dataTransfer.setData('text/plain', card.id);
+                          }}
+                          onDragOver={(e) => {
+                            if (!onReorderFlashcards) return;
+                            e.preventDefault();
+                            e.dataTransfer.dropEffect = 'move';
+                            if (draggedCardId === card.id) return;
+                            const rect = e.currentTarget.getBoundingClientRect();
+                            const position: 'before' | 'after' =
+                              e.clientY < rect.top + rect.height / 2 ? 'before' : 'after';
+                            if (
+                              dropTarget?.groupId !== group.id ||
+                              dropTarget?.cardId !== card.id ||
+                              dropTarget?.position !== position
+                            ) {
+                              setDropTarget({ groupId: group.id, cardId: card.id, position });
+                            }
+                          }}
+                          onDragLeave={(e) => {
+                            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                              if (dropTarget?.cardId === card.id) {
+                                setDropTarget(null);
+                              }
+                            }
+                          }}
+                          onDrop={(e) => {
+                            if (!onReorderFlashcards) return;
+                            e.preventDefault();
+                            const sourceId = draggedCardId || e.dataTransfer.getData('text/plain');
+                            const rect = e.currentTarget.getBoundingClientRect();
+                            const position: 'before' | 'after' =
+                              e.clientY < rect.top + rect.height / 2 ? 'before' : 'after';
+                            if (sourceId && sourceId !== card.id) {
+                              const next = computeReorderedFlashcards(
+                                sourceId,
+                                group.id,
+                                card.id,
+                                position
+                              );
+                              commitFlashcardReorder(next);
+                            }
+                            setDraggedCardId(null);
+                            setDropTarget(null);
+                          }}
+                          onDragEnd={() => {
+                            setDraggedCardId(null);
+                            setDropTarget(null);
+                          }}
+                          className={`group/vocab relative p-4 sm:px-6 transition-all flex flex-col lg:flex-row lg:items-center justify-between gap-4 ${
+                            isDraggingThis
+                              ? 'opacity-45 bg-[#FAF6EE]'
+                              : isDropBefore || isDropAfter
+                              ? 'bg-[#DCFCE7]/30'
+                              : 'hover:bg-[#FAF6EE]/60'
+                          }`}
                         >
+                          {/* Thanh chỉ báo vị trí thả (trên / dưới dòng) */}
+                          {isDropBefore && (
+                            <div
+                              aria-hidden="true"
+                              className="pointer-events-none absolute top-0 left-3 right-3 h-1 rounded-full bg-emerald-600 z-20"
+                            />
+                          )}
+                          {isDropAfter && (
+                            <div
+                              aria-hidden="true"
+                              className="pointer-events-none absolute bottom-0 left-3 right-3 h-1 rounded-full bg-emerald-600 z-20"
+                            />
+                          )}
+
                           <div className="space-y-2 flex-1">
-                            <div className="flex flex-wrap items-center gap-3">
+                            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+                              {onReorderFlashcards && (
+                                <div className="flex items-center gap-0.5 shrink-0">
+                                  <span
+                                    className="p-1 -ml-1 rounded-lg text-zinc-400 hover:text-black hover:bg-[#FAF6EE] cursor-grab active:cursor-grabbing transition-colors"
+                                    title="Kéo thả để đổi thứ tự từ vựng"
+                                  >
+                                    <GripVertical className="w-4 h-4" />
+                                  </span>
+                                  {group.cards.length > 1 && (
+                                    <div className="flex flex-col opacity-100 sm:opacity-0 sm:group-hover/vocab:opacity-100 sm:focus-within:opacity-100 transition-opacity">
+                                      <button
+                                        type="button"
+                                        disabled={idx === 0}
+                                        onClick={(e) => {
+                                          e.stopPropagation();
+                                          handleMoveCardInGroup(group.id, card.id, -1);
+                                        }}
+                                        className="p-0.5 rounded text-zinc-500 hover:text-black hover:bg-[#DCFCE7] disabled:opacity-25 disabled:pointer-events-none cursor-pointer"
+                                        title="Đưa lên 1 vị trí"
+                                        aria-label={`Đưa từ ${card.hanzi} lên 1 vị trí`}
+                                      >
+                                        <ArrowUp className="w-3 h-3" />
+                                      </button>
+                                      <button
+                                        type="button"
+                                        disabled={idx === group.cards.length - 1}
+                                        onClick={(e) => {
+                                          e.stopPropagation();
+                                          handleMoveCardInGroup(group.id, card.id, 1);
+                                        }}
+                                        className="p-0.5 rounded text-zinc-500 hover:text-black hover:bg-[#DCFCE7] disabled:opacity-25 disabled:pointer-events-none cursor-pointer"
+                                        title="Đưa xuống 1 vị trí"
+                                        aria-label={`Đưa từ ${card.hanzi} xuống 1 vị trí`}
+                                      >
+                                        <ArrowDown className="w-3 h-3" />
+                                      </button>
+                                    </div>
+                                  )}
+                                </div>
+                              )}
+
                               <span className="w-6 h-6 rounded-lg bg-black text-white font-mono text-xs font-black flex items-center justify-center shrink-0">
                                 {idx + 1}
                               </span>
 
-                              {/* Bấm vào từ sẽ mở Flashcard chạy cùng lúc các chữ Hán */}
+                              {/* Bấm vào từ sẽ mở Flashcard chạy tuần tự từng chữ Hán */}
                               <button
                                 type="button"
                                 onClick={() => setActiveFlashcardWord(card)}

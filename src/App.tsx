@@ -19,6 +19,7 @@ import {
   updateReadingText,
   updateGrammarNote,
   updateLessonExercises,
+  reorderLessonFlashcards,
   subscribeToFirestoreLessons,
   seedCurriculumToFirestore,
 } from './utils/storage';
@@ -405,6 +406,15 @@ export default function App() {
     setLessons(updated);
   };
 
+  const handleReorderFlashcards = (
+    levelId: LevelId,
+    lessonId: string,
+    reorderedFlashcards: FlashCard[]
+  ) => {
+    const updated = reorderLessonFlashcards(levelId, lessonId, reorderedFlashcards);
+    setLessons(updated);
+  };
+
   const currentLevelInfo = useMemo(
     () => LEVELS.find((l) => l.id === activeLevelId) || LEVELS[0],
     [activeLevelId]
@@ -555,6 +565,7 @@ export default function App() {
             onOpenTeacherModal={(lvl, lesId) => handleOpenTeacherModal(lvl, lesId)}
             onEditCard={handleOpenEditCard}
             onAddCardToReadingText={handleOpenAddCardToReadingText}
+            onReorderFlashcards={handleReorderFlashcards}
             onEditText={handleOpenEditText}
             onUpdateTextAudio={handleUpdateTextAudio}
             onUpdateGrammarNote={handleUpdateGrammarNote}

@@ -699,6 +699,33 @@ export function deleteFlashcard(
   return updatedLessons;
 }
 
+export function reorderLessonFlashcards(
+  levelId: LevelId,
+  lessonId: string,
+  reorderedFlashcards: FlashCard[]
+): Lesson[] {
+  const allLessons = getAllLessons();
+  let targetLesson: Lesson | null = null;
+
+  const updatedLessons = allLessons.map((les) => {
+    if (les.id === lessonId && les.levelId === levelId) {
+      const updated = {
+        ...les,
+        flashcards: reorderedFlashcards,
+      };
+      targetLesson = updated;
+      return updated;
+    }
+    return les;
+  });
+
+  saveLessonsToLocalCache(updatedLessons);
+  if (targetLesson) {
+    saveLessonToFirestore(targetLesson);
+  }
+  return updatedLessons;
+}
+
 export function updateReadingText(
   levelId: LevelId,
   lessonId: string,
