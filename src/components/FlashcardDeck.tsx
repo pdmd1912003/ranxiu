@@ -273,31 +273,31 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
     <div
       className={
         isSlideModeActive
-          ? 'fixed inset-0 z-50 bg-[#fbfbf9] text-black flex flex-col justify-center p-4 sm:p-8 overflow-y-auto'
+          ? 'fixed inset-0 z-50 bg-[#F7F7F4] text-zinc-900 flex flex-col justify-center p-4 sm:p-8 overflow-y-auto'
           : ''
       }
     >
-      <div className={`${isSlideModeActive ? 'max-w-4xl' : 'max-w-3xl'} mx-auto w-full space-y-3.5`}>
-        {/* ================= TOP COMPACT TOOLBAR (3-ZONE UNIFIED BAR) ================= */}
+      <div className={`${isSlideModeActive ? 'max-w-4xl' : 'max-w-3xl'} mx-auto w-full space-y-4`}>
+        {/* ================= TOP COMPACT TOOLBAR ================= */}
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           {/* Left: Segmented View Switcher (Từ vựng | Ví dụ) */}
           <div
             role="tablist"
             aria-label="Chế độ xem thẻ"
-            className="inline-flex items-center rounded-xl border-2 border-black bg-white shadow-[2px_2px_0px_rgba(0,0,0,0.85)] overflow-hidden"
+            className="inline-flex items-center p-0.5 rounded-xl border border-stone-200 bg-white"
           >
             <button
               type="button"
               role="tab"
               aria-selected={activeView === 'vocab'}
               onClick={() => setActiveView('vocab')}
-              className={`flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-black transition-colors cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
                 activeView === 'vocab'
-                  ? 'bg-black text-white'
-                  : 'bg-white text-black hover:bg-[#FAF6EE]'
+                  ? 'bg-zinc-900 text-white'
+                  : 'text-zinc-600 hover:text-zinc-900'
               }`}
             >
-              <Layers className="w-3.5 h-3.5" />
+              <Layers className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Từ vựng</span>
             </button>
             <button
@@ -305,92 +305,91 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
               role="tab"
               aria-selected={activeView === 'example'}
               onClick={() => setActiveView('example')}
-              className={`flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-black border-l-2 border-black transition-colors cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
                 activeView === 'example'
-                  ? 'bg-black text-white'
-                  : 'bg-white text-black hover:bg-[#FAF6EE]'
+                  ? 'bg-zinc-900 text-white'
+                  : 'text-zinc-600 hover:text-zinc-900'
               }`}
             >
-              <BookOpen className="w-3.5 h-3.5" />
+              <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Ví dụ</span>
               {currentCard.exampleSentence && activeView !== 'example' && (
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#1B7A4B]" />
               )}
             </button>
           </div>
 
           {/* Center: Compact Progress Counter */}
-          <div className="px-3.5 py-1.5 rounded-xl bg-white border-2 border-black shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.85)] text-xs font-black text-black tabular-nums">
+          <div className="px-3 py-1.5 rounded-full bg-white border border-stone-200 text-xs font-semibold text-zinc-700 tabular-nums">
             {safeIndex + 1} / {activeCards.length}
           </div>
 
           {/* Right: Compact Utility Controls */}
           <div className="flex flex-wrap items-center gap-1.5 text-xs">
-            {/* Pinyin Toggle */}
             <button
               type="button"
               onClick={() => setShowPinyin((prev) => !prev)}
-              className={`cute-btn flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl font-black transition-colors cursor-pointer ${
-                showPinyin ? 'bg-[#DCFCE7] text-black' : 'bg-white text-zinc-500'
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-medium transition-colors cursor-pointer ${
+                showPinyin
+                  ? 'bg-[#EAF6EF] border-[#C3E6D2] text-[#115232]'
+                  : 'bg-white border-stone-200 text-zinc-500 hover:text-zinc-800'
               }`}
               title="Bật/Tắt Pinyin (Phím tắt: P)"
             >
-              {showPinyin ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
+              {showPinyin ? <Eye className="w-3.5 h-3.5" aria-hidden="true" /> : <EyeOff className="w-3.5 h-3.5" aria-hidden="true" />}
               <span className="hidden sm:inline">Pinyin</span>
             </button>
 
-            {/* Speech Speed Toggle (1.0x <-> 0.75x) */}
             <button
               type="button"
               onClick={() => setSpeechRate((prev) => (prev === 1.0 ? 0.75 : 1.0))}
-              className={`cute-btn flex items-center gap-1 px-2.5 py-1.5 rounded-xl font-black transition-colors cursor-pointer ${
-                speechRate === 0.75 ? 'bg-[#FCE7F3] text-black' : 'bg-white hover:bg-[#FAF6EE] text-black'
+              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border text-xs font-medium transition-colors cursor-pointer ${
+                speechRate === 0.75
+                  ? 'bg-[#EAF6EF] border-[#C3E6D2] text-[#115232]'
+                  : 'bg-white border-stone-200 text-zinc-700 hover:bg-stone-100'
               }`}
               title="Đổi tốc độ đọc (1.0x / 0.75x)"
             >
-              <Gauge className="w-3.5 h-3.5" />
+              <Gauge className="w-3.5 h-3.5" aria-hidden="true" />
               <span className="tabular-nums">{speechRate === 0.75 ? '0.75x' : '1.0x'}</span>
             </button>
 
-            {/* Shuffle */}
             <button
               type="button"
               onClick={handleShuffle}
-              className="cute-btn flex items-center gap-1 px-2.5 py-1.5 text-black bg-white hover:bg-[#FAF6EE] rounded-xl font-black cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 text-zinc-700 bg-white hover:bg-stone-100 border border-stone-200 rounded-lg font-medium transition-colors cursor-pointer"
               title="Xáo trộn thứ tự thẻ"
             >
-              <Shuffle className="w-3.5 h-3.5" />
+              <Shuffle className="w-3.5 h-3.5" aria-hidden="true" />
               <span className="hidden sm:inline">Xáo trộn</span>
             </button>
 
-            {/* Edit Card */}
             {onEditCard && (
               <button
                 type="button"
                 onClick={() => onEditCard(currentCard)}
-                className="cute-btn flex items-center gap-1 px-2.5 py-1.5 bg-white hover:bg-[#FAF6EE] text-black rounded-xl font-black cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-white hover:bg-stone-100 text-zinc-700 border border-stone-200 rounded-lg font-medium transition-colors cursor-pointer"
                 title="Chỉnh sửa thẻ này"
               >
-                <Pencil className="w-3.5 h-3.5" />
+                <Pencil className="w-3.5 h-3.5" aria-hidden="true" />
                 <span className="hidden md:inline">Sửa</span>
               </button>
             )}
 
-            {/* Presentation Mode */}
             <button
               type="button"
               onClick={onToggleSlideMode}
-              className="cute-btn flex items-center gap-1 px-2.5 py-1.5 bg-black text-white rounded-xl font-black cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-zinc-900 hover:bg-zinc-800 text-white rounded-lg font-semibold transition-colors cursor-pointer"
               title={isSlideModeActive ? 'Thu nhỏ chế độ trình chiếu' : 'Mở chế độ trình chiếu'}
             >
-              {isSlideModeActive ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
+              {isSlideModeActive ? <Minimize2 className="w-3.5 h-3.5" aria-hidden="true" /> : <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />}
               <span className="hidden md:inline">{isSlideModeActive ? 'Thu nhỏ' : 'Trình chiếu'}</span>
             </button>
           </div>
         </div>
 
         {/* ================= UNIFIED FLASHCARD + INTEGRATED ACTION DOCK ================= */}
-        <div className="rounded-xl border-2 border-black bg-white shadow-[3px_3px_0px_rgba(0,0,0,0.85)] overflow-hidden">
+        <div className="rounded-2xl border border-stone-300/95 bg-white shadow-[0_14px_34px_-12px_rgba(17,19,21,0.12),0_1px_3px_rgba(17,19,21,0.06)] overflow-hidden">
           {/* Card Stage */}
           <div className="relative w-full overflow-x-clip bg-white">
             <div
@@ -421,24 +420,24 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
                     >
                       {/* Top card bar */}
                       <div className="w-full flex items-center justify-between text-xs">
-                        <span className="font-extrabold text-zinc-700 uppercase tracking-wider px-2.5 py-0.5 rounded-lg bg-[#FAF6EE] border border-black/30">
+                        <span className="font-medium text-zinc-600 px-2.5 py-0.5 rounded-md bg-[#F1F0EA]">
                           {currentCard.wordType}
                         </span>
 
                         <div className="flex items-center gap-2">
                           {currentCard.radical && (
-                            <span className="text-zinc-800 font-bold text-[11px] px-2.5 py-0.5 rounded-lg bg-[#FAF6EE] border border-black/30">
+                            <span className="text-zinc-600 font-medium text-xs px-2.5 py-0.5 rounded-md bg-[#F1F0EA]">
                               Bộ: {currentCard.radical}
                             </span>
                           )}
                           {isMastered && (
-                            <span className="flex items-center gap-1 text-black font-black bg-[#DCFCE7] border border-black px-2.5 py-0.5 rounded-full text-[11px]">
-                              <CheckCircle className="w-3.5 h-3.5" /> Đã thuộc
+                            <span className="inline-flex items-center gap-1 text-[#115232] font-semibold bg-[#EAF6EF] px-2.5 py-0.5 rounded-full text-xs">
+                              <CheckCircle className="w-3.5 h-3.5" aria-hidden="true" /> Đã thuộc
                             </span>
                           )}
                           {isNeedsReview && (
-                            <span className="flex items-center gap-1 text-black font-black bg-[#FCE7F3] border border-black px-2.5 py-0.5 rounded-full text-[11px]">
-                              <AlertCircle className="w-3.5 h-3.5" /> Chưa thuộc
+                            <span className="inline-flex items-center gap-1 text-rose-700 font-semibold bg-rose-50 px-2.5 py-0.5 rounded-full text-xs">
+                              <AlertCircle className="w-3.5 h-3.5" aria-hidden="true" /> Chưa thuộc
                             </span>
                           )}
                         </div>
@@ -449,7 +448,7 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
                         <HanziClickable
                           text={currentCard.hanzi}
                           onShowStroke={onShowStroke || (() => {})}
-                          className={`font-hanzi font-normal tracking-wide leading-none transition-transform hover:scale-105 flex justify-center text-black ${
+                          className={`font-hanzi font-normal tracking-wide leading-none transition-transform hover:scale-[1.03] flex justify-center text-zinc-900 ${
                             isSlideModeActive ? 'text-7xl sm:text-9xl' : 'text-7xl sm:text-8xl'
                           }`}
                         />
@@ -457,11 +456,11 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
                         {/* Pinyin (Toggleable) */}
                         <div className="h-10 flex items-center justify-center">
                           {showPinyin ? (
-                            <div className="text-2xl sm:text-3xl font-mono font-extrabold text-emerald-950 tracking-wider bg-[#DCFCE7] px-4 py-1 rounded-lg border border-black">
+                            <div className="text-xl sm:text-2xl font-bold text-[#0B4326] tracking-wide bg-[#DCF2E6] border border-[#9BD2B4] px-4 py-1 rounded-full">
                               {currentCard.pinyin}
                             </div>
                           ) : (
-                            <div className="text-xs font-bold text-zinc-500 bg-[#FAF6EE] px-3 py-1 rounded-full border border-black/20">
+                            <div className="text-xs font-semibold text-zinc-600 bg-[#EFECE4] border border-stone-300 px-3 py-1 rounded-full">
                               Pinyin đang ẩn · Bấm [P] để hiện
                             </div>
                           )}
@@ -469,23 +468,23 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
                       </div>
 
                       {/* Bottom: Audio and click prompt */}
-                      <div className="w-full flex items-center justify-between pt-4 border-t-2 border-black/10 text-xs">
+                      <div className="w-full flex items-center justify-between pt-4 border-t border-stone-200 text-xs">
                         <button
                           type="button"
                           onClick={(e) => handlePlayWordAudio(currentCard, e)}
-                          className={`cute-btn flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl font-black transition-colors cursor-pointer ${
+                          className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl font-bold transition-colors cursor-pointer ${
                             isPlayingAudio
-                              ? 'bg-black text-white'
-                              : 'bg-[#FCE7F3] hover:bg-pink-200 text-black'
+                              ? 'bg-zinc-950 text-white'
+                              : 'bg-[#DCF2E6] hover:bg-[#C6E8D6] border border-[#9BD2B4] text-[#0B4326]'
                           }`}
                           title="Nghe phát âm chuẩn (Phím tắt: A)"
                         >
-                          <Volume2 className={`w-4 h-4 ${isPlayingAudio ? 'animate-bounce' : ''}`} />
-                          <span>Phát Âm [A]</span>
+                          <Volume2 className={`w-4 h-4 ${isPlayingAudio ? 'animate-pulse' : ''}`} aria-hidden="true" />
+                          <span>Phát âm [A]</span>
                         </button>
 
-                        <div className="text-zinc-500 font-bold flex items-center gap-1.5 text-[11px]">
-                          <RotateCw className="w-3.5 h-3.5" />
+                        <div className="text-zinc-600 font-medium flex items-center gap-1.5 text-xs">
+                          <RotateCw className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>Nhấn thẻ hoặc [Space] để lật</span>
                         </div>
                       </div>
@@ -689,64 +688,64 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
           </div>
 
           {/* ================= INTEGRATED BOTTOM ACTION DOCK ================= */}
-          <div className="border-t-2 border-black bg-[#FAF6EE] px-4 py-3.5">
-            <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+          <div className="border-t border-stone-200/80 bg-[#F7F7F4] px-4 py-3.5">
+            <div className="flex flex-wrap items-center justify-center gap-2">
               <button
                 type="button"
                 onClick={handlePrev}
-                className="cute-btn flex items-center gap-1 px-4 py-2 bg-white hover:bg-zinc-100 text-black rounded-xl text-xs sm:text-sm font-black cursor-pointer"
+                className="inline-flex items-center gap-1 px-3.5 py-2 bg-white hover:bg-stone-100 text-zinc-700 border border-stone-200 rounded-xl text-xs sm:text-sm font-medium transition-colors cursor-pointer"
                 title="Thẻ trước [Mũi tên trái]"
               >
-                <ChevronLeft className="w-4 h-4" />
+                <ChevronLeft className="w-4 h-4" aria-hidden="true" />
                 <span>Trước</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => handleMarkReview(currentCard.id)}
-                className={`cute-btn flex items-center gap-1.5 px-4 sm:px-5 py-2 bg-[#FCE7F3] hover:bg-pink-200 text-black rounded-xl text-xs sm:text-sm font-black cursor-pointer ${
-                  isNeedsReview ? 'ring-2 ring-black/30' : ''
+                className={`inline-flex items-center gap-1.5 px-4 py-2 bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                  isNeedsReview ? 'ring-2 ring-rose-300' : ''
                 }`}
                 title="Đánh dấu chưa thuộc [Phím 2]"
               >
-                <AlertCircle className="w-4 h-4" />
+                <AlertCircle className="w-4 h-4" aria-hidden="true" />
                 <span>Chưa thuộc</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => handleMarkMastered(currentCard.id)}
-                className={`cute-btn flex items-center gap-1.5 px-4 sm:px-5 py-2 bg-[#DCFCE7] hover:bg-emerald-200 text-black rounded-xl text-xs sm:text-sm font-black cursor-pointer ${
-                  isMastered ? 'ring-2 ring-black/30' : ''
+                className={`inline-flex items-center gap-1.5 px-4 py-2 bg-[#1B7A4B] hover:bg-[#15633C] text-white rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                  isMastered ? 'ring-2 ring-[#1B7A4B]/30' : ''
                 }`}
                 title="Đánh dấu đã thuộc [Phím 1]"
               >
-                <CheckCircle className="w-4 h-4" />
+                <CheckCircle className="w-4 h-4" aria-hidden="true" />
                 <span>Đã thuộc</span>
               </button>
 
               <button
                 type="button"
                 onClick={handleNext}
-                className="cute-btn flex items-center gap-1 px-4 py-2 bg-white hover:bg-zinc-100 text-black rounded-xl text-xs sm:text-sm font-black cursor-pointer"
+                className="inline-flex items-center gap-1 px-3.5 py-2 bg-white hover:bg-stone-100 text-zinc-700 border border-stone-200 rounded-xl text-xs sm:text-sm font-medium transition-colors cursor-pointer"
                 title="Thẻ sau [Mũi tên phải]"
               >
                 <span>Sau</span>
-                <ChevronRight className="w-4 h-4" />
+                <ChevronRight className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
           </div>
         </div>
 
         {/* ================= COMPACT PROGRESS & SHORTCUT STRIP ================= */}
-        <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-zinc-600 font-bold">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-zinc-500">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-zinc-700 font-extrabold hidden sm:inline">{lessonTitle}</span>
-            <span aria-hidden="true" className="text-zinc-400 hidden sm:inline">·</span>
-            <span className="px-2 py-0.5 rounded-md bg-[#DCFCE7] border border-black/30 text-black font-black text-[11px]">
+            <span className="text-zinc-700 font-medium hidden sm:inline">{lessonTitle}</span>
+            <span aria-hidden="true" className="text-stone-300 hidden sm:inline">·</span>
+            <span className="px-2 py-0.5 rounded-full bg-[#EAF6EF] text-[#115232] font-medium text-xs tabular-nums">
               {masteredIds.size} đã thuộc
             </span>
-            <span className="px-2 py-0.5 rounded-md bg-[#FCE7F3] border border-black/30 text-black font-black text-[11px]">
+            <span className="px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 font-medium text-xs tabular-nums">
               {reviewIds.size} chưa thuộc
             </span>
             {masteredIds.size > 0 && (
@@ -757,10 +756,10 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
                   setCurrentIndex(0);
                   setIsFlipped(false);
                 }}
-                className={`px-2 py-0.5 rounded-md border border-black/40 text-[11px] font-black transition-colors cursor-pointer ${
+                className={`px-2.5 py-0.5 rounded-full border text-xs font-medium transition-colors cursor-pointer ${
                   filterMode === 'unmastered'
-                    ? 'bg-black text-white'
-                    : 'bg-white hover:bg-[#FAF6EE] text-black'
+                    ? 'bg-zinc-900 text-white border-zinc-900'
+                    : 'bg-white border-stone-200 hover:bg-stone-100 text-zinc-700'
                 }`}
               >
                 {filterMode === 'unmastered' ? 'Đang lọc: Chưa thuộc' : 'Lọc chưa thuộc'}
@@ -768,16 +767,16 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
             )}
           </div>
 
-          <div className="hidden md:flex items-center gap-1.5 text-[11px] text-zinc-500">
-            <kbd className="px-1.5 py-0.5 bg-white rounded border border-black/30 font-mono">Space</kbd>
+          <div className="hidden md:flex items-center gap-1.5 text-[11px] text-zinc-400">
+            <kbd className="px-1.5 py-0.5 bg-white rounded border border-stone-200 font-mono text-zinc-600">Space</kbd>
             <span>lật</span>
-            <kbd className="px-1.5 py-0.5 bg-white rounded border border-black/30 font-mono">1</kbd>
+            <kbd className="px-1.5 py-0.5 bg-white rounded border border-stone-200 font-mono text-zinc-600">1</kbd>
             <span>thuộc</span>
-            <kbd className="px-1.5 py-0.5 bg-white rounded border border-black/30 font-mono">2</kbd>
+            <kbd className="px-1.5 py-0.5 bg-white rounded border border-stone-200 font-mono text-zinc-600">2</kbd>
             <span>chưa</span>
-            <kbd className="px-1.5 py-0.5 bg-white rounded border border-black/30 font-mono">P</kbd>
+            <kbd className="px-1.5 py-0.5 bg-white rounded border border-stone-200 font-mono text-zinc-600">P</kbd>
             <span>pinyin</span>
-            <kbd className="px-1.5 py-0.5 bg-white rounded border border-black/30 font-mono">A</kbd>
+            <kbd className="px-1.5 py-0.5 bg-white rounded border border-stone-200 font-mono text-zinc-600">A</kbd>
             <span>nghe</span>
           </div>
         </div>

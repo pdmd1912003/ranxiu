@@ -1,16 +1,96 @@
 @import "tailwindcss";
 
+:root {
+  --surface-canvas: #f5f4ef;
+  --surface-card: #ffffff;
+  --surface-subtle: #ebe9e1;
+  --border-subtle: #d6d4cb;
+  --border-strong: #bdbab0;
+  --ink-primary: #111315;
+  --ink-secondary: #3f3f46;
+  --ink-muted: #52525b;
+  --brand-jade: #146c40;
+  --brand-jade-hover: #0e5431;
+  --brand-jade-soft: #dcf2e6;
+  --brand-jade-border: #9bd2b4;
+  --brand-jade-ink: #0b4326;
+  --yct-amber: #a84805;
+  --yct-amber-soft: #fcecc8;
+  --yct-amber-border: #e6be72;
+}
+
 @layer base {
+  html {
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    -webkit-tap-highlight-color: rgba(20, 108, 64, 0.14);
+  }
+
   body {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    color: #18181b;
-    background-color: #fbfbf9;
-    background-image: url('/panda-bg.jpg');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    background-repeat: no-repeat;
+    color: var(--ink-primary);
+    background-color: var(--surface-canvas);
+    background-image: linear-gradient(180deg, #f7f6f1 0%, #f5f4ef 50%, #f3f2ed 100%);
+    min-height: 100vh;
     overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Fixed GPU-composited 2D panda stationery frame (blends seamlessly into #F7F6F1 -> #F3F2ED) */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: url('/panda-bg.jpg');
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    opacity: 0.96;
+  }
+
+  @media (min-aspect-ratio: 16/9) {
+    body::before {
+      background-size: cover;
+    }
+  }
+
+  @media (max-width: 767px) {
+    body::before {
+      background-size: cover;
+      background-position: center top;
+      opacity: 0.42;
+    }
+  }
+
+  #root {
+    position: relative;
+    z-index: 1;
+  }
+
+  ::selection {
+    background-color: #d3eedf;
+    color: #0e3f27;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-jade);
+    outline-offset: 2px;
   }
 }
 
@@ -151,34 +231,34 @@
   }
 }
 
-/* Cute Neubrutalism shadows & buttons (refined, comfortable visual weight) */
+/* Refined Xuan-Paper studio surfaces & interactive controls */
 .cute-card {
-  background-color: #ffffff;
-  border: 1.5px solid #18181b;
-  border-radius: 0.75rem;
-  box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.85);
-  transition: all 0.15s ease-in-out;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+  box-shadow: 0 3px 12px -4px rgba(17, 19, 21, 0.08), 0 1px 3px rgba(17, 19, 21, 0.05);
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease, background-color 180ms ease;
 }
 
 .cute-card:hover {
-  transform: translate(-0.5px, -0.5px);
-  box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.88);
+  border-color: var(--border-strong);
+  box-shadow: 0 10px 24px -8px rgba(17, 19, 21, 0.12), 0 2px 6px -2px rgba(17, 19, 21, 0.06);
 }
 
 .cute-btn {
-  border: 1.5px solid #18181b;
-  box-shadow: 1.5px 1.5px 0px rgba(0, 0, 0, 0.85);
-  transition: all 0.12s ease-in-out;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 1px 2px rgba(17, 19, 21, 0.06);
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
 }
 
 .cute-btn:hover {
-  transform: translate(-0.5px, -0.5px);
-  box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.9);
+  border-color: #9e9b90;
+  box-shadow: 0 3px 8px rgba(17, 19, 21, 0.09);
 }
 
 .cute-btn:active {
-  transform: translate(1px, 1px);
-  box-shadow: 0.5px 0.5px 0px rgba(0, 0, 0, 0.85);
+  transform: translateY(0.5px);
+  box-shadow: none;
 }
 
 /* Custom scrollbars */
@@ -192,12 +272,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #d4d4cc;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #a1a19a;
 }
 
 /* A4 Print Styles for Stroke Order Worksheet */
@@ -215,6 +295,10 @@
     padding: 0 !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
+  }
+
+  body::before {
+    display: none !important;
   }
 
   header,

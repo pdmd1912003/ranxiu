@@ -475,7 +475,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen text-zinc-900 flex flex-col selection:bg-[#FCE7F3] selection:text-black">
+    <div className="min-h-screen bg-transparent text-zinc-900 flex flex-col">
       {/* Top Bar - Hidden when in Slide Mode */}
       {!isSlideModeActive && hskSession && (
         <TopNav
@@ -498,17 +498,18 @@ export default function App() {
       {isSlideModeActive && (
         <div className="fixed top-4 right-4 z-50 flex items-center gap-2">
           <button
+            type="button"
             onClick={handleToggleSlideMode}
-            className="cute-btn flex items-center gap-1.5 px-4 py-2 bg-black text-white rounded-xl text-xs font-black shadow-lg"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-zinc-900 hover:bg-zinc-800 text-white rounded-xl text-xs font-semibold shadow-md transition-colors cursor-pointer"
           >
-            <X className="w-4 h-4" />
-            <span>Thoát Slide Chiếu [Esc]</span>
+            <X className="w-4 h-4" aria-hidden="true" />
+            <span>Thoát trình chiếu [Esc]</span>
           </button>
         </div>
       )}
 
       {/* Main View Container */}
-      <main className="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 py-6 sm:py-8">
+      <main className="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 py-7 sm:py-9">
         {currentView === 'curriculum' && (
           <LevelSelector
             lessons={lessons}
@@ -582,35 +583,42 @@ export default function App() {
 
       {/* Footer */}
       {!isSlideModeActive && (
-        <footer className="border-t-2 border-black bg-white mt-12 py-6 text-xs text-zinc-600 font-bold">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-2">
+        <footer className="border-t border-stone-300/90 bg-white/90 mt-14 py-5 text-xs text-zinc-700">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 font-medium">
               <RanxiuLogo size="sm" />
-              <span>· Giáo trình Tiếng Trung HSK</span>
+              <span className="text-stone-400" aria-hidden="true">|</span>
+              <span>Giáo trình Tiếng Trung HSK</span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 text-zinc-500 font-semibold text-[11px]">
-              <div
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border border-black font-bold ${
-                  firebaseStatus === 'connected'
-                    ? 'bg-[#DCFCE7] text-black'
-                    : firebaseStatus === 'seeding' || firebaseStatus === 'connecting'
-                    ? 'bg-[#FAF6EE] text-black'
-                    : 'bg-zinc-100 text-zinc-700'
-                }`}
-              >
-                <Cloud className="w-3.5 h-3.5" />
+            <div className="flex flex-wrap items-center gap-2.5 text-xs">
+              <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#F5F4EF] border border-stone-300 text-zinc-800 font-semibold">
+                <span
+                  aria-hidden="true"
+                  className={`w-2 h-2 rounded-full ${
+                    firebaseStatus === 'connected'
+                      ? 'bg-[#146C40]'
+                      : firebaseStatus === 'seeding' || firebaseStatus === 'connecting'
+                      ? 'bg-amber-600'
+                      : 'bg-zinc-500'
+                  }`}
+                />
+                <Cloud className="w-3.5 h-3.5 text-zinc-600" aria-hidden="true" />
                 <span>{firebaseStatusDetail}</span>
               </div>
 
               <button
+                type="button"
                 onClick={handleManualSyncFirebase}
                 disabled={isSyncingManual}
-                className="cute-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#FCE7F3] hover:bg-pink-200 text-black border border-black font-black text-[11px]"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white hover:bg-stone-100 text-zinc-800 border border-stone-300 font-semibold transition-colors cursor-pointer disabled:opacity-50"
                 title="Đẩy dữ liệu bài học lên Cloud Firestore"
               >
-                <RefreshCw className={`w-3 h-3 ${isSyncingManual ? 'animate-spin' : ''}`} />
-                <span>Đồng bộ Firebase</span>
+                <RefreshCw
+                  className={`w-3 h-3 ${isSyncingManual ? 'animate-spin' : ''}`}
+                  aria-hidden="true"
+                />
+                <span>Đồng bộ</span>
               </button>
             </div>
           </div>

@@ -4,8 +4,6 @@ import {
   Lock,
   Eye,
   EyeOff,
-  ShieldCheck,
-  Sparkles,
   BookOpen,
   User,
   AlertCircle,
@@ -13,6 +11,9 @@ import {
   ArrowRight,
   GraduationCap,
   Baby,
+  Check,
+  Headphones,
+  Layers,
 } from 'lucide-react';
 import {
   loginTeacher,
@@ -31,7 +32,6 @@ export const TeacherLoginScreen: React.FC<TeacherLoginScreenProps> = ({
   onLoginSuccess,
   defaultPortal = null,
 }) => {
-  // Bước 1: Chọn trang trước khi đăng nhập (null = chưa chọn, 'hsk' = Trang HSK, 'yct' = Trang YCT)
   const [selectedPortal, setSelectedPortal] = useState<PortalType | null>(defaultPortal);
   const [username, setUsername] = useState(getSavedTeacherName());
   const [password, setPassword] = useState('');
@@ -41,7 +41,6 @@ export const TeacherLoginScreen: React.FC<TeacherLoginScreenProps> = ({
   const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
-    // Tải thông tin mới nhất từ Cloud Firestore khi mở trang
     getCloudTeacherAuth().then((cfg) => {
       if (cfg && cfg.username) {
         setUsername(cfg.username);
@@ -52,15 +51,15 @@ export const TeacherLoginScreen: React.FC<TeacherLoginScreenProps> = ({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedPortal) {
-      setErrorMsg('Vui lòng chọn trang muốn vào trước khi đăng nhập!');
+      setErrorMsg('Vui lòng chọn cổng giảng dạy trước khi đăng nhập.');
       return;
     }
     if (!username.trim()) {
-      setErrorMsg('Vui lòng nhập tên đăng nhập giáo viên!');
+      setErrorMsg('Vui lòng nhập tên đăng nhập giáo viên.');
       return;
     }
     if (!password.trim()) {
-      setErrorMsg('Vui lòng nhập mật mã truy cập!');
+      setErrorMsg('Vui lòng nhập mật mã truy cập.');
       return;
     }
 
@@ -75,322 +74,375 @@ export const TeacherLoginScreen: React.FC<TeacherLoginScreenProps> = ({
         setErrorMsg(res.message);
       }
     } catch (err: any) {
-      setErrorMsg(err.message || 'Có lỗi xảy ra khi xác thực!');
+      setErrorMsg(err.message || 'Có lỗi xảy ra khi xác thực.');
     } finally {
       setIsLoading(false);
     }
   };
 
   return (
-    <div
-      className="min-h-screen bg-[#FAF6EE] bg-cover bg-center bg-no-repeat bg-fixed flex flex-col justify-center items-center px-4 py-8 relative overflow-hidden select-none"
-      style={{ backgroundImage: "url('/panda-bg.jpg')" }}
-    >
-      {/* Decorative Pastel Background Blobs */}
-      <div className="absolute top-10 left-10 w-64 h-64 bg-[#DCFCE7] rounded-full filter blur-3xl opacity-60 pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-72 h-72 bg-[#FCE7F3] rounded-full filter blur-3xl opacity-60 pointer-events-none" />
-      <div className="absolute top-1/2 right-1/4 w-48 h-48 bg-[#FEF08A] rounded-full filter blur-3xl opacity-40 pointer-events-none" />
+    <div className="min-h-screen bg-transparent flex flex-col justify-center items-center px-4 py-10 sm:py-14">
+      <div className="w-full max-w-3xl">
+        {/* Centered Brand Header */}
+        <header className="flex flex-col items-center text-center mb-8 sm:mb-10">
+          <RanxiuLogo size="lg" />
+          <p className="mt-2.5 text-sm text-zinc-700 font-medium">
+            Không gian giảng dạy tiếng Trung chuẩn HSK &amp; YCT
+          </p>
 
-      {/* Main Container */}
-      <div className="relative z-10 w-full max-w-3xl">
-        {/* App Logo & Header */}
-        <div className="text-center mb-6 space-y-2">
-          <div className="inline-flex flex-col items-center justify-center gap-1.5 group">
-            <RanxiuLogo size="lg" />
-            <p className="text-xs text-zinc-600 font-bold">
-              Hệ Thống Giảng Dạy Tiếng Trung Độc Lập (HSK & YCT)
-            </p>
-          </div>
-
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)] text-xs font-bold text-zinc-700 mt-2">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-            <span>
-              {selectedPortal === null
-                ? 'Bước 1/2: Chọn trang dạy học trước khi đăng nhập'
-                : selectedPortal === 'yct'
-                ? 'Bước 2/2: Đăng nhập vào Trang YCT Thiếu Nhi (YCT 1 - YCT 6)'
-                : 'Bước 2/2: Đăng nhập vào Trang HSK Chuẩn (HSK 1 - HSK 6)'}
+          {/* Clean Step Progress Indicator */}
+          <div className="mt-5 inline-flex items-center gap-2 text-xs text-zinc-700 font-semibold">
+            <span
+              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border transition-colors ${
+                selectedPortal === null
+                  ? 'bg-[#DCF2E6] border-[#9BD2B4] text-[#0B4326] font-bold'
+                  : 'bg-white/80 border-stone-300/80 text-zinc-700'
+              }`}
+            >
+              <span
+                className={`w-4 h-4 rounded-full inline-flex items-center justify-center text-[10px] font-bold tabular-nums ${
+                  selectedPortal === null
+                    ? 'bg-[#146C40] text-white'
+                    : 'bg-[#DCF2E6] text-[#146C40]'
+                }`}
+              >
+                {selectedPortal === null ? '1' : <Check className="w-2.5 h-2.5" aria-hidden="true" />}
+              </span>
+              <span>Chọn giáo trình</span>
+            </span>
+            <span className="w-4 h-px bg-stone-400" aria-hidden="true" />
+            <span
+              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border transition-colors ${
+                selectedPortal !== null
+                  ? selectedPortal === 'yct'
+                    ? 'bg-[#FCECC8] border-[#E6BE72] text-[#783204] font-bold'
+                    : 'bg-[#DCF2E6] border-[#9BD2B4] text-[#0B4326] font-bold'
+                  : 'bg-white/70 border-stone-300/80 text-zinc-600'
+              }`}
+            >
+              <span
+                className={`w-4 h-4 rounded-full inline-flex items-center justify-center text-[10px] font-bold tabular-nums ${
+                  selectedPortal !== null
+                    ? selectedPortal === 'yct'
+                      ? 'bg-[#A84805] text-white'
+                      : 'bg-[#146C40] text-white'
+                    : 'bg-stone-300 text-zinc-700'
+                }`}
+              >
+                2
+              </span>
+              <span>Đăng nhập</span>
             </span>
           </div>
-        </div>
+        </header>
 
-        {/* STEP 1: PORTAL SELECTION BEFORE LOGIN */}
+        {/* STEP 1: PORTAL SELECTION */}
         {selectedPortal === null ? (
-          <div className="bg-white/95 backdrop-blur-md rounded-xl border-2 border-black shadow-[3px_3px_0px_rgba(0,0,0,0.85)] p-6 sm:p-8 space-y-6">
-            <div className="text-center space-y-1.5">
-              <h2 className="text-2xl sm:text-3xl font-black text-black">
-                Chọn Trang Giảng Dạy Muốn Vào
-              </h2>
-              <p className="text-xs sm:text-sm text-zinc-600 font-bold">
-                Hai trang <span className="text-black underline">HSK</span> và{' '}
-                <span className="text-black underline">YCT</span> hoạt động hoàn toàn riêng biệt, không tương tác với nhau. Vui lòng chọn trang trước khi đăng nhập:
+          <section className="space-y-6">
+            <div className="text-center max-w-xl mx-auto space-y-1.5">
+              <h1 className="text-2xl sm:text-[28px] font-extrabold tracking-[-0.02em] text-zinc-950">
+                Chọn cổng giảng dạy
+              </h1>
+              <p className="text-sm text-zinc-700 font-medium leading-relaxed">
+                HSK và YCT là hai không gian độc lập với giáo án và dữ liệu riêng biệt.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {/* Card 1: Trang HSK */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+              {/* Card 1: HSK Portal */}
               <button
                 type="button"
                 onClick={() => {
                   setSelectedPortal('hsk');
                   setErrorMsg(null);
                 }}
-                className="text-left rounded-xl p-6 bg-[#DCFCE7] hover:bg-emerald-200 border-2 border-black shadow-[2.5px_2.5px_0px_rgba(0,0,0,0.85)] hover:translate-y-[-2px] transition-all flex flex-col justify-between group cursor-pointer"
+                className="group text-left bg-white rounded-2xl border border-stone-300/95 p-6 sm:p-7 shadow-[0_6px_20px_-8px_rgba(17,19,21,0.1),0_1px_3px_rgba(17,19,21,0.06)] hover:border-[#146C40] hover:shadow-[0_14px_30px_-12px_rgba(20,108,64,0.2)] transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 flex flex-col justify-between cursor-pointer"
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <span className="px-3 py-1 rounded-full bg-white border-2 border-black text-xs font-black text-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]">
-                      TRANG HSK (NGƯỜI LỚN & HỌC VIÊN)
-                    </span>
-                    <div className="w-12 h-12 rounded-lg bg-white border-2 border-black flex items-center justify-center text-2xl shadow-[1px_1px_0px_rgba(0,0,0,0.85)] group-hover:scale-110 transition-transform">
-                      🎓
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="w-11 h-11 rounded-xl bg-[#DCF2E6] text-[#146C40] border border-[#9BD2B4] flex items-center justify-center shrink-0">
+                      <GraduationCap className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
                     </div>
-                  </div>
-
-                  <h3 className="text-2xl font-black text-black flex items-center gap-2">
-                    <GraduationCap className="w-6 h-6" />
-                    <span>Cổng Giáo Trình HSK</span>
-                  </h3>
-                  <p className="text-xs font-bold text-zinc-700 mt-2 leading-relaxed">
-                    Giáo trình Chuẩn New HSK 1 – HSK 6, Bảng Pinyin, Từ vựng, Ngữ pháp, Bài khóa, Tập viết chữ Hán & Quản trị giáo án đám mây.
-                  </p>
-
-                  <div className="flex flex-wrap gap-1.5 mt-4">
-                    <span className="px-2.5 py-0.5 rounded-lg bg-white/90 border border-black text-[11px] font-black">
-                      Pinyin
-                    </span>
-                    <span className="px-2.5 py-0.5 rounded-lg bg-white/90 border border-black text-[11px] font-black">
-                      HSK 1 - HSK 6
-                    </span>
-                    <span className="px-2.5 py-0.5 rounded-lg bg-white/90 border border-black text-[11px] font-black">
-                      Ngữ pháp & Bài khóa
+                    <span className="text-xs font-semibold text-[#0B4326] bg-[#DCF2E6] border border-[#9BD2B4]/80 px-2.5 py-1 rounded-full whitespace-nowrap">
+                      Người lớn &amp; học viên
                     </span>
                   </div>
+
+                  <div className="space-y-1.5">
+                    <div className="flex items-baseline gap-2">
+                      <h2 className="text-lg font-bold tracking-[-0.015em] text-zinc-950">
+                        Giáo Trình HSK
+                      </h2>
+                      <span className="font-hanzi text-base text-zinc-600">标准教程</span>
+                    </div>
+                    <p className="text-sm text-zinc-700 leading-relaxed">
+                      Lộ trình chuẩn New HSK 1–6 kèm bảng Pinyin, từ vựng theo bài khóa, ngữ pháp, tập viết chữ Hán và in phiếu A4.
+                    </p>
+                  </div>
+
+                  <ul className="flex flex-wrap gap-1.5 pt-1">
+                    {['Pinyin', 'HSK 1 – 6', 'Bài khóa & Ngữ pháp'].map((tag) => (
+                      <li
+                        key={tag}
+                        className="text-xs font-semibold text-zinc-800 bg-[#EFECE4] border border-stone-300/70 px-2.5 py-1 rounded-md whitespace-nowrap"
+                      >
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
-                <div className="mt-6 pt-3 border-t-2 border-black/15 flex items-center justify-between text-xs font-black text-black">
-                  <span>Chọn Trang HSK & Đăng nhập</span>
-                  <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-black text-white group-hover:bg-zinc-800 transition-colors">
-                    <span>Tiếp tục</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </span>
+                <div className="mt-6 pt-4 border-t border-stone-200 flex items-center justify-between text-sm font-bold text-[#146C40]">
+                  <span>Mở cổng HSK</span>
+                  <ArrowRight
+                    className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
                 </div>
               </button>
 
-              {/* Card 2: Trang YCT (Tiếng Trung Trẻ Em) */}
+              {/* Card 2: YCT Portal */}
               <button
                 type="button"
                 onClick={() => {
                   setSelectedPortal('yct');
                   setErrorMsg(null);
                 }}
-                className="text-left rounded-xl p-6 bg-[#FEF08A] hover:bg-yellow-300 border-2 border-black shadow-[2.5px_2.5px_0px_rgba(0,0,0,0.85)] hover:translate-y-[-2px] transition-all flex flex-col justify-between group cursor-pointer relative overflow-hidden"
+                className="group text-left bg-white rounded-2xl border border-stone-300/95 p-6 sm:p-7 shadow-[0_6px_20px_-8px_rgba(17,19,21,0.1),0_1px_3px_rgba(17,19,21,0.06)] hover:border-[#A84805] hover:shadow-[0_14px_30px_-12px_rgba(168,72,5,0.18)] transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 flex flex-col justify-between cursor-pointer"
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <span className="px-3 py-1 rounded-full bg-[#FCE7F3] border-2 border-black text-xs font-black text-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]">
-                      TRANG YCT (TIẾNG TRUNG TRẺ EM)
-                    </span>
-                    <div className="w-12 h-12 rounded-lg bg-white border-2 border-black flex items-center justify-center text-2xl shadow-[1px_1px_0px_rgba(0,0,0,0.85)] group-hover:scale-110 transition-transform">
-                      🐼
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="w-11 h-11 rounded-xl bg-[#FCECC8] text-[#A84805] border border-[#E6BE72] flex items-center justify-center shrink-0">
+                      <Baby className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
                     </div>
-                  </div>
-
-                  <h3 className="text-2xl font-black text-black flex items-center gap-2">
-                    <Baby className="w-6 h-6" />
-                    <span>Cổng Thiếu Nhi YCT</span>
-                  </h3>
-                  <p className="text-xs font-bold text-zinc-800 mt-2 leading-relaxed">
-                    Thiết kế sinh động dành riêng cho trẻ nhỏ từ <strong>YCT 1 đến YCT 6</strong>. Toàn bộ giáo án, từ vựng, truyện tranh, bài hát đều click mở <strong>Flashcard (Hình ảnh, Pinyin, Nghĩa, Hán tự)</strong> có nút bật/tắt Pinyin & Nghĩa.
-                  </p>
-
-                  <div className="flex flex-wrap gap-1.5 mt-4">
-                    <span className="px-2.5 py-0.5 rounded-lg bg-white/90 border border-black text-[11px] font-black">
-                      YCT 1 - YCT 6
-                    </span>
-                    <span className="px-2.5 py-0.5 rounded-lg bg-white/90 border border-black text-[11px] font-black">
-                      Flashcard Hình Ảnh
-                    </span>
-                    <span className="px-2.5 py-0.5 rounded-lg bg-white/90 border border-black text-[11px] font-black">
-                      Bật/Tắt Pinyin & Nghĩa
+                    <span className="text-xs font-semibold text-[#783204] bg-[#FCECC8] border border-[#E6BE72]/80 px-2.5 py-1 rounded-full whitespace-nowrap">
+                      Thiếu nhi YCT
                     </span>
                   </div>
+
+                  <div className="space-y-1.5">
+                    <div className="flex items-baseline gap-2">
+                      <h2 className="text-lg font-bold tracking-[-0.015em] text-zinc-950">
+                        Tiếng Trung Trẻ Em YCT
+                      </h2>
+                      <span className="font-hanzi text-base text-zinc-600">少儿汉语</span>
+                    </div>
+                    <p className="text-sm text-zinc-700 leading-relaxed">
+                      Giáo án tương tác YCT 1–6 dành cho thiếu nhi với flashcard hình ảnh, truyện tranh, bài hát và nút bật/tắt Pinyin &amp; nghĩa.
+                    </p>
+                  </div>
+
+                  <ul className="flex flex-wrap gap-1.5 pt-1">
+                    {['YCT 1 – 6', 'Flashcard hình ảnh', 'Bật/tắt Pinyin'].map((tag) => (
+                      <li
+                        key={tag}
+                        className="text-xs font-semibold text-zinc-800 bg-[#EFECE4] border border-stone-300/70 px-2.5 py-1 rounded-md whitespace-nowrap"
+                      >
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
-                <div className="mt-6 pt-3 border-t-2 border-black/15 flex items-center justify-between text-xs font-black text-black">
-                  <span>Chọn Trang YCT & Đăng nhập</span>
-                  <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-black text-white group-hover:bg-zinc-800 transition-colors">
-                    <span>Tiếp tục</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </span>
+                <div className="mt-6 pt-4 border-t border-stone-200 flex items-center justify-between text-sm font-bold text-[#A84805]">
+                  <span>Mở cổng YCT</span>
+                  <ArrowRight
+                    className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
                 </div>
               </button>
             </div>
-          </div>
+          </section>
         ) : (
-          /* STEP 2: LOGIN INTO SELECTED PORTAL */
-          <div className="max-w-md mx-auto bg-white rounded-xl border-2 border-black shadow-[3px_3px_0px_rgba(0,0,0,0.85)] p-6 sm:p-8 space-y-5">
-            {/* Back to Portal Chooser button */}
-            <div className="flex items-center justify-between gap-2">
+          /* STEP 2: LOGIN FORM */
+          <section className="max-w-md mx-auto bg-white rounded-2xl border border-stone-300/95 shadow-[0_12px_32px_-12px_rgba(17,19,21,0.12),0_1px_3px_rgba(17,19,21,0.06)] p-6 sm:p-8 space-y-6">
+            {/* Top Bar */}
+            <div className="flex items-center justify-between gap-3">
               <button
                 type="button"
                 onClick={() => {
                   setSelectedPortal(null);
                   setErrorMsg(null);
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FAF6EE] hover:bg-zinc-200 border-2 border-black text-xs font-black text-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)] cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-700 hover:text-zinc-950 transition-colors cursor-pointer whitespace-nowrap"
               >
-                <ArrowLeft className="w-3.5 h-3.5" />
-                <span>Chọn lại trang (HSK / YCT)</span>
+                <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Chọn lại cổng</span>
               </button>
 
               <span
-                className={`px-3 py-1 rounded-full border-2 border-black text-xs font-black ${
-                  selectedPortal === 'yct' ? 'bg-[#FEF08A]' : 'bg-[#DCFCE7]'
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold whitespace-nowrap ${
+                  selectedPortal === 'yct'
+                    ? 'bg-[#FCECC8] text-[#783204] border border-[#E6BE72]'
+                    : 'bg-[#DCF2E6] text-[#0B4326] border border-[#9BD2B4]'
                 }`}
               >
-                {selectedPortal === 'yct' ? '🐼 Trang YCT (1-6)' : '🎓 Trang HSK (1-6)'}
+                {selectedPortal === 'yct' ? (
+                  <Baby className="w-3.5 h-3.5" aria-hidden="true" />
+                ) : (
+                  <GraduationCap className="w-3.5 h-3.5" aria-hidden="true" />
+                )}
+                <span>{selectedPortal === 'yct' ? 'Cổng YCT (1–6)' : 'Cổng HSK (1–6)'}</span>
               </span>
             </div>
 
-            <div className="border-b-2 border-black/10 pb-4">
-              <h2 className="text-xl font-black text-black flex items-center gap-2">
-                <Lock className="w-5 h-5 text-zinc-800" />
-                <span>
-                  {selectedPortal === 'yct'
-                    ? 'Đăng Nhập Trang YCT Thiếu Nhi'
-                    : 'Đăng Nhập Trang Giáo Trình HSK'}
-                </span>
-              </h2>
-              <p className="text-xs text-zinc-500 font-bold mt-1">
+            <div className="space-y-1">
+              <h1 className="text-xl font-extrabold tracking-[-0.02em] text-zinc-950">
                 {selectedPortal === 'yct'
-                  ? 'Đăng nhập vào không gian dạy tiếng Trung trẻ em YCT 1 – YCT 6 (tách biệt hoàn toàn với trang HSK).'
-                  : 'Đăng nhập vào không gian dạy giáo trình chuẩn HSK 1 – HSK 6 (tách biệt hoàn toàn với trang YCT).'}
+                  ? 'Đăng nhập giáo viên YCT'
+                  : 'Đăng nhập giáo viên HSK'}
+              </h1>
+              <p className="text-sm text-zinc-700 leading-relaxed">
+                {selectedPortal === 'yct'
+                  ? 'Truy cập không gian giảng dạy thiếu nhi YCT 1–6.'
+                  : 'Truy cập giáo trình chuẩn HSK 1–6 và kho bài giảng.'}
               </p>
             </div>
 
             {/* Error Banner */}
             {errorMsg && (
-              <div className="p-3.5 rounded-lg bg-[#FCE7F3] border-2 border-black text-xs font-bold text-red-900 flex items-start gap-2">
-                <AlertCircle className="w-4 h-4 shrink-0 text-red-600 mt-0.5" />
-                <div className="flex-1">
-                  <span>{errorMsg}</span>
-                </div>
+              <div
+                role="alert"
+                aria-live="polite"
+                className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-medium text-rose-800 flex items-start gap-2.5"
+              >
+                <AlertCircle className="w-4 h-4 shrink-0 text-rose-600 mt-0.5" aria-hidden="true" />
+                <span>{errorMsg}</span>
               </div>
             )}
 
-            {/* Form */}
+            {/* Login Form */}
             <form onSubmit={handleSubmit} className="space-y-4">
-              {/* Teacher Username */}
               <div className="space-y-1.5">
-                <label className="block text-xs font-black text-zinc-800 flex items-center gap-1.5">
-                  <User className="w-3.5 h-3.5 text-zinc-600" />
-                  <span>
-                    Tên đăng nhập giáo viên <span className="text-red-500">*</span>
-                  </span>
+                <label
+                  htmlFor="teacher-username"
+                  className="block text-xs font-bold text-zinc-800"
+                >
+                  Tên đăng nhập giáo viên
                 </label>
-                <input
-                  type="text"
-                  value={username}
-                  onChange={(e) => {
-                    setUsername(e.target.value);
-                    if (errorMsg) setErrorMsg(null);
-                  }}
-                  placeholder="Nhập tên đăng nhập..."
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#fbfbf9] border-2 border-black text-sm font-bold text-black placeholder:text-zinc-400 focus:outline-none focus:bg-white focus:shadow-[1px_1px_0px_rgba(0,0,0,0.85)] transition-all"
-                />
+                <div className="relative">
+                  <User
+                    className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                    aria-hidden="true"
+                  />
+                  <input
+                    id="teacher-username"
+                    name="username"
+                    type="text"
+                    autoComplete="username"
+                    spellCheck={false}
+                    value={username}
+                    onChange={(e) => {
+                      setUsername(e.target.value);
+                      if (errorMsg) setErrorMsg(null);
+                    }}
+                    placeholder="VD: Cô Nhiên Tú…"
+                    className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-[#F8F8F5] border border-stone-300 text-sm font-semibold text-zinc-950 placeholder:text-zinc-500 placeholder:font-normal focus:bg-white focus:border-[#146C40] focus:outline-none focus:ring-2 focus:ring-[#146C40]/20 transition-[background-color,border-color,box-shadow]"
+                  />
+                </div>
               </div>
 
-              {/* Password */}
               <div className="space-y-1.5">
-                <label className="block text-xs font-black text-zinc-800 flex items-center gap-1.5">
-                  <Lock className="w-3.5 h-3.5 text-zinc-600" />
-                  <span>
-                    Mật mã truy cập <span className="text-red-500">*</span>
-                  </span>
+                <label
+                  htmlFor="teacher-password"
+                  className="block text-xs font-bold text-zinc-800"
+                >
+                  Mật mã truy cập
                 </label>
-
                 <div className="relative">
+                  <Lock
+                    className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                    aria-hidden="true"
+                  />
                   <input
+                    id="teacher-password"
+                    name="password"
                     type={showPassword ? 'text' : 'password'}
+                    autoComplete="current-password"
                     value={password}
                     onChange={(e) => {
                       setPassword(e.target.value);
                       if (errorMsg) setErrorMsg(null);
                     }}
-                    placeholder="Nhập mật mã..."
-                    autoFocus
-                    className="w-full pl-3.5 pr-11 py-2.5 rounded-lg bg-[#fbfbf9] border-2 border-black text-sm font-bold text-black placeholder:text-zinc-400 focus:outline-none focus:bg-white focus:shadow-[1px_1px_0px_rgba(0,0,0,0.85)] transition-all"
+                    placeholder="Nhập mật mã giáo viên…"
+                    className="w-full pl-10 pr-11 py-2.5 rounded-xl bg-[#F8F8F5] border border-stone-300 text-sm font-semibold text-zinc-950 placeholder:text-zinc-500 placeholder:font-normal focus:bg-white focus:border-[#146C40] focus:outline-none focus:ring-2 focus:ring-[#146C40]/20 transition-[background-color,border-color,box-shadow]"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-black p-1 focus:outline-none"
-                    title={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-900 p-1.5 rounded-lg transition-colors cursor-pointer"
+                    aria-label={showPassword ? 'Ẩn mật mã' : 'Hiện mật mã'}
                   >
-                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    {showPassword ? (
+                      <EyeOff className="w-4 h-4" aria-hidden="true" />
+                    ) : (
+                      <Eye className="w-4 h-4" aria-hidden="true" />
+                    )}
                   </button>
                 </div>
               </div>
 
-              {/* Remember Me Checkbox */}
-              <div className="flex items-center gap-2 pt-1">
-                <label className="flex items-center gap-2 cursor-pointer select-none">
-                  <input
-                    type="checkbox"
-                    checked={rememberMe}
-                    onChange={(e) => setRememberMe(e.target.checked)}
-                    className="w-4 h-4 rounded border-2 border-black text-emerald-600 focus:ring-0 cursor-pointer"
-                  />
-                  <span className="text-xs font-bold text-zinc-700">
-                    Ghi nhớ đăng nhập trang {selectedPortal.toUpperCase()} trên thiết bị này
-                  </span>
-                </label>
-              </div>
+              <label
+                htmlFor="remember-me"
+                className="flex items-center gap-2.5 pt-0.5 cursor-pointer select-none"
+              >
+                <input
+                  id="remember-me"
+                  type="checkbox"
+                  checked={rememberMe}
+                  onChange={(e) => setRememberMe(e.target.checked)}
+                  className={`w-4 h-4 rounded border-stone-400 cursor-pointer ${
+                    selectedPortal === 'yct' ? 'accent-[#A84805]' : 'accent-[#146C40]'
+                  }`}
+                />
+                <span className="text-xs font-medium text-zinc-700">
+                  Ghi nhớ đăng nhập cổng {selectedPortal.toUpperCase()} trên thiết bị này
+                </span>
+              </label>
 
-              {/* Submit Button */}
               <button
                 type="submit"
                 disabled={isLoading}
-                className={`w-full py-3 px-4 rounded-lg border-2 border-black text-black font-black text-sm shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.85)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#000] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 ${
+                className={`w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white shadow-sm transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 ${
                   selectedPortal === 'yct'
-                    ? 'bg-[#FEF08A] hover:bg-yellow-300'
-                    : 'bg-[#DCFCE7] hover:bg-emerald-300'
+                    ? 'bg-[#A84805] hover:bg-[#853804]'
+                    : 'bg-[#146C40] hover:bg-[#0E5431]'
                 }`}
               >
-                {isLoading ? (
-                  <span>Đang kiểm tra...</span>
-                ) : (
-                  <>
-                    <Sparkles className="w-4 h-4" />
-                    <span>
-                      {selectedPortal === 'yct'
-                        ? 'Vào Lớp Học YCT Thiếu Nhi 🐼'
-                        : 'Vào Lớp Học HSK Chuẩn 🎓'}
-                    </span>
-                  </>
-                )}
+                <span>
+                  {isLoading
+                    ? 'Đang xác thực…'
+                    : selectedPortal === 'yct'
+                    ? 'Vào lớp học YCT'
+                    : 'Vào lớp học HSK'}
+                </span>
+                {!isLoading && <ArrowRight className="w-4 h-4" aria-hidden="true" />}
               </button>
             </form>
 
-            {/* Quick Features List */}
-            <div className="pt-2 border-t-2 border-black/10 grid grid-cols-2 gap-2 text-[11px] font-bold text-zinc-600">
-              <div className="flex items-center gap-1.5">
-                <BookOpen className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+            {/* Clean Capability Footer */}
+            <div className="pt-4 border-t border-stone-200 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-medium text-zinc-700">
+              <div className="flex items-center gap-2">
+                <BookOpen className="w-3.5 h-3.5 text-zinc-500 shrink-0" aria-hidden="true" />
                 <span>
-                  {selectedPortal === 'yct' ? 'Giáo trình YCT 1 – YCT 6' : 'Giáo trình New HSK 1 – 6'}
+                  {selectedPortal === 'yct' ? 'Giáo trình YCT 1 – 6' : 'Giáo trình New HSK 1 – 6'}
                 </span>
               </div>
-              <div className="flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-pink-600 shrink-0" />
+              <div className="flex items-center gap-2">
+                {selectedPortal === 'yct' ? (
+                  <Layers className="w-3.5 h-3.5 text-zinc-500 shrink-0" aria-hidden="true" />
+                ) : (
+                  <Headphones className="w-3.5 h-3.5 text-zinc-500 shrink-0" aria-hidden="true" />
+                )}
                 <span>
                   {selectedPortal === 'yct'
-                    ? 'Flashcard Hình Ảnh & Bật/Tắt'
-                    : 'Audio & Giáo án trực tuyến'}
+                    ? 'Flashcard hình ảnh & bật/tắt Pinyin'
+                    : 'Audio & giáo án đồng bộ đám mây'}
                 </span>
               </div>
             </div>
-          </div>
+          </section>
         )}
       </div>
     </div>

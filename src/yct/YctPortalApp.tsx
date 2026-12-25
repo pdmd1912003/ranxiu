@@ -350,27 +350,29 @@ export const YctPortalApp: React.FC<YctPortalAppProps> = ({
   };
 
   return (
-    <div className="min-h-screen flex flex-col text-zinc-900 selection:bg-[#FEF08A] selection:text-black">
-      {/* Slim Top Navigation Bar (Tự động ẩn đi khi cuộn xuống nếu chưa bật Trình chiếu) */}
+    <div className="min-h-screen bg-transparent flex flex-col text-zinc-900">
+      {/* Slim Top Navigation Bar */}
       {!isSlideMode && (
         <header
-          className={`sticky top-0 z-40 bg-[#FFFDF7]/95 backdrop-blur-md border-b-[1.5px] border-zinc-900 shadow-[0_1px_0px_rgba(0,0,0,0.12)] transition-all duration-200 ${
+          className={`sticky top-0 z-40 bg-[#F7F6F1]/90 backdrop-blur-md border-b border-stone-300/90 transition-[transform,opacity] duration-200 ${
             isHeaderHiddenOnScroll
               ? '-translate-y-full opacity-0 pointer-events-none'
               : 'translate-y-0 opacity-100'
           }`}
         >
-          <div className="max-w-6xl mx-auto px-3 sm:px-5 h-13 flex items-center justify-between gap-2 overflow-x-auto">
-            {/* Brand Logo gọn nhẹ */}
-            <div
+          <div className="max-w-7xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+            {/* Brand Logo */}
+            <button
+              type="button"
               onClick={() => setViewMode('home')}
-              className="flex items-center cursor-pointer group shrink-0"
+              className="flex items-center cursor-pointer group shrink-0 rounded-lg"
+              aria-label="Ranxiu — Trang chủ YCT"
             >
               <RanxiuLogo size="md" />
-            </div>
+            </button>
 
-            {/* Level Pills (YCT 1 -> YCT 6) mỏng gọn */}
-            <div className="flex items-center gap-1 shrink-0">
+            {/* Level Pills (YCT 1 -> YCT 6) */}
+            <nav aria-label="Điều hướng YCT" className="flex items-center gap-0.5 overflow-x-auto no-scrollbar">
               {YCT_LEVELS.map((lvl) => {
                 const isSelected =
                   activeLevelId === lvl.id &&
@@ -380,11 +382,12 @@ export const YctPortalApp: React.FC<YctPortalAppProps> = ({
                 return (
                   <button
                     key={lvl.id}
+                    type="button"
                     onClick={() => handleSelectLevel(lvl.id)}
-                    className={`px-2 py-1 rounded-lg border border-black text-[11px] font-black flex items-center gap-1 cursor-pointer transition-all ${
+                    className={`px-2 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1 cursor-pointer transition-colors whitespace-nowrap ${
                       isSelected
-                        ? `${lvl.themeColor} text-black shadow-[1px_1px_0px_rgba(0,0,0,0.75)]`
-                        : 'bg-white hover:bg-amber-50 text-zinc-800'
+                        ? 'bg-[#FCECC8] border border-[#E6BE72] text-[#783204] font-bold'
+                        : 'text-zinc-800 hover:text-zinc-950 hover:bg-stone-200/70'
                     }`}
                   >
                     <span>YCT {lvl.bookNumber}</span>
@@ -393,96 +396,102 @@ export const YctPortalApp: React.FC<YctPortalAppProps> = ({
               })}
 
               <button
+                type="button"
                 onClick={() => setViewMode('vocab-bank')}
-                className={`px-2.5 py-1 rounded-lg border border-black text-[11px] font-black flex items-center gap-1 cursor-pointer ${
+                className={`px-2 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1 cursor-pointer transition-colors whitespace-nowrap ${
                   viewMode === 'vocab-bank'
-                    ? 'bg-[#DCFCE7] text-black shadow-[1px_1px_0px_rgba(0,0,0,0.75)]'
-                    : 'bg-[#FAF6EE] hover:bg-emerald-100 text-black'
+                    ? 'bg-[#DCF2E6] border border-[#9BD2B4] text-[#0B4326] font-bold'
+                    : 'text-zinc-800 hover:text-zinc-950 hover:bg-stone-200/70'
                 }`}
                 title="Bảng từ vựng YCT 1 A-Z (Trang 62–64)"
               >
-                <Layers className="w-3 h-3 text-emerald-700" />
-                <span className="hidden md:inline">Kho Từ</span>
+                <Layers className="w-3.5 h-3.5" aria-hidden="true" />
+                <span className="hidden md:inline">Kho từ</span>
               </button>
 
               <button
+                type="button"
                 onClick={() => handleOpenStrokeWorksheet()}
-                className={`px-2.5 py-1 rounded-lg border border-black text-[11px] font-black flex items-center gap-1 cursor-pointer ${
+                className={`px-2 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1 cursor-pointer transition-colors whitespace-nowrap ${
                   viewMode === 'stroke-worksheet'
-                    ? 'bg-[#FCE7F3] text-black shadow-[1px_1px_0px_rgba(0,0,0,0.75)]'
-                    : 'bg-[#FAF6EE] hover:bg-pink-100 text-black'
+                    ? 'bg-[#DCF2E6] border border-[#9BD2B4] text-[#0B4326] font-bold'
+                    : 'text-zinc-800 hover:text-zinc-950 hover:bg-stone-200/70'
                 }`}
                 title="Tạo & in phiếu luyện viết thứ tự nét và phiếu từ vựng YCT (PDF A4)"
               >
-                <FileText className="w-3 h-3 text-pink-700" />
-                <span className="hidden md:inline">Tạo File</span>
+                <FileText className="w-3.5 h-3.5" aria-hidden="true" />
+                <span className="hidden md:inline">Tạo file</span>
               </button>
 
               <button
+                type="button"
                 onClick={() => setIsCertModalOpen(true)}
-                className="px-2.5 py-1 rounded-lg border border-black bg-[#FEF08A] hover:bg-amber-300 text-black text-[11px] font-black flex items-center gap-1 cursor-pointer"
+                className="px-2 py-1.5 rounded-lg text-zinc-800 hover:text-[#783204] hover:bg-[#FCECC8]/70 text-xs font-semibold flex items-center gap-1 cursor-pointer transition-colors whitespace-nowrap"
                 title="Bằng khen YCT 1 (Trang 69–70)"
               >
-                <Award className="w-3 h-3 text-amber-700" />
-                <span className="hidden lg:inline">Bằng Khen</span>
+                <Award className="w-3.5 h-3.5" aria-hidden="true" />
+                <span className="hidden lg:inline">Bằng khen</span>
               </button>
-            </div>
+            </nav>
 
-            {/* Nút Đồng bộ Firebase + Trình Chiếu + Tài khoản Giáo viên & Đổi trang */}
+            {/* Sync, Slide Mode, Profile & Portal Switch */}
             <div className="flex items-center gap-1.5 shrink-0">
               <button
+                type="button"
                 onClick={handleManualSyncFirebase}
                 disabled={isSyncingManual}
-                className={`px-2 py-1 rounded-lg border border-black text-[11px] font-black flex items-center gap-1 cursor-pointer ${
-                  syncStatus === 'connected'
-                    ? 'bg-[#DCFCE7] hover:bg-emerald-200 text-black'
-                    : 'bg-[#FAF6EE] hover:bg-amber-100 text-black'
-                }`}
+                className="px-2.5 py-1.5 rounded-lg bg-white hover:bg-stone-100 border border-stone-300 text-xs font-semibold text-zinc-800 flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap"
                 title={`${syncDetail} — Bấm để đồng bộ ngay toàn bộ dữ liệu YCT lên Firebase`}
               >
                 <RefreshCw
-                  className={`w-3 h-3 ${
+                  className={`w-3.5 h-3.5 text-[#146C40] ${
                     isSyncingManual || syncStatus === 'syncing' ? 'animate-spin' : ''
                   }`}
+                  aria-hidden="true"
                 />
-                <span className="hidden lg:inline">Đồng bộ Firebase</span>
+                <span className="hidden xl:inline">Đồng bộ</span>
               </button>
 
               <button
+                type="button"
                 onClick={() => setIsSlideMode(true)}
-                className="px-2.5 py-1 rounded-lg border-[1.5px] border-zinc-900 bg-black text-white hover:bg-zinc-800 text-[11px] font-black flex items-center gap-1 cursor-pointer shadow-[1px_1px_0px_rgba(0,0,0,0.75)]"
+                className="px-2.5 py-1.5 rounded-lg bg-zinc-950 text-white hover:bg-zinc-800 text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap"
                 title="Bật chế độ Trình Chiếu toàn màn hình (ẩn thanh điều hướng)"
               >
-                <Presentation className="w-3.5 h-3.5" />
-                <span>Trình Chiếu</span>
+                <Presentation className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Trình chiếu</span>
               </button>
 
               <button
+                type="button"
                 onClick={() => setIsChangePassOpen(true)}
-                className="px-2 py-1 rounded-lg border border-black bg-white hover:bg-zinc-100 text-[11px] font-black text-zinc-800 flex items-center gap-1 cursor-pointer"
+                className="px-2 py-1.5 rounded-lg border border-stone-300 bg-white hover:bg-stone-100 text-xs font-semibold text-zinc-800 flex items-center gap-1 cursor-pointer transition-colors"
                 title="Đổi mật khẩu hoặc tên giáo viên"
               >
-                <KeyRound className="w-3 h-3 text-emerald-700" />
-                <span className="hidden xl:inline max-w-[90px] truncate">
+                <KeyRound className="w-3.5 h-3.5 text-zinc-600" aria-hidden="true" />
+                <span className="hidden 2xl:inline max-w-[90px] truncate">
                   {teacherSession.teacherName}
                 </span>
               </button>
 
               <button
+                type="button"
                 onClick={onSwitchPortal}
-                className="px-2 py-1 rounded-lg border border-black bg-[#EDE9FE] hover:bg-purple-200 text-[11px] font-black text-purple-950 flex items-center gap-1 cursor-pointer"
+                className="px-2 py-1.5 rounded-lg text-zinc-800 hover:text-zinc-950 hover:bg-stone-200/70 text-xs font-semibold flex items-center gap-1 cursor-pointer transition-colors whitespace-nowrap"
                 title="Quay về màn hình chọn cổng HSK / YCT"
               >
-                <Compass className="w-3 h-3" />
-                <span className="hidden sm:inline">Đổi Trang</span>
+                <Compass className="w-3.5 h-3.5" aria-hidden="true" />
+                <span className="hidden sm:inline">Đổi trang</span>
               </button>
 
               <button
+                type="button"
                 onClick={onLogout}
-                className="p-1 rounded-lg border border-black bg-[#FFE4E6] hover:bg-rose-200 text-rose-950 cursor-pointer"
+                className="p-1.5 rounded-lg text-zinc-700 hover:text-rose-700 hover:bg-rose-50 cursor-pointer transition-colors"
+                aria-label="Đăng xuất khỏi trang YCT"
                 title="Đăng xuất khỏi trang YCT"
               >
-                <LogOut className="w-3.5 h-3.5" />
+                <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             </div>
           </div>
@@ -512,74 +521,75 @@ export const YctPortalApp: React.FC<YctPortalAppProps> = ({
         {/* MÀN HÌNH 1: TRANG CHỦ CHỌN CẤP ĐỘ YCT 1 -> YCT 6 */}
         {/* ================================================================= */}
         {viewMode === 'home' && (
-          <div className="space-y-7">
-            <div className="bg-gradient-to-r from-[#DCFCE7]/55 via-white to-[#FCE7F3]/55 rounded-xl border-[1.5px] border-zinc-900 shadow-[2px_2px_0px_rgba(0,0,0,0.8)] p-5 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-5">
-              <div className="space-y-2.5 max-w-2xl">
-                <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-md bg-white border border-zinc-900 text-xs font-black text-black">
-                  <span>🎈 Tiếng Trung Thiếu Nhi Quốc Tế</span>
-                  <span className="font-hanzi text-sm text-pink-600">标准教程 YCT 1–6</span>
+          <div className="space-y-8">
+            <div className="bg-white rounded-2xl border border-stone-300/95 shadow-[0_6px_20px_-8px_rgba(17,19,21,0.1)] p-6 sm:p-7 flex flex-col md:flex-row items-center justify-between gap-6">
+              <div className="space-y-3 max-w-2xl">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FCECC8] border border-[#E6BE72] text-[#783204] text-xs font-bold">
+                  <span>Tiếng Trung Thiếu Nhi Quốc Tế</span>
+                  <span className="font-hanzi text-sm">标准教程 YCT 1–6</span>
                 </div>
 
-                <h1 className="text-xl sm:text-2xl font-black text-black leading-tight tracking-tight">
-                  Chào mừng <span className="text-emerald-700">{teacherSession.teacherName}</span> và các bé đến với lớp học YCT!
+                <h1 className="text-2xl sm:text-[28px] font-extrabold text-zinc-950 leading-tight tracking-[-0.02em]">
+                  Chào mừng {teacherSession.teacherName} đến với lớp học YCT
                 </h1>
 
-                <p className="text-xs sm:text-sm font-semibold text-zinc-600 leading-relaxed">
-                  Giáo án tương tác từ vựng, hội thoại, truyện tranh, bài hát kèm video, trò chơi nối hình và phiếu luyện viết theo thứ tự nét.
+                <p className="text-sm text-zinc-700 leading-relaxed">
+                  Giáo án tương tác từ vựng, hội thoại, truyện tranh, bài hát kèm video và phiếu luyện viết theo thứ tự nét.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-2 pt-1">
                   <button
+                    type="button"
                     onClick={() => handleSelectLevel('yct1')}
-                    className="cute-btn px-3.5 py-2 rounded-lg bg-[#FEF08A] hover:bg-amber-300 text-black font-black text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#A84805] hover:bg-[#853804] text-white font-bold text-xs sm:text-sm shadow-xs transition-colors cursor-pointer"
                   >
-                    <Sparkles className="w-4 h-4" />
-                    <span>Vào Giáo Án YCT 1 (12 Bài)</span>
+                    <BookOpen className="w-4 h-4" aria-hidden="true" />
+                    <span>Vào giáo án YCT 1 (12 bài)</span>
                   </button>
 
                   <button
+                    type="button"
                     onClick={() => setViewMode('vocab-bank')}
-                    className="cute-btn px-3.5 py-2 rounded-lg bg-white hover:bg-zinc-50 text-black font-black text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-stone-100 text-zinc-900 border border-stone-300 font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
                   >
-                    <BookOpen className="w-4 h-4 text-emerald-700" />
-                    <span>Kho Từ Vựng YCT 1</span>
+                    <Layers className="w-4 h-4 text-[#146C40]" aria-hidden="true" />
+                    <span>Kho từ vựng YCT 1</span>
                   </button>
 
                   <button
+                    type="button"
                     onClick={() => handleOpenStrokeWorksheet()}
-                    className="cute-btn px-3.5 py-2 rounded-lg bg-[#FCE7F3] hover:bg-pink-200 text-black font-black text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-stone-100 text-zinc-900 border border-stone-300 font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
                   >
-                    <FileText className="w-4 h-4 text-pink-700" />
-                    <span>Tạo File YCT</span>
+                    <FileText className="w-4 h-4 text-zinc-700" aria-hidden="true" />
+                    <span>Tạo File A4</span>
                   </button>
                 </div>
               </div>
 
-              <div className="bg-white rounded-xl border-[1.5px] border-zinc-900 shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.8)] p-3.5 text-center space-y-1.5 shrink-0 w-full md:w-52 flex flex-col items-center">
+              <div className="bg-[#F5F4EF] rounded-2xl border border-stone-300/80 p-4 text-center space-y-2 shrink-0 w-full md:w-52 flex flex-col items-center">
                 <YctCustomSlotImage
                   slotKey="home-mascot-banner"
                   title="Hình linh vật trang chủ YCT"
-                  fallbackEmoji="🐼👑🎂"
-                  bgColor="#FEF9C3"
-                  sizeClass="w-20 h-20 rounded-lg"
+                  fallbackEmoji="🐼"
+                  bgColor="#FCECC8"
+                  sizeClass="w-20 h-20 rounded-xl"
                   emojiClass="text-3xl"
                   onRequestEditImage={handleRequestEditImage}
                 />
-                <div className="font-hanzi text-lg text-black">你好！我是星星</div>
-                <p className="text-[11px] font-bold text-zinc-500">
-                  6 Quyển Giáo Trình Chuẩn YCT
-                </p>
+                <div className="font-hanzi text-lg text-zinc-950">你好！我是星星</div>
+                <p className="text-xs font-medium text-zinc-700">6 quyển giáo trình chuẩn YCT</p>
               </div>
             </div>
 
             {/* 6 Cấp độ YCT (YCT 1 -> YCT 6) */}
-            <div className="space-y-3">
+            <div className="space-y-3.5">
               <div>
-                <h2 className="text-xl font-black text-black">
-                  🌈 Chọn Cấp Độ Giáo Trình YCT (YCT 1 – YCT 6)
+                <h2 className="text-lg font-bold text-zinc-950">
+                  Cấp độ giáo trình YCT (YCT 1 – YCT 6)
                 </h2>
-                <p className="text-xs font-bold text-zinc-600">
-                  Bấm vào từng cấp độ để mở bài học · Bấm biểu tượng 📷 trên hình để đổi ảnh đại diện cấp độ
+                <p className="text-xs font-medium text-zinc-700">
+                  Chọn cấp độ để mở lộ trình bài học hoặc bấm vào biểu tượng ảnh để tùy chỉnh ảnh đại diện
                 </p>
               </div>
 
@@ -590,50 +600,56 @@ export const YctPortalApp: React.FC<YctPortalAppProps> = ({
                     <div
                       key={lvl.id}
                       onClick={() => handleSelectLevel(lvl.id)}
-                      className="cute-card p-5 flex flex-col justify-between gap-3.5 cursor-pointer bg-white hover:bg-[#FFFDF7]"
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          handleSelectLevel(lvl.id);
+                        }
+                      }}
+                      className="group bg-white rounded-2xl border border-stone-300/95 p-5 flex flex-col justify-between gap-4 cursor-pointer shadow-[0_4px_14px_-6px_rgba(17,19,21,0.09)] hover:border-[#A84805] hover:shadow-[0_12px_26px_-10px_rgba(168,72,5,0.16)] transition-[border-color,box-shadow]"
                     >
-                      <div className="space-y-2.5">
+                      <div className="space-y-3">
                         <div className="flex items-center justify-between gap-2">
                           <YctCustomSlotImage
                             slotKey={`level-icon:${lvl.id}`}
                             title={`Hình đại diện ${lvl.title}`}
                             fallbackEmoji={lvl.mascotEmoji}
-                            bgColor="#FEF9C3"
-                            sizeClass="w-14 h-14 rounded-lg"
+                            bgColor="#FCECC8"
+                            sizeClass="w-14 h-14 rounded-xl"
                             emojiClass="text-2xl"
                             onRequestEditImage={handleRequestEditImage}
                           />
                           <div className="text-right">
-                            <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#FEF08A] border border-black text-[11px] font-black text-black">
+                            <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#FCECC8] border border-[#E6BE72] text-[#783204] text-xs font-bold">
                               {lvl.badge}
                             </span>
-                            <span className="block text-[11px] font-bold text-zinc-500 mt-1">
+                            <span className="block text-xs font-medium text-zinc-600 mt-1 tabular-nums">
                               {lvl.yctExamLevel} · {lvl.hoursRange}
                             </span>
                           </div>
                         </div>
 
                         <div>
-                          <h3 className="text-lg font-black text-black flex items-center gap-2">
+                          <h3 className="text-base font-bold text-zinc-950 flex items-center gap-2 group-hover:text-[#783204] transition-colors">
                             <span>{lvl.title}</span>
                             <span className="font-hanzi text-base text-zinc-600">
                               ({lvl.titleZh})
                             </span>
                           </h3>
-                          <p className="text-xs font-bold text-zinc-600 mt-1 leading-relaxed">
+                          <p className="text-xs text-zinc-700 mt-1 leading-relaxed">
                             {lvl.subtitle}
                           </p>
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-between pt-2 border-t border-black/10">
-                        <span className="text-xs font-black text-emerald-800">
-                          📚 {lvlLessons.length} bài học
+                      <div className="flex items-center justify-between pt-3 border-t border-stone-200">
+                        <span className="text-xs font-semibold text-zinc-700 tabular-nums">
+                          {lvlLessons.length} bài học
                         </span>
-                        <span
-                          className={`px-3 py-1 rounded-xl ${lvl.themeColor} border-[1.5px] border-zinc-900 shadow-[1px_1px_0px_rgba(0,0,0,0.75)] text-xs font-black text-black`}
-                        >
-                          Vào lớp YCT {lvl.bookNumber} →
+                        <span className="text-xs font-bold text-[#A84805]">
+                          Mở YCT {lvl.bookNumber} →
                         </span>
                       </div>
                     </div>
@@ -642,63 +658,69 @@ export const YctPortalApp: React.FC<YctPortalAppProps> = ({
               </div>
             </div>
 
-            {/* Danh sách nhanh 12 Bài học YCT 1 ngay trên Trang chủ */}
-            <div className="bg-white rounded-xl border-[1.5px] border-zinc-900 shadow-[2px_2px_0px_rgba(0,0,0,0.8)] p-5 sm:p-6 space-y-4">
-              <div className="flex items-center gap-2.5 border-b-2 border-black/10 pb-3">
-                <div className="w-10 h-10 rounded-lg bg-[#DCFCE7] border-[1.5px] border-zinc-900 flex items-center justify-center text-xl shadow-[1px_1px_0px_rgba(0,0,0,0.75)]">
-                  📗
+            {/* Danh sách nhanh 12 Bài học YCT 1 */}
+            <div className="bg-white rounded-2xl border border-stone-200/90 p-5 sm:p-6 space-y-4">
+              <div className="flex items-center gap-3 pb-3 border-b border-stone-100">
+                <div className="w-9 h-9 rounded-xl bg-[#EAF6EF] text-[#1B7A4B] flex items-center justify-center shrink-0">
+                  <BookOpen className="w-4 h-4" aria-hidden="true" />
                 </div>
                 <div>
-                  <h2 className="text-lg font-black text-black">
-                    Mục Lục Giáo Án Chuẩn YCT 1 (Đầy đủ 12 Bài · Trang 6–70)
+                  <h2 className="text-base font-semibold text-zinc-900">
+                    Mục lục giáo án YCT 1 (12 bài · Trang 6–70)
                   </h2>
-                  <p className="text-xs font-bold text-zinc-500">
-                    Bấm vào bài học để mở giáo án, hoặc bấm nút 🃏 để xem ngay Flashcard bài đó!
+                  <p className="text-xs text-zinc-500">
+                    Chọn bài học để mở giáo án hoặc bấm nút thẻ để mở nhanh bộ flashcard
                   </p>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {ALL_YCT_LESSONS.filter((l) => l.levelId === 'yct1').map((les) => (
                   <div
                     key={les.id}
                     onClick={() => handleEnterLesson(les)}
-                    className="cute-card p-3.5 flex flex-col justify-between gap-2.5 cursor-pointer hover:bg-amber-50/40"
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        handleEnterLesson(les);
+                      }
+                    }}
+                    className="group rounded-xl border border-stone-200/80 p-3.5 flex items-start justify-between gap-2.5 cursor-pointer bg-[#F7F7F4]/50 hover:bg-white hover:border-[#B45309]/40 transition-[border-color,background-color]"
                   >
-                    <div className="flex items-start justify-between gap-2.5">
-                      <div className="flex items-center gap-2.5">
-                        <YctCustomSlotImage
-                          slotKey={`lesson-banner:${les.id}`}
-                          title={`Hình Bài ${les.lessonNumber}: ${les.titleVi}`}
-                          fallbackEmoji={les.themeEmoji}
-                          bgColor={les.themeColor}
-                          sizeClass="w-12 h-12 rounded-lg"
-                          emojiClass="text-lg"
-                          badgeLabel={`Bài ${les.lessonNumber}`}
-                          onRequestEditImage={handleRequestEditImage}
-                        />
-                        <div>
-                          <div className="text-xl font-hanzi text-black">{les.titleZh}</div>
-                          <div className="text-[11px] font-mono font-bold text-emerald-800">
-                            {les.titlePinyin}
-                          </div>
-                          <div className="text-xs font-black text-zinc-800">{les.titleVi}</div>
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <YctCustomSlotImage
+                        slotKey={`lesson-banner:${les.id}`}
+                        title={`Hình Bài ${les.lessonNumber}: ${les.titleVi}`}
+                        fallbackEmoji={les.themeEmoji}
+                        bgColor={les.themeColor}
+                        sizeClass="w-12 h-12 rounded-xl"
+                        emojiClass="text-lg"
+                        badgeLabel={`Bài ${les.lessonNumber}`}
+                        onRequestEditImage={handleRequestEditImage}
+                      />
+                      <div className="min-w-0">
+                        <div className="text-lg font-hanzi text-zinc-900 truncate">{les.titleZh}</div>
+                        <div className="text-xs font-medium text-[#1B7A4B] truncate">
+                          {les.titlePinyin}
                         </div>
+                        <div className="text-xs text-zinc-600 truncate">{les.titleVi}</div>
                       </div>
-
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          if (les.vocabItems[0]) {
-                            handleOpenFlashcard(les.vocabItems[0], les.vocabItems);
-                          }
-                        }}
-                        className="cute-btn px-2 py-1 rounded-xl bg-[#FCE7F3] text-[10px] font-black text-black shrink-0"
-                      >
-                        🃏 {les.vocabItems.length} thẻ
-                      </button>
                     </div>
+
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        if (les.vocabItems[0]) {
+                          handleOpenFlashcard(les.vocabItems[0], les.vocabItems);
+                        }
+                      }}
+                      className="px-2 py-1 rounded-lg bg-white hover:bg-[#FEF6E6] border border-stone-200 text-xs font-medium text-zinc-700 hover:text-[#92400E] shrink-0 transition-colors cursor-pointer tabular-nums"
+                    >
+                      {les.vocabItems.length} thẻ
+                    </button>
                   </div>
                 ))}
               </div>
@@ -1070,41 +1092,46 @@ export const YctPortalApp: React.FC<YctPortalAppProps> = ({
         )}
       </main>
 
-      {/* Kid Footer */}
+      {/* Footer */}
       {!isSlideMode && (
-        <footer className="border-t-[1.5px] border-zinc-900 bg-[#FFFDF7] py-5 text-xs font-bold text-zinc-600 mt-8">
+        <footer className="border-t border-stone-200/90 bg-white/80 py-5 text-xs text-zinc-500 mt-10">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2.5">
               <RanxiuLogo size="sm" />
-              <span>· Giáo trình chuẩn YCT 1–6 (Độc lập với cổng HSK)</span>
+              <span className="text-stone-300" aria-hidden="true">|</span>
+              <span>Giáo trình chuẩn YCT 1–6</span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5 text-[11px]">
-              <div
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border border-black font-bold ${
-                  syncStatus === 'connected'
-                    ? 'bg-[#DCFCE7] text-black'
-                    : syncStatus === 'syncing' || syncStatus === 'connecting'
-                    ? 'bg-[#FAF6EE] text-black'
-                    : 'bg-zinc-100 text-zinc-700'
-                }`}
-              >
-                <Cloud className="w-3.5 h-3.5" />
+            <div className="flex flex-wrap items-center gap-2.5 text-xs">
+              <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#F7F7F4] border border-stone-200 text-zinc-600 font-medium">
+                <span
+                  aria-hidden="true"
+                  className={`w-2 h-2 rounded-full ${
+                    syncStatus === 'connected'
+                      ? 'bg-[#1B7A4B]'
+                      : syncStatus === 'syncing' || syncStatus === 'connecting'
+                      ? 'bg-amber-500'
+                      : 'bg-zinc-400'
+                  }`}
+                />
+                <Cloud className="w-3.5 h-3.5 text-zinc-400" aria-hidden="true" />
                 <span>{syncDetail}</span>
               </div>
 
               <button
+                type="button"
                 onClick={handleManualSyncFirebase}
                 disabled={isSyncingManual}
-                className="cute-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#FCE7F3] hover:bg-pink-200 text-black border border-black font-black text-[11px] cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white hover:bg-stone-100 text-zinc-700 border border-stone-200 font-medium transition-colors cursor-pointer disabled:opacity-50"
                 title="Đẩy toàn bộ giáo trình YCT, hình ảnh, video & audio hội thoại/bài thi lên Cloud Firestore"
               >
                 <RefreshCw
                   className={`w-3 h-3 ${
                     isSyncingManual || syncStatus === 'syncing' ? 'animate-spin' : ''
                   }`}
+                  aria-hidden="true"
                 />
-                <span>Đồng bộ Firebase</span>
+                <span>Đồng bộ</span>
               </button>
             </div>
           </div>
