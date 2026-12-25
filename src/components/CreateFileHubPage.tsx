@@ -353,38 +353,41 @@ export const CreateFileHubPage: React.FC<CreateFileHubPageProps> = ({
   ];
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto tab-panel-fade">
-      {/* Header Banner */}
-      <div className="bg-white border-[1.5px] border-zinc-900 rounded-xl p-5 sm:p-6 shadow-[2px_2px_0px_rgba(0,0,0,0.8)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="space-y-1.5">
+    <div className="space-y-8 max-w-5xl mx-auto tab-panel-fade">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-stone-200">
+        <div className="space-y-2.5">
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-1.5 text-xs font-extrabold text-zinc-600 hover:text-black transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 hover:text-zinc-900 transition-colors cursor-pointer"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
+            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
             <span>{isYct ? 'Quay lại trang YCT' : 'Quay lại trang chủ'}</span>
           </button>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3.5">
             <div
-              className={`w-11 h-11 rounded-lg border-[1.5px] border-zinc-900 flex items-center justify-center shadow-[1px_1px_0px_rgba(0,0,0,0.8)] shrink-0 ${
-                isYct ? 'bg-[#FEF08A]' : 'bg-[#DCFCE7]'
+              className={`w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 ${
+                isYct
+                  ? 'bg-[#FEF6E6] border-[#F3D9A4] text-[#B45309]'
+                  : 'bg-[#EAF6EF] border-[#C3E6D2] text-[#1B7A4B]'
               }`}
             >
-              <FileText className="w-5 h-5 text-black" />
+              <FileText className="w-5 h-5" aria-hidden="true" />
             </div>
             <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-xl sm:text-2xl font-black text-black tracking-tight">
-                  {isYct ? 'Tạo File YCT' : 'Tạo File'}
+              <div className="flex flex-wrap items-center gap-2.5">
+                <h1 className="text-xl sm:text-2xl font-bold text-zinc-900 tracking-[-0.02em]">
+                  {isYct ? 'Tạo File YCT' : 'Tạo File Luyện Viết & Từ Vựng'}
                 </h1>
-                <span className="px-2 py-0.5 rounded-md bg-[#FCE7F3] border border-zinc-900 text-[11px] font-black text-black">
-                  5 Mẫu In PDF A4
+                <span className="px-2.5 py-0.5 rounded-full bg-[#F1F0EA] text-zinc-600 text-xs font-medium">
+                  5 mẫu A4
                 </span>
               </div>
-              <p className="text-xs sm:text-sm font-semibold text-zinc-600 mt-0.5">
-                生成练习本 — Tạo phiếu luyện viết chữ Hán theo thứ tự nét &amp; bộ phiếu học từ vựng sắc nét, in miễn phí ngay trên trình duyệt.
+              <p className="text-sm text-zinc-500 mt-0.5">
+                <span className="font-hanzi text-zinc-700 mr-1.5">生成练习本</span>
+                Tạo phiếu tập viết theo thứ tự nét và phiếu kiểm tra từ vựng, xuất PDF in sắc nét ngay trên trình duyệt.
               </p>
             </div>
           </div>
@@ -392,9 +395,10 @@ export const CreateFileHubPage: React.FC<CreateFileHubPageProps> = ({
       </div>
 
       {/* Category 1: Mẫu chữ Hán */}
-      <section className="space-y-3.5">
-        <div className="bg-zinc-900 text-white rounded-lg px-4 py-2 text-center text-sm font-black tracking-wide shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.3)]">
-          Mẫu chữ Hán
+      <section className="space-y-4">
+        <div className="flex items-center justify-between">
+          <h2 className="text-base font-semibold text-zinc-900">Mẫu luyện viết chữ Hán</h2>
+          <span className="text-xs text-zinc-400">2 mẫu</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -403,25 +407,21 @@ export const CreateFileHubPage: React.FC<CreateFileHubPageProps> = ({
               key={tpl.id}
               type="button"
               onClick={() => handleOpenTemplate(tpl.id)}
-              className="cute-card p-4 text-left flex flex-col gap-3.5 bg-white hover:bg-[#FFFDF7] cursor-pointer group"
+              className="group bg-white rounded-2xl border border-stone-200/90 p-4 text-left flex flex-col gap-4 shadow-[0_1px_2px_rgba(24,24,27,0.03)] hover:border-[#1B7A4B]/45 hover:shadow-[0_10px_24px_-12px_rgba(24,24,27,0.1)] transition-[border-color,box-shadow] cursor-pointer"
             >
-              <div className="w-full h-56 rounded-lg bg-[#FAF6EE] border border-black/15 p-3 overflow-hidden group-hover:border-black/40 transition-colors">
+              <div className="w-full h-56 rounded-xl bg-[#F7F7F4] border border-stone-200/70 p-3 overflow-hidden">
                 {tpl.thumb}
               </div>
 
-              <div className="flex items-start justify-between gap-3">
+              <div className="flex items-start justify-between gap-3 px-1">
                 <div className="space-y-1">
-                  <h3 className="text-base font-black text-black group-hover:text-emerald-800 transition-colors">
+                  <h3 className="text-base font-semibold text-zinc-900 group-hover:text-[#115232] transition-colors">
                     {tpl.title}
                   </h3>
-                  <p className="text-xs font-medium text-zinc-600 leading-relaxed">
-                    {tpl.desc}
-                  </p>
+                  <p className="text-xs text-zinc-500 leading-relaxed">{tpl.desc}</p>
                 </div>
-                <span
-                  className={`p-2 rounded-lg border-[1.5px] border-zinc-900 ${tpl.accent} shrink-0 transition-transform group-hover:translate-x-0.5`}
-                >
-                  <ArrowRight className="w-4 h-4 text-black" />
+                <span className="w-8 h-8 rounded-lg bg-[#F7F7F4] group-hover:bg-[#EAF6EF] text-zinc-500 group-hover:text-[#1B7A4B] flex items-center justify-center shrink-0 transition-colors">
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </span>
               </div>
             </button>
@@ -430,9 +430,10 @@ export const CreateFileHubPage: React.FC<CreateFileHubPageProps> = ({
       </section>
 
       {/* Category 2: Mẫu từ vựng */}
-      <section className="space-y-3.5">
-        <div className="bg-zinc-900 text-white rounded-lg px-4 py-2 text-center text-sm font-black tracking-wide shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.3)]">
-          Mẫu từ vựng
+      <section className="space-y-4">
+        <div className="flex items-center justify-between">
+          <h2 className="text-base font-semibold text-zinc-900">Mẫu phiếu từ vựng</h2>
+          <span className="text-xs text-zinc-400">3 mẫu</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -441,25 +442,21 @@ export const CreateFileHubPage: React.FC<CreateFileHubPageProps> = ({
               key={tpl.id}
               type="button"
               onClick={() => handleOpenTemplate(tpl.id)}
-              className="cute-card p-4 text-left flex flex-col gap-3.5 bg-white hover:bg-[#FFFDF7] cursor-pointer group"
+              className="group bg-white rounded-2xl border border-stone-200/90 p-4 text-left flex flex-col gap-4 shadow-[0_1px_2px_rgba(24,24,27,0.03)] hover:border-[#1B7A4B]/45 hover:shadow-[0_10px_24px_-12px_rgba(24,24,27,0.1)] transition-[border-color,box-shadow] cursor-pointer"
             >
-              <div className="w-full h-56 rounded-lg bg-[#FAF6EE] border border-black/15 p-3 overflow-hidden group-hover:border-black/40 transition-colors">
+              <div className="w-full h-56 rounded-xl bg-[#F7F7F4] border border-stone-200/70 p-3 overflow-hidden">
                 {tpl.thumb}
               </div>
 
-              <div className="flex items-start justify-between gap-2.5 flex-1">
+              <div className="flex items-start justify-between gap-2.5 flex-1 px-1">
                 <div className="space-y-1">
-                  <h3 className="text-sm sm:text-base font-black text-black group-hover:text-emerald-800 transition-colors">
+                  <h3 className="text-sm sm:text-base font-semibold text-zinc-900 group-hover:text-[#115232] transition-colors">
                     {tpl.title}
                   </h3>
-                  <p className="text-xs font-medium text-zinc-600 leading-relaxed">
-                    {tpl.desc}
-                  </p>
+                  <p className="text-xs text-zinc-500 leading-relaxed">{tpl.desc}</p>
                 </div>
-                <span
-                  className={`p-2 rounded-lg border-[1.5px] border-zinc-900 ${tpl.accent} shrink-0 transition-transform group-hover:translate-x-0.5`}
-                >
-                  <ArrowRight className="w-4 h-4 text-black" />
+                <span className="w-8 h-8 rounded-lg bg-[#F7F7F4] group-hover:bg-[#EAF6EF] text-zinc-500 group-hover:text-[#1B7A4B] flex items-center justify-center shrink-0 transition-colors">
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </span>
               </div>
             </button>

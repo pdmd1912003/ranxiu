@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Check, ChevronRight, FileText } from 'lucide-react';
+import { ArrowRight, Check, ChevronRight, FileText, Volume2 } from 'lucide-react';
 import { LEVELS } from '../data/curriculumData';
 import { LevelId, Lesson } from '../types';
 import { HanziClickable } from './HanziClickable';
@@ -19,61 +19,73 @@ export const LevelSelector: React.FC<LevelSelectorProps> = ({
   onShowStroke,
 }) => {
   return (
-    <div className="space-y-6 max-w-5xl mx-auto">
-      {/* Header Banner */}
-      <div className="bg-white border-[1.5px] border-zinc-900 rounded-xl p-5 sm:p-6 shadow-[2px_2px_0px_rgba(0,0,0,0.85)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-lg bg-[#DCFCE7] border-[1.5px] border-zinc-900 flex items-center justify-center font-hanzi text-2xl text-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)] shrink-0">
+    <div className="space-y-8 max-w-5xl mx-auto">
+      {/* Page Header */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-stone-300">
+        <div className="flex items-center gap-4">
+          <div className="w-12 h-12 rounded-xl bg-[#DCF2E6] border border-[#9BD2B4] flex items-center justify-center font-hanzi text-2xl text-[#0B4326] shrink-0">
             汉
           </div>
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-xl sm:text-2xl font-black text-black tracking-tight">
-                Giáo Trình Tiếng Trung HSK
-              </h1>
-              <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#FCE7F3] text-black border border-black">
-                Lộ trình chuẩn
-              </span>
-            </div>
+          <div className="space-y-0.5">
+            <h1 className="text-2xl sm:text-[28px] font-extrabold text-zinc-950 tracking-[-0.02em]">
+              Giáo Trình Tiếng Trung HSK
+            </h1>
+            <p className="text-sm text-zinc-700 font-medium">
+              Lộ trình chuẩn từ Pinyin nền tảng đến HSK 1–6
+            </p>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 shrink-0">
           <button
+            type="button"
             onClick={onOpenStrokeWorksheet}
-            className="cute-btn px-4 py-2.5 bg-[#FCE7F3] hover:bg-pink-200 text-black font-extrabold text-xs sm:text-sm rounded-lg flex items-center gap-2"
+            className="inline-flex items-center gap-2 px-3.5 py-2 bg-white hover:bg-stone-100 text-zinc-900 font-semibold text-xs sm:text-sm rounded-xl border border-stone-300 shadow-xs transition-colors cursor-pointer"
           >
-            <FileText className="w-4 h-4" />
-            <span>Tạo File</span>
+            <FileText className="w-4 h-4 text-zinc-700" aria-hidden="true" />
+            <span>Tạo File A4</span>
           </button>
 
           <button
+            type="button"
             onClick={onOpenPinyinChart}
-            className="cute-btn px-4 py-2.5 bg-[#DCFCE7] hover:bg-emerald-200 text-black font-extrabold text-xs sm:text-sm rounded-lg flex items-center gap-2"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-[#146C40] hover:bg-[#0E5431] text-white font-bold text-xs sm:text-sm rounded-xl shadow-xs transition-colors cursor-pointer"
           >
+            <Volume2 className="w-4 h-4" aria-hidden="true" />
             <span>Bảng Phát Âm Pinyin</span>
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
       </div>
 
       {/* Levels List */}
-      <div className="space-y-4">
-        {LEVELS.map((lvl, idx) => {
+      <div className="space-y-3">
+        {LEVELS.map((lvl) => {
           const isCompleted = lvl.progressPercent === 100;
           const isStudying = lvl.status === 'Đang học';
-          const iconBg = idx % 2 === 0 ? 'bg-[#DCFCE7]' : 'bg-[#FCE7F3]';
 
           return (
             <div
               key={lvl.id}
               onClick={() => onSelectLevel(lvl.id)}
-              className="cute-card p-5 sm:p-6 cursor-pointer group hover:bg-[#FAF6EE]/60 transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5"
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  onSelectLevel(lvl.id);
+                }
+              }}
+              className="group bg-white rounded-2xl border border-stone-300/95 p-5 sm:p-6 shadow-[0_4px_14px_-6px_rgba(17,19,21,0.09),0_1px_2px_rgba(17,19,21,0.05)] hover:border-[#146C40] hover:shadow-[0_12px_26px_-10px_rgba(20,108,64,0.16)] transition-[border-color,box-shadow,background-color] duration-200 cursor-pointer flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5"
             >
-              <div className="flex items-start sm:items-center gap-4 sm:gap-5 w-full sm:w-auto">
-                {/* Chinese Code Box (Left side: 拼音, 1级, 2级...) */}
+              <div className="flex items-start sm:items-center gap-4 sm:gap-5 w-full sm:w-auto min-w-0">
+                {/* Chinese Code Box */}
                 <div
-                  className={`w-14 h-14 sm:w-16 sm:h-16 rounded-lg border-[1.5px] border-zinc-900 ${iconBg} flex items-center justify-center font-hanzi font-normal text-xl sm:text-2xl text-black shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.85)] shrink-0 group-hover:scale-105 transition-transform`}
+                  className={`w-14 h-14 sm:w-16 sm:h-16 rounded-xl border flex items-center justify-center font-hanzi font-normal text-xl sm:text-2xl shrink-0 transition-colors ${
+                    isCompleted || isStudying
+                      ? 'bg-[#DCF2E6] border-[#9BD2B4] text-[#0B4326]'
+                      : 'bg-[#EFECE4] border-stone-300 text-zinc-900 group-hover:border-[#9BD2B4] group-hover:bg-[#DCF2E6]/70'
+                  }`}
                 >
                   <HanziClickable
                     text={lvl.code}
@@ -82,83 +94,85 @@ export const LevelSelector: React.FC<LevelSelectorProps> = ({
                 </div>
 
                 {/* Level Details */}
-                <div className="space-y-2 flex-1">
-                  {/* Title & Badges */}
+                <div className="space-y-2 flex-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-lg sm:text-xl font-black text-black">
+                    <h2 className="text-base sm:text-lg font-bold text-zinc-950 tracking-[-0.01em] group-hover:text-[#0B4326] transition-colors">
                       {lvl.title}
-                    </h3>
+                    </h2>
 
-                    {/* Level Tag Pill */}
-                    <span className="px-2.5 py-0.5 rounded-md text-[11px] font-bold border border-black bg-[#FAF6EE] text-black">
+                    <span className="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-[#EFECE4] border border-stone-300/70 text-zinc-800">
                       {lvl.badge}
                     </span>
 
-                    {/* Studying Tag */}
                     {isStudying && (
-                      <span className="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-[#FCE7F3] text-black border border-black">
+                      <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#DCF2E6] border border-[#9BD2B4] text-[#0B4326]">
                         Đang học
                       </span>
                     )}
 
-                    {/* Completed Tag */}
                     {isCompleted && (
-                      <span className="sm:hidden px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#DCFCE7] text-black flex items-center gap-1 border border-black">
-                        <Check className="w-3 h-3 stroke-[3]" /> Hoàn thành
+                      <span className="sm:hidden inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#DCF2E6] border border-[#9BD2B4] text-[#0B4326]">
+                        <Check className="w-3 h-3" aria-hidden="true" />
+                        <span>Hoàn thành</span>
                       </span>
                     )}
                   </div>
 
-                  {/* Tags / Pills bar */}
-                  <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                  {/* Metadata Tags */}
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-zinc-700">
                     {lvl.tags.map((tag, tIdx) => (
-                      <span
-                        key={tIdx}
-                        className="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-white text-zinc-800 border border-black/35"
-                      >
-                        {tag}
+                      <span key={tIdx} className="inline-flex items-center gap-1.5">
+                        {tIdx > 0 && (
+                          <span className="w-1 h-1 rounded-full bg-stone-400" aria-hidden="true" />
+                        )}
+                        <span>{tag}</span>
                       </span>
                     ))}
                   </div>
 
-                  {/* Progress Line */}
-                  <div className="w-full max-w-md pt-1.5 flex items-center gap-3">
-                    <div className="flex-1 h-2 bg-[#FAF6EE] rounded-full border border-black/30 overflow-hidden">
+                  {/* Subtle Progress Line */}
+                  <div className="w-full max-w-sm pt-1 flex items-center gap-3">
+                    <div className="flex-1 h-2 bg-[#E6E4DC] rounded-full overflow-hidden">
                       <div
-                        className={`h-full transition-all duration-300 ${
-                          isCompleted || isStudying ? 'bg-emerald-400' : 'bg-transparent'
+                        className={`h-full rounded-full transition-[width] duration-300 ${
+                          isCompleted || isStudying ? 'bg-[#146C40]' : 'bg-transparent'
                         }`}
                         style={{ width: `${lvl.progressPercent}%` }}
                       />
                     </div>
-                    <span className="text-[10px] font-bold text-zinc-500 whitespace-nowrap">
-                      {isCompleted ? '100%' : isStudying ? `${lvl.progressPercent}%` : 'Chưa bắt đầu'}
+                    <span className="text-xs font-semibold text-zinc-600 tabular-nums whitespace-nowrap">
+                      {isCompleted
+                        ? '100%'
+                        : isStudying
+                        ? `${lvl.progressPercent}%`
+                        : 'Chưa bắt đầu'}
                     </span>
                   </div>
                 </div>
               </div>
 
-              {/* Right CTA Button */}
-              <div className="shrink-0 self-end sm:self-center">
+              {/* Right CTA */}
+              <div className="shrink-0 self-end sm:self-center flex items-center gap-2.5">
                 {isCompleted ? (
-                  <div className="flex items-center gap-2">
-                    <span className="hidden sm:flex px-3.5 py-1.5 rounded-lg text-xs font-black bg-[#DCFCE7] text-black items-center gap-1 border-[1.5px] border-zinc-900 shadow-[1px_1px_0px_rgba(0,0,0,0.85)]">
-                      <Check className="w-3.5 h-3.5 stroke-[3]" /> Hoàn thành
+                  <>
+                    <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-[#DCF2E6] border border-[#9BD2B4] text-[#0B4326]">
+                      <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Hoàn thành</span>
                     </span>
-                    <div className="w-9 h-9 rounded-lg border-[1.5px] border-zinc-900 flex items-center justify-center bg-white shadow-[1px_1px_0px_rgba(0,0,0,0.85)] group-hover:bg-[#FCE7F3]">
-                      <ChevronRight className="w-5 h-5 text-black" />
-                    </div>
-                  </div>
+                    <span className="w-9 h-9 rounded-xl border border-stone-300 flex items-center justify-center text-zinc-700 group-hover:text-[#146C40] group-hover:border-[#9BD2B4] group-hover:bg-[#DCF2E6]/60 transition-colors">
+                      <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                    </span>
+                  </>
                 ) : isStudying ? (
-                  <button className="cute-btn px-5 py-2.5 bg-[#DCFCE7] hover:bg-emerald-200 text-black font-extrabold text-xs sm:text-sm rounded-lg flex items-center gap-1.5">
-                    <span>Vào học</span>
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
+                  <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#DCF2E6] border border-[#9BD2B4] text-[#0B4326] group-hover:bg-[#146C40] group-hover:border-[#146C40] group-hover:text-white font-bold text-xs sm:text-sm transition-colors">
+                    <span>Tiếp tục học</span>
+                    <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                  </span>
                 ) : (
-                  <button className="cute-btn px-4 py-2 bg-white hover:bg-[#FAF6EE] text-black font-extrabold text-xs rounded-lg flex items-center gap-1 border-2 border-black">
-                    <span>Vào học</span>
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
+                  <span className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-[#EFECE4] border border-stone-300 text-zinc-900 group-hover:bg-stone-200 font-semibold text-xs sm:text-sm transition-colors">
+                    <span>Mở lộ trình</span>
+                    <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                  </span>
                 )}
               </div>
             </div>

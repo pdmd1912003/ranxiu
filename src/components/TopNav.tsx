@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Volume2, PlusCircle, Presentation, KeyRound, LogOut, FileText } from 'lucide-react';
+import { Volume2, PlusCircle, Presentation, KeyRound, LogOut, FileText, User } from 'lucide-react';
 import { LevelId } from '../types';
 import { RanxiuLogo } from './RanxiuLogo';
 
@@ -50,91 +50,87 @@ export const TopNav: React.FC<TopNavProps> = ({
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const navLinkClass = (active: boolean) =>
+    `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[13px] font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+      active
+        ? 'bg-[#DCF2E6] text-[#0B4326] border border-[#9BD2B4]/80'
+        : 'text-zinc-700 hover:text-zinc-950 hover:bg-stone-200/70'
+    }`;
+
   return (
     <header
-      className={`sticky top-0 z-40 bg-[#fbfbf9]/95 backdrop-blur-md border-b-2 border-black transition-all duration-200 ${
+      className={`sticky top-0 z-40 bg-[#F7F6F1]/90 backdrop-blur-md border-b border-stone-300/90 transition-[transform,opacity] duration-200 ${
         isHiddenOnScroll
           ? '-translate-y-full opacity-0 pointer-events-none'
           : 'translate-y-0 opacity-100'
       }`}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-13 flex items-center justify-between gap-4">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
         {/* Brand: Ranxiu */}
         <button
+          type="button"
           onClick={onGoHome}
-          className="flex items-center text-left group focus:outline-none shrink-0"
-          aria-label="Ranxiu"
+          className="flex items-center text-left group shrink-0 cursor-pointer rounded-lg"
+          aria-label="Ranxiu — Trang chủ HSK"
         >
           <RanxiuLogo size="md" />
         </button>
 
         {/* Navigation links */}
-        <nav className="hidden lg:flex items-center gap-1 text-xs font-bold text-zinc-700 shrink-0">
+        <nav aria-label="Điều hướng HSK" className="hidden lg:flex items-center gap-0.5 shrink-0">
           <button
+            type="button"
             onClick={onGoHome}
-            className={`px-2.5 py-1 rounded-xl transition-all whitespace-nowrap ${
-              currentView === 'curriculum'
-                ? 'bg-[#DCFCE7] text-black border border-black'
-                : 'hover:bg-[#FAF6EE] text-zinc-700'
-            }`}
+            className={navLinkClass(currentView === 'curriculum')}
           >
-            Các Cấp Độ
+            Cấp độ
           </button>
 
           <button
+            type="button"
             onClick={onOpenPinyinChart}
-            className={`flex items-center gap-1 px-2.5 py-1 rounded-xl transition-all whitespace-nowrap ${
-              currentView === 'pinyin-chart'
-                ? 'bg-[#DCFCE7] text-black border border-black'
-                : 'hover:bg-[#FAF6EE] text-zinc-700'
-            }`}
+            className={navLinkClass(currentView === 'pinyin-chart')}
           >
-            <Volume2 className="w-3.5 h-3.5 shrink-0" />
+            <Volume2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span>Pinyin</span>
           </button>
 
           <button
+            type="button"
             onClick={() => onSelectLevel('hsk1')}
-            className={`px-2.5 py-1 rounded-xl transition-all whitespace-nowrap ${
+            className={navLinkClass(
               (currentView === 'lesson-tree' || currentView === 'lesson') && activeLevelId === 'hsk1'
-                ? 'bg-[#DCFCE7] text-black border border-black'
-                : 'hover:bg-[#FAF6EE] text-zinc-700'
-            }`}
+            )}
           >
             HSK 1
           </button>
 
           <button
+            type="button"
             onClick={() => onSelectLevel('hsk2')}
-            className={`px-2.5 py-1 rounded-xl transition-all whitespace-nowrap ${
+            className={navLinkClass(
               (currentView === 'lesson-tree' || currentView === 'lesson') && activeLevelId === 'hsk2'
-                ? 'bg-[#DCFCE7] text-black border border-black'
-                : 'hover:bg-[#FAF6EE] text-zinc-700'
-            }`}
+            )}
           >
             HSK 2
           </button>
 
           <button
+            type="button"
             onClick={() => onSelectLevel('hsk3')}
-            className={`px-2.5 py-1 rounded-xl transition-all whitespace-nowrap ${
+            className={navLinkClass(
               (currentView === 'lesson-tree' || currentView === 'lesson') && activeLevelId === 'hsk3'
-                ? 'bg-[#DCFCE7] text-black border border-black'
-                : 'hover:bg-[#FAF6EE] text-zinc-700'
-            }`}
+            )}
           >
-            HSK 3-6
+            HSK 3–6
           </button>
 
           <button
+            type="button"
             onClick={onOpenStrokeWorksheet}
-            className={`flex items-center gap-1 px-2.5 py-1.5 rounded-xl transition-all whitespace-nowrap ${
-              currentView === 'stroke-worksheet'
-                ? 'bg-[#FCE7F3] text-black border border-black shadow-[1.5px_1.5px_0px_#000]'
-                : 'hover:bg-[#FAF6EE] text-zinc-700'
-            }`}
+            className={navLinkClass(currentView === 'stroke-worksheet')}
           >
-            <FileText className="w-3.5 h-3.5 shrink-0" />
+            <FileText className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span>Tạo File</span>
           </button>
         </nav>
@@ -142,46 +138,51 @@ export const TopNav: React.FC<TopNavProps> = ({
         {/* Primary actions */}
         <div className="flex items-center gap-2">
           <button
+            type="button"
             onClick={onOpenTeacherModal}
-            className="flex items-center gap-1 px-2.5 py-1 text-xs font-bold text-black bg-[#DCFCE7] hover:bg-emerald-200 border-2 border-black rounded-xl shadow-[1.5px_1.5px_0px_#000] active:translate-x-0.5 active:translate-y-0.5 transition-all whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-[#0B4326] bg-[#DCF2E6] hover:bg-[#C6E8D6] border border-[#9BD2B4] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
             title="Tạo bài khóa và thêm audio riêng"
           >
-            <PlusCircle className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Tạo Bài Khóa</span>
+            <PlusCircle className="w-3.5 h-3.5" aria-hidden="true" />
+            <span className="hidden sm:inline">Tạo bài khóa</span>
             <span className="sm:hidden">Thêm</span>
           </button>
 
           <button
+            type="button"
             onClick={onToggleSlideMode}
-            className={`flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-xl border-2 border-black shadow-[1.5px_1.5px_0px_#000] active:translate-x-0.5 active:translate-y-0.5 transition-all whitespace-nowrap ${
-              isSlideModeActive ? 'bg-[#FCE7F3] text-black' : 'bg-black text-white'
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
+              isSlideModeActive
+                ? 'bg-[#DCF2E6] text-[#0B4326] border border-[#9BD2B4]'
+                : 'bg-zinc-950 hover:bg-zinc-800 text-white'
             }`}
           >
-            <Presentation className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">{isSlideModeActive ? 'Thoát Slide' : 'Trình Chiếu'}</span>
+            <Presentation className="w-3.5 h-3.5" aria-hidden="true" />
+            <span className="hidden sm:inline">{isSlideModeActive ? 'Thoát slide' : 'Trình chiếu'}</span>
           </button>
 
           {/* Teacher Profile & Controls */}
           {teacherName && (
-            <div className="flex items-center gap-1.5 pl-1.5 border-l-2 border-black/15">
+            <div className="flex items-center gap-1.5 pl-2 ml-0.5 border-l border-stone-300">
               <button
                 type="button"
                 onClick={onOpenChangePassword}
-                className="flex items-center gap-1 px-2 py-1 rounded-xl bg-[#FAF6EE] hover:bg-[#FEF08A] border-2 border-black text-xs font-bold text-black shadow-[1.5px_1.5px_0px_#000] transition-colors"
-                title="Cài đặt tài khoản & Đổi mật mã giáo viên"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white hover:bg-stone-100 border border-stone-300 text-xs font-semibold text-zinc-800 transition-colors cursor-pointer"
+                title="Cài đặt tài khoản & đổi mật mã giáo viên"
               >
-                <span className="text-xs">👩‍🏫</span>
-                <span className="max-w-[90px] truncate hidden md:inline">{teacherName}</span>
-                <KeyRound className="w-3 h-3 text-zinc-600" />
+                <User className="w-3.5 h-3.5 text-zinc-600" aria-hidden="true" />
+                <span className="max-w-[96px] truncate hidden md:inline">{teacherName}</span>
+                <KeyRound className="w-3 h-3 text-zinc-500" aria-hidden="true" />
               </button>
 
               <button
                 type="button"
                 onClick={onLogout}
-                className="flex items-center gap-1 px-2 py-1 rounded-xl bg-white hover:bg-rose-100 border-2 border-black text-xs font-black text-zinc-800 hover:text-red-700 shadow-[1.5px_1.5px_0px_#000] transition-colors"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-700 hover:text-rose-700 hover:bg-rose-50 transition-colors cursor-pointer"
                 title="Đăng xuất / Chọn trang khác (HSK / YCT)"
+                aria-label="Đổi trang hoặc đăng xuất"
               >
-                <LogOut className="w-3.5 h-3.5" />
+                <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
                 <span className="hidden lg:inline">Đổi trang</span>
               </button>
             </div>

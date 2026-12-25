@@ -479,31 +479,32 @@ export const ReadingTextRoom: React.FC<ReadingTextRoomProps> = ({
     <div className="space-y-5">
       {/* Selector tabs if multiple reading texts in lesson */}
       {readingTexts.length > 1 && (
-        <div className="flex items-center gap-2 overflow-x-auto pb-1">
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
           {readingTexts.map((txt, idx) => {
             const txtHasAudio = Boolean(txt.audioDataUri || txt.audioUrl);
             return (
               <button
                 key={txt.id}
+                type="button"
                 onClick={() => {
                   stopCustomAndTtsAudio();
                   setIsPlayingAll(false);
                   setActiveSentenceIndex(null);
                   setSelectedTextIndex(idx);
                 }}
-                className={`cute-btn px-4 py-2 text-xs font-black rounded-xl transition-all whitespace-nowrap flex items-center gap-1.5 border-2 border-black ${
+                className={`px-3.5 py-2 text-xs font-medium rounded-xl transition-colors whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer border ${
                   selectedTextIndex === idx
-                    ? 'bg-[#DCFCE7] text-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]'
-                    : 'bg-white text-zinc-800 hover:bg-[#FAF6EE]'
+                    ? 'bg-[#EAF6EF] border-[#C3E6D2] text-[#115232] font-semibold'
+                    : 'bg-white border-stone-200 text-zinc-600 hover:bg-stone-100 hover:text-zinc-900'
                 }`}
               >
                 <span>{txt.title}</span>
                 {txt.titleZh && (
-                  <span className="font-hanzi text-xs opacity-80">({txt.titleZh})</span>
+                  <span className="font-hanzi text-xs opacity-75">({txt.titleZh})</span>
                 )}
                 {txtHasAudio && (
                   <span
-                    className="w-2 h-2 rounded-full bg-emerald-600 inline-block"
+                    className="w-1.5 h-1.5 rounded-full bg-[#1B7A4B] inline-block"
                     title="Đã có file audio riêng của giáo viên"
                   />
                 )}
@@ -514,38 +515,37 @@ export const ReadingTextRoom: React.FC<ReadingTextRoomProps> = ({
       )}
 
       {/* Main Reading Stage Card */}
-      <div className="cute-card p-6 sm:p-7 space-y-5">
-        {/* Full-Width Stacked Header: Title + Toolbar on top, Context spanning 100% width below */}
-        <div className="space-y-4 pb-5 border-b-2 border-black/10">
-          {/* Top Bar: Title on left, Controls evenly distributed on right */}
+      <div className="bg-white rounded-2xl border border-stone-200/90 shadow-[0_1px_2px_rgba(24,24,27,0.03)] p-5 sm:p-7 space-y-5">
+        {/* Full-Width Stacked Header */}
+        <div className="space-y-4 pb-5 border-b border-stone-100">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="flex flex-wrap items-baseline gap-2.5">
-              <h2 className="text-xl sm:text-2xl font-black text-black">
+              <h2 className="text-lg sm:text-xl font-bold text-zinc-900 tracking-[-0.01em]">
                 {currentText.title}
               </h2>
               {currentText.titleZh && (
-                <span className="font-hanzi text-lg sm:text-xl text-zinc-600 font-normal">
+                <span className="font-hanzi text-lg text-zinc-500 font-normal">
                   ({currentText.titleZh})
                 </span>
               )}
               {hasCustomAudio && (
-                <span className="text-black font-black text-xs bg-[#DCFCE7] border border-black px-2.5 py-0.5 rounded-lg inline-flex items-center gap-1">
-                  <Music className="w-3 h-3" />
+                <span className="text-[#115232] font-medium text-xs bg-[#EAF6EF] px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">
+                  <Music className="w-3 h-3" aria-hidden="true" />
                   <span>{currentText.audioFileName || 'Audio giáo viên'}</span>
                 </span>
               )}
             </div>
 
             {/* Controls Toolbar */}
-            <div className="flex flex-wrap items-center gap-2 text-xs">
-              {/* Primary Play Button: Uses Teacher's Custom Audio if present, otherwise TTS */}
+            <div className="flex flex-wrap items-center gap-1.5 text-xs">
               <button
+                type="button"
                 onClick={handlePlayAll}
                 disabled={isLoadingAudio}
-                className={`cute-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-black border-2 border-black transition-all ${
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-semibold transition-colors cursor-pointer ${
                   isPlayingAll
-                    ? 'bg-[#FCE7F3] text-black'
-                    : 'bg-[#DCFCE7] hover:bg-emerald-200 text-black'
+                    ? 'bg-zinc-900 text-white'
+                    : 'bg-[#1B7A4B] hover:bg-[#15633C] text-white'
                 }`}
                 title={
                   hasCustomAudio
@@ -554,50 +554,52 @@ export const ReadingTextRoom: React.FC<ReadingTextRoomProps> = ({
                 }
               >
                 {isLoadingAudio ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
                 ) : isPlayingAll ? (
-                  <Pause className="w-4 h-4" />
+                  <Pause className="w-4 h-4" aria-hidden="true" />
                 ) : (
-                  <Play className="w-4 h-4 fill-black" />
+                  <Play className="w-4 h-4 fill-white" aria-hidden="true" />
                 )}
                 <span>
                   {isPlayingAll
-                    ? 'Tạm Dừng'
+                    ? 'Tạm dừng'
                     : hasCustomAudio
-                    ? 'Phát Audio Bài Khóa'
-                    : 'Đọc Tự Động'}
+                    ? 'Phát audio'
+                    : 'Đọc tự động'}
                 </span>
               </button>
 
-              {/* Attach / Manage Custom Audio Media File Button */}
               {onUpdateTextAudio && (
                 <button
+                  type="button"
                   onClick={() => setIsMediaPanelOpen(!isMediaPanelOpen)}
-                  className="cute-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-black border-2 border-black bg-[#FCE7F3] hover:bg-pink-200 text-black transition-all"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl font-medium border border-stone-200 bg-white hover:bg-stone-100 text-zinc-700 transition-colors cursor-pointer"
                 >
-                  <Headphones className="w-4 h-4" />
-                  <span>{hasCustomAudio ? 'Đổi Audio' : 'Gắn Audio'}</span>
+                  <Headphones className="w-3.5 h-3.5 text-[#1B7A4B]" aria-hidden="true" />
+                  <span>{hasCustomAudio ? 'Đổi audio' : 'Gắn audio'}</span>
                 </button>
               )}
 
-              {/* Pinyin Toggle */}
               <button
+                type="button"
                 onClick={() => setShowPinyin(!showPinyin)}
-                className={`cute-btn flex items-center gap-1.5 px-3 py-2 rounded-xl font-bold border-2 border-black transition-all ${
-                  showPinyin ? 'bg-[#FAF6EE] text-black' : 'bg-white text-zinc-500'
+                className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl font-medium border transition-colors cursor-pointer ${
+                  showPinyin
+                    ? 'bg-[#EAF6EF] border-[#C3E6D2] text-[#115232]'
+                    : 'bg-white border-stone-200 text-zinc-500 hover:text-zinc-800'
                 }`}
               >
-                {showPinyin ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
+                {showPinyin ? <Eye className="w-3.5 h-3.5" aria-hidden="true" /> : <EyeOff className="w-3.5 h-3.5" aria-hidden="true" />}
                 <span>Pinyin</span>
               </button>
 
-              {/* Auto Scroll Focus Toggle */}
               <button
+                type="button"
                 onClick={() => setAutoScrollToActive(!autoScrollToActive)}
-                className={`cute-btn flex items-center gap-1.5 px-3 py-2 rounded-xl font-bold border-2 border-black transition-all ${
+                className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl font-medium border transition-colors cursor-pointer ${
                   autoScrollToActive
-                    ? 'bg-[#DCFCE7] text-black shadow-[1px_1px_0px_#000]'
-                    : 'bg-white text-zinc-500'
+                    ? 'bg-[#EAF6EF] border-[#C3E6D2] text-[#115232]'
+                    : 'bg-white border-stone-200 text-zinc-500 hover:text-zinc-800'
                 }`}
                 title={
                   autoScrollToActive
@@ -605,46 +607,48 @@ export const ReadingTextRoom: React.FC<ReadingTextRoomProps> = ({
                     : 'Đã tắt tự động cuộn màn hình'
                 }
               >
-                <Focus className="w-4 h-4" />
-                <span>{autoScrollToActive ? 'Tự Cuộn' : 'Tự Cuộn: Tắt'}</span>
+                <Focus className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{autoScrollToActive ? 'Tự cuộn' : 'Tắt cuộn'}</span>
               </button>
 
-              {/* Vietnamese Meaning Toggle */}
               <button
+                type="button"
                 onClick={() => setShowMeaning(!showMeaning)}
-                className={`cute-btn flex items-center gap-1.5 px-3 py-2 rounded-xl font-bold border-2 border-black transition-all ${
-                  showMeaning ? 'bg-[#FAF6EE] text-black' : 'bg-white text-zinc-500'
+                className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl font-medium border transition-colors cursor-pointer ${
+                  showMeaning
+                    ? 'bg-[#EAF6EF] border-[#C3E6D2] text-[#115232]'
+                    : 'bg-white border-stone-200 text-zinc-500 hover:text-zinc-800'
                 }`}
               >
-                <span>Dịch Nghĩa</span>
+                <span>Dịch nghĩa</span>
               </button>
 
-              {/* Edit Reading Text Button */}
               {onEditText && (
                 <button
+                  type="button"
                   onClick={() => onEditText(currentText)}
-                  className="cute-btn flex items-center gap-1.5 px-3 py-2 rounded-xl font-black bg-white hover:bg-[#FAF6EE] text-black border-2 border-black"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl font-medium bg-white hover:bg-stone-100 text-zinc-700 border border-stone-200 transition-colors cursor-pointer"
                 >
-                  <Pencil className="w-3.5 h-3.5" />
+                  <Pencil className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Sửa</span>
                 </button>
               )}
 
-              {/* Speed Rate */}
-              <div className="flex items-center gap-1 bg-white border-2 border-black px-2 py-1 rounded-xl text-zinc-800 shadow-[1px_1px_0px_rgba(0,0,0,0.85)]">
-                <span className="text-[11px] text-zinc-500 font-bold">Tốc độ:</span>
+              <div className="inline-flex items-center gap-0.5 bg-[#F7F7F4] border border-stone-200 p-0.5 rounded-xl text-zinc-700">
                 <button
+                  type="button"
                   onClick={() => setSpeechRate(0.75)}
-                  className={`px-1.5 py-0.5 rounded text-[11px] font-bold ${
-                    speechRate === 0.75 ? 'bg-black text-white' : ''
+                  className={`px-2 py-1 rounded-lg text-[11px] font-semibold tabular-nums transition-colors cursor-pointer ${
+                    speechRate === 0.75 ? 'bg-zinc-900 text-white' : 'text-zinc-600 hover:text-zinc-900'
                   }`}
                 >
                   0.75x
                 </button>
                 <button
+                  type="button"
                   onClick={() => setSpeechRate(1.0)}
-                  className={`px-1.5 py-0.5 rounded text-[11px] font-bold ${
-                    speechRate === 1.0 ? 'bg-black text-white' : ''
+                  className={`px-2 py-1 rounded-lg text-[11px] font-semibold tabular-nums transition-colors cursor-pointer ${
+                    speechRate === 1.0 ? 'bg-zinc-900 text-white' : 'text-zinc-600 hover:text-zinc-900'
                   }`}
                 >
                   1.0x
@@ -655,8 +659,8 @@ export const ReadingTextRoom: React.FC<ReadingTextRoomProps> = ({
 
           {/* Full-width Context Banner */}
           {currentText.summary && (
-            <div className="w-full text-xs sm:text-sm text-zinc-700 font-medium bg-[#FAF6EE] border-2 border-black/15 rounded-lg px-4 py-3 leading-relaxed">
-              <span className="font-black text-black mr-1.5">Bối cảnh:</span>
+            <div className="w-full text-xs sm:text-sm text-zinc-600 bg-[#F7F7F4] border border-stone-200/80 rounded-xl px-4 py-3 leading-relaxed">
+              <span className="font-semibold text-zinc-800 mr-1.5">Bối cảnh:</span>
               {currentText.summary}
             </div>
           )}
@@ -664,38 +668,39 @@ export const ReadingTextRoom: React.FC<ReadingTextRoomProps> = ({
 
         {/* Toast notification when audio is updated */}
         {mediaSavedToast && (
-          <div className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#DCFCE7] border-2 border-black text-black text-xs font-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]">
+          <div className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#EAF6EF] border border-[#C3E6D2] text-[#115232] text-xs font-semibold">
             {isUploadingAudio ? (
-              <Loader2 className="w-4 h-4 animate-spin shrink-0" />
+              <Loader2 className="w-4 h-4 animate-spin shrink-0" aria-hidden="true" />
             ) : (
-              <CheckCircle2 className="w-4 h-4 shrink-0" />
+              <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
             )}
             <span>{mediaSavedToast}</span>
           </div>
         )}
 
-        {/* Dedicated Custom Media Player Bar (Active when teacher audio is attached) */}
+        {/* Dedicated Custom Media Player Bar */}
         {hasCustomAudio && (
-          <div className="p-4 rounded-lg bg-[#DCFCE7]/60 border-2 border-black shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.85)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="p-4 rounded-xl bg-[#EAF6EF]/60 border border-[#C3E6D2] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <button
+                type="button"
                 onClick={handlePlayAll}
-                className="w-10 h-10 rounded-xl bg-black text-white border-2 border-black flex items-center justify-center shrink-0"
+                className="w-9 h-9 rounded-xl bg-[#1B7A4B] hover:bg-[#15633C] text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+                aria-label="Phát hoặc tạm dừng file audio bài khóa"
                 title="Phát / Tạm dừng file audio bài khóa"
               >
                 {isPlayingAll ? (
-                  <Pause className="w-4 h-4" />
+                  <Pause className="w-4 h-4" aria-hidden="true" />
                 ) : (
-                  <Play className="w-4 h-4 fill-white" />
+                  <Play className="w-4 h-4 fill-white" aria-hidden="true" />
                 )}
               </button>
               <div>
-                <div className="text-xs font-black text-black">
-                  Đang dùng Audio riêng của bài khóa:{' '}
-                  <span className="underline">{currentText.audioFileName || currentText.title}</span>
+                <div className="text-xs font-semibold text-[#115232]">
+                  Audio bài khóa: {currentText.audioFileName || currentText.title}
                 </div>
-                <div className="text-[11px] text-zinc-700 font-semibold mt-0.5">
-                  Đã thay thế giọng đọc mặc định bằng file audio này
+                <div className="text-[11px] text-[#115232]/75 mt-0.5">
+                  Đang sử dụng file audio riêng thay cho giọng đọc mặc định
                 </div>
               </div>
             </div>
@@ -722,18 +727,20 @@ export const ReadingTextRoom: React.FC<ReadingTextRoomProps> = ({
                   className="h-9 w-full sm:w-64 rounded-lg"
                 />
               ) : (
-                <div className="text-xs font-bold text-zinc-600 flex items-center gap-1.5 px-3 py-1.5">
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Đang tải audio từ Firebase...</span>
+                <div className="text-xs font-medium text-zinc-600 flex items-center gap-1.5 px-3 py-1.5">
+                  <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+                  <span>Đang tải audio…</span>
                 </div>
               )}
               {onUpdateTextAudio && (
                 <button
+                  type="button"
                   onClick={handleClearCustomAudio}
-                  className="p-2 rounded-xl bg-white hover:bg-[#FCE7F3] text-black border-2 border-black"
+                  className="p-2 rounded-lg bg-white hover:bg-rose-50 text-zinc-500 hover:text-rose-700 border border-stone-200 transition-colors cursor-pointer"
+                  aria-label="Gỡ file audio này"
                   title="Gỡ file audio này để quay về giọng đọc mặc định"
                 >
-                  <Trash2 className="w-4 h-4" />
+                  <Trash2 className="w-4 h-4" aria-hidden="true" />
                 </button>
               )}
             </div>
@@ -742,11 +749,11 @@ export const ReadingTextRoom: React.FC<ReadingTextRoomProps> = ({
 
         {/* Inline Teacher / User Media Attachment Drawer */}
         {isMediaPanelOpen && onUpdateTextAudio && (
-          <div className="p-5 rounded-lg bg-[#FAF6EE] border-2 border-black shadow-[2px_2px_0px_rgba(0,0,0,0.85)] space-y-4">
+          <div className="p-5 rounded-xl bg-[#F7F7F4] border border-stone-200 space-y-4">
             <div className="flex items-center justify-between">
-              <h4 className="text-sm font-black text-black flex items-center gap-2">
-                <Headphones className="w-4 h-4" />
-                <span>Gắn Audio riêng cho &quot;{currentText.title}&quot;</span>
+              <h4 className="text-sm font-semibold text-zinc-900 flex items-center gap-2">
+                <Headphones className="w-4 h-4 text-[#1B7A4B]" aria-hidden="true" />
+                <span>Gắn audio riêng cho “{currentText.title}”</span>
               </h4>
               <button
                 onClick={() => setIsMediaPanelOpen(false)}

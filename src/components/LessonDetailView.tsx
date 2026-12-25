@@ -303,12 +303,12 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
   ];
 
   const TAB_BG_COLORS: Record<LessonTabType, string> = {
-    'vocab-list': '#DCFCE7',
-    flashcards: '#FCE7F3',
-    reading: '#DCFCE7',
-    grammar: '#FCE7F3',
-    exercises: '#FEF08A',
-    'hanzi-writer': '#DCFCE7',
+    'vocab-list': '#DCF2E6',
+    flashcards: '#DCF2E6',
+    reading: '#DCF2E6',
+    grammar: '#DCF2E6',
+    exercises: '#DCF2E6',
+    'hanzi-writer': '#DCF2E6',
   };
 
   useEffect(() => {
@@ -534,33 +534,37 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
   return (
     <div className="space-y-6 max-w-5xl mx-auto">
       {/* Level Header Strip */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b-2 border-black">
-        <div className="flex items-center gap-3">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-stone-300">
+        <div className="flex items-center gap-3.5">
           <button
+            type="button"
             onClick={onBack}
-            className="w-10 h-10 rounded-lg border-2 border-black bg-white hover:bg-[#FAF6EE] flex items-center justify-center shadow-[1px_1px_0px_rgba(0,0,0,0.85)] active:translate-x-0.5 active:translate-y-0.5 transition-all shrink-0"
+            className="w-9 h-9 rounded-xl border border-stone-300 bg-white hover:bg-stone-100 flex items-center justify-center text-zinc-800 transition-colors shrink-0 cursor-pointer"
+            aria-label="Quay lại lộ trình bài học"
             title="Quay lại lộ trình bài học"
           >
-            <ArrowLeft className="w-5 h-5 text-black" />
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           </button>
 
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="font-extrabold text-xs uppercase text-zinc-500">
-                <span className="font-hanzi">{levelInfo.code}</span> · {levelInfo.title}
+          <div className="space-y-0.5">
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <span className="font-semibold text-zinc-700">
+                <span className="font-hanzi text-zinc-900">{levelInfo.code}</span> · {levelInfo.title}
               </span>
-              <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#DCFCE7] border border-black text-black">
+              <span className="font-bold px-2 py-0.5 rounded-md bg-[#DCF2E6] border border-[#9BD2B4]/80 text-[#0B4326] tabular-nums">
                 Bài {currentLesson.lessonNumber} / {lessons.length}
               </span>
               {currentLesson.titleZh && (
-                <span className="font-hanzi text-xs font-bold px-2 py-0.5 rounded-md bg-[#FCE7F3] border border-black text-black">
+                <span className="font-hanzi text-sm text-zinc-800 px-2 py-0.5 rounded-md bg-[#EFECE4] border border-stone-300/70">
                   {currentLesson.titleZh}
                 </span>
               )}
             </div>
-            <h1 className="text-2xl font-black text-black mt-0.5">{currentLesson.titleVi}</h1>
+            <h1 className="text-xl sm:text-2xl font-extrabold tracking-[-0.02em] text-zinc-950">
+              {currentLesson.titleVi}
+            </h1>
             {currentLesson.titlePinyin && (
-              <p className="text-xs font-mono font-bold text-emerald-800 mt-0.5">
+              <p className="text-xs font-semibold text-[#146C40]">
                 {currentLesson.titlePinyin}
               </p>
             )}
@@ -568,39 +572,42 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
         </div>
 
         {/* Action Buttons */}
-        <div className="flex items-center gap-2.5 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           <button
+            type="button"
             onClick={() => onOpenTeacherModal(levelInfo.id, currentLesson.id)}
-            className="cute-btn px-3.5 py-2 bg-[#DCFCE7] hover:bg-emerald-200 text-black font-extrabold text-xs rounded-xl flex items-center gap-1.5"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-stone-100 text-zinc-900 border border-stone-300 font-semibold text-xs rounded-xl transition-colors cursor-pointer"
           >
-            <PlusCircle className="w-4 h-4" />
-            <span>Thêm Bài Khóa / Audio</span>
+            <PlusCircle className="w-4 h-4 text-[#146C40]" aria-hidden="true" />
+            <span>Thêm bài khóa / audio</span>
           </button>
 
           <button
+            type="button"
             onClick={onToggleSlideMode}
-            className="cute-btn px-4 py-2 bg-black hover:bg-zinc-800 text-white font-extrabold text-xs rounded-xl flex items-center gap-1.5 shadow-[1px_1px_0px_rgba(0,0,0,0.85)]"
+            className="inline-flex items-center gap-1.5 px-4 py-2 bg-zinc-950 hover:bg-zinc-800 text-white font-bold text-xs rounded-xl transition-colors cursor-pointer"
           >
-            <Presentation className="w-4 h-4" />
-            <span>Trình Chiếu Slide</span>
+            <Presentation className="w-4 h-4" aria-hidden="true" />
+            <span>Trình chiếu</span>
           </button>
         </div>
       </div>
 
       {/* Quick Lesson Switcher Strip (Bài 1 -> Bài 15) */}
       {lessons.length > 1 && (
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1.5">
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
           {lessons.map((les, idx) => (
             <button
               key={les.id}
+              type="button"
               ref={(el) => {
                 lessonButtonRefs.current[les.id] = el;
               }}
               onClick={() => handleSelectLesson(les)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-black border-2 border-black whitespace-nowrap transition-all duration-200 ease-out cursor-pointer ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer tabular-nums ${
                 selectedLessonIndex === idx
-                  ? 'bg-[#DCFCE7] text-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)] -translate-y-0.5'
-                  : 'bg-white text-zinc-700 hover:bg-[#FAF6EE] hover:-translate-y-0.5'
+                  ? 'bg-zinc-950 text-white font-bold'
+                  : 'bg-white text-zinc-800 border border-stone-300 hover:bg-stone-100 hover:text-zinc-950'
               }`}
               title={les.titleVi}
             >
@@ -613,13 +620,13 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
       {/* Lesson Navigation Tabs (with smooth sliding pill indicator) */}
       <div
         ref={tabBarRef}
-        className="relative flex items-center gap-1.5 p-1.5 bg-white border-2 border-black rounded-lg shadow-[1.5px_1.5px_0px_rgba(0,0,0,0.85)] overflow-x-auto"
+        className="relative flex items-center gap-1 p-1 bg-white border border-stone-300/95 rounded-xl shadow-[0_2px_8px_-4px_rgba(17,19,21,0.08)] overflow-x-auto"
       >
         {/* Sliding Active Pill Background */}
         {tabIndicator.ready && (
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-1.5 bottom-1.5 left-0 rounded-xl border border-black transition-[transform,width,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            className="pointer-events-none absolute top-1 bottom-1 left-0 rounded-lg border border-[#9BD2B4] transition-[transform,width,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
             style={{
               width: `${tabIndicator.width}px`,
               transform: `translate3d(${tabIndicator.left}px, 0, 0)`,
@@ -629,95 +636,101 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
         )}
 
         <button
+          type="button"
           ref={(el) => {
             tabButtonRefs.current['vocab-list'] = el;
           }}
           onClick={() => handleSwitchTab('vocab-list')}
-          className={`relative z-10 flex-1 py-2 px-3 text-xs font-black rounded-xl transition-colors duration-200 flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
+          className={`relative z-10 flex-1 py-2 px-3 text-xs font-bold rounded-lg transition-colors duration-200 flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
             activeTab === 'vocab-list'
-              ? 'text-black'
-              : 'text-zinc-700 hover:bg-[#FAF6EE]/80'
+              ? 'text-[#0B4326]'
+              : 'text-zinc-700 hover:text-zinc-950'
           }`}
         >
-          <List className="w-4 h-4" />
-          <span>1. Từ Vựng ({currentLesson.flashcards.length})</span>
+          <List className="w-3.5 h-3.5" aria-hidden="true" />
+          <span>Từ vựng ({currentLesson.flashcards.length})</span>
         </button>
 
         <button
+          type="button"
           ref={(el) => {
             tabButtonRefs.current['flashcards'] = el;
           }}
           onClick={() => handleSwitchTab('flashcards')}
-          className={`relative z-10 flex-1 py-2 px-3 text-xs font-black rounded-xl transition-colors duration-200 flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
+          className={`relative z-10 flex-1 py-2 px-3 text-xs font-bold rounded-lg transition-colors duration-200 flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
             activeTab === 'flashcards'
-              ? 'text-black'
-              : 'text-zinc-700 hover:bg-[#FAF6EE]/80'
+              ? 'text-[#0B4326]'
+              : 'text-zinc-700 hover:text-zinc-950'
           }`}
         >
-          <CreditCard className="w-4 h-4" />
-          <span>2. Flashcard ({currentLesson.flashcards.length})</span>
+          <CreditCard className="w-3.5 h-3.5" aria-hidden="true" />
+          <span>Flashcard ({currentLesson.flashcards.length})</span>
         </button>
 
         <button
+          type="button"
           ref={(el) => {
             tabButtonRefs.current['reading'] = el;
           }}
           onClick={() => handleSwitchTab('reading')}
-          className={`relative z-10 flex-1 py-2 px-3 text-xs font-black rounded-xl transition-colors duration-200 flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
+          className={`relative z-10 flex-1 py-2 px-3 text-xs font-bold rounded-lg transition-colors duration-200 flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
             activeTab === 'reading'
-              ? 'text-black'
-              : 'text-zinc-700 hover:bg-[#FAF6EE]/80'
+              ? 'text-[#0B4326]'
+              : 'text-zinc-700 hover:text-zinc-950'
           }`}
         >
-          <FileText className="w-4 h-4" />
-          <span>3. Bài Khóa ({currentLesson.readingTexts.length})</span>
+          <FileText className="w-3.5 h-3.5" aria-hidden="true" />
+          <span>Bài khóa ({currentLesson.readingTexts.length})</span>
         </button>
 
         {grammarList.length > 0 && (
           <button
+            type="button"
             ref={(el) => {
               tabButtonRefs.current['grammar'] = el;
             }}
             onClick={() => handleSwitchTab('grammar')}
-            className={`relative z-10 flex-1 py-2 px-3 text-xs font-black rounded-xl transition-colors duration-200 flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
+            className={`relative z-10 flex-1 py-2 px-3 text-xs font-bold rounded-lg transition-colors duration-200 flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
               activeTab === 'grammar'
-                ? 'text-black'
-                : 'text-zinc-700 hover:bg-[#FAF6EE]/80'
+                ? 'text-[#0B4326]'
+                : 'text-zinc-700 hover:text-zinc-950'
             }`}
           >
-            <Sparkles className="w-4 h-4" />
-            <span>4. Ngữ Pháp ({grammarList.length})</span>
+            <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Ngữ pháp ({grammarList.length})</span>
           </button>
         )}
 
         <button
+          type="button"
           ref={(el) => {
             tabButtonRefs.current['exercises'] = el;
           }}
           onClick={() => handleSwitchTab('exercises')}
-          className={`relative z-10 flex-1 py-2 px-3 text-xs font-black rounded-xl transition-colors duration-200 flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
+          className={`relative z-10 flex-1 py-2 px-3 text-xs font-bold rounded-lg transition-colors duration-200 flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
             activeTab === 'exercises'
-              ? 'text-black'
-              : 'text-zinc-700 hover:bg-[#FAF6EE]/80'
+              ? 'text-[#0B4326]'
+              : 'text-zinc-700 hover:text-zinc-950'
           }`}
         >
-          <CheckSquare className="w-4 h-4" />
-          <span>5. Bài Tập ({totalExerciseCount})</span>
+          <CheckSquare className="w-3.5 h-3.5" aria-hidden="true" />
+          <span>Bài tập ({totalExerciseCount})</span>
         </button>
 
         <button
+          type="button"
           ref={(el) => {
             tabButtonRefs.current['hanzi-writer'] = el;
           }}
           onClick={() => handleSwitchTab('hanzi-writer')}
-          className={`relative z-10 flex-1 py-2 px-3 text-xs font-black rounded-xl transition-colors duration-200 flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
+          className={`relative z-10 flex-1 py-2 px-3 text-xs font-bold rounded-lg transition-colors duration-200 flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
             activeTab === 'hanzi-writer'
-              ? 'text-black'
-              : 'text-zinc-700 hover:bg-[#FAF6EE]/80'
+              ? 'text-[#0B4326]'
+              : 'text-zinc-700 hover:text-zinc-950'
           }`}
         >
-          <Brush className="w-4 h-4" />
-          <span>6. Tập Viết ({lessonCharacters.length})</span>
+          <Brush className="w-3.5 h-3.5" aria-hidden="true" />
+          <span>Tập viết ({lessonCharacters.length})</span>
         </button>
       </div>
 
@@ -764,47 +777,48 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
       {activeTab === 'vocab-list' && (
         <div className="space-y-4">
           {/* Header Bar & Reading Text Filter Pills */}
-          <div className="cute-card p-4 sm:p-5 space-y-3 bg-white">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 border-black/10 pb-3">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-[#DCFCE7] border-2 border-black flex items-center justify-center font-hanzi text-sm font-black shadow-[1px_1px_0px_#000]">
+          <div className="bg-white rounded-2xl border border-stone-300/95 shadow-[0_3px_12px_-5px_rgba(17,19,21,0.08)] p-4 sm:p-5 space-y-3.5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-stone-200">
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-xl bg-[#DCF2E6] border border-[#9BD2B4] flex items-center justify-center font-hanzi text-base text-[#0B4326] shrink-0">
                   词
                 </div>
                 <div>
-                  <h3 className="font-black text-black text-base">
-                    Từ Vựng Theo Từng Bài Khóa · {currentLesson.titleVi}
+                  <h3 className="font-bold text-zinc-950 text-base">
+                    Từ vựng theo bài khóa · {currentLesson.titleVi}
                   </h3>
-                  <p className="text-xs text-zinc-500 font-medium">
-                    Từ mới được chia nhỏ theo từng bài khóa · Kéo thả biểu tượng <span className="font-black text-zinc-700">⋮⋮</span> để sắp xếp thứ tự khớp với audio
+                  <p className="text-xs text-zinc-700">
+                    Kéo biểu tượng <span className="font-bold text-zinc-900">⋮⋮</span> để sắp xếp thứ tự khớp với audio
                   </p>
                 </div>
               </div>
 
               <div className="flex items-center gap-2 self-start sm:self-auto">
                 {reorderSavedNotice && (
-                  <span className="inline-flex items-center gap-1 text-xs font-black text-emerald-950 px-2.5 py-1 rounded-xl bg-[#DCFCE7] border-2 border-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)] animate-in fade-in duration-150">
-                    <Check className="w-3.5 h-3.5" />
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-[#0B4326] px-2.5 py-1 rounded-full bg-[#DCF2E6] border border-[#9BD2B4]">
+                    <Check className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Đã lưu thứ tự</span>
                   </span>
                 )}
-                <span className="text-xs font-black text-black px-3 py-1 rounded-xl bg-[#DCFCE7] border-2 border-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)] shrink-0">
-                  Tổng {currentLesson.flashcards.length} từ
+                <span className="text-xs font-semibold text-zinc-800 px-2.5 py-1 rounded-full bg-[#EFECE4] border border-stone-300/70 tabular-nums shrink-0">
+                  {currentLesson.flashcards.length} từ
                 </span>
               </div>
             </div>
 
             {/* Reading Text Filter Pills */}
             {vocabGroups.length > 1 && (
-              <div className="flex items-center gap-2 overflow-x-auto pb-1 pt-1">
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
                 <button
+                  type="button"
                   onClick={() => setSelectedVocabTextId('all')}
-                  className={`cute-btn px-3.5 py-1.5 text-xs font-black rounded-xl transition-all whitespace-nowrap border-2 border-black ${
+                  className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                     selectedVocabTextId === 'all'
-                      ? 'bg-[#DCFCE7] text-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]'
-                      : 'bg-[#FAF6EE] text-zinc-700 hover:bg-white'
+                      ? 'bg-[#EAF6EF] text-[#115232] font-semibold'
+                      : 'bg-[#F7F7F4] text-zinc-600 hover:bg-stone-200/70'
                   }`}
                 >
-                  <span>Tất cả bài khóa ({currentLesson.flashcards.length})</span>
+                  <span>Tất cả ({currentLesson.flashcards.length})</span>
                 </button>
 
                 {vocabGroups.map((group) => {
@@ -812,18 +826,19 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
                   return (
                     <button
                       key={group.id}
+                      type="button"
                       onClick={() => setSelectedVocabTextId(group.id)}
-                      className={`cute-btn px-3 py-1.5 text-xs font-black rounded-xl transition-all whitespace-nowrap flex items-center gap-1.5 border-2 border-black ${
+                      className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer ${
                         isSelected
-                          ? 'bg-[#FCE7F3] text-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]'
-                          : 'bg-[#FAF6EE] text-zinc-700 hover:bg-white'
+                          ? 'bg-[#EAF6EF] text-[#115232] font-semibold'
+                          : 'bg-[#F7F7F4] text-zinc-600 hover:bg-stone-200/70'
                       }`}
                     >
                       <span>{group.title}</span>
                       {group.titleZh && (
                         <span className="font-hanzi text-xs opacity-75">({group.titleZh})</span>
                       )}
-                      <span className="px-1.5 py-0.2 bg-black/10 rounded-md text-[10px] font-mono font-black">
+                      <span className="text-[11px] opacity-70 tabular-nums">
                         {group.cards.length}
                       </span>
                     </button>
@@ -836,26 +851,26 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
           {/* Grouped Reading Text Vocabulary Sections */}
           <div className="space-y-5">
             {displayedVocabGroups.map((group) => (
-              <div key={group.id} className="cute-card overflow-hidden">
+              <div key={group.id} className="bg-white rounded-2xl border border-stone-300/95 overflow-hidden shadow-[0_4px_14px_-6px_rgba(17,19,21,0.09)]">
                 {/* Group Header */}
-                <div className="p-4 sm:p-5 border-b-2 border-black flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#FAF6EE]">
-                  <div className="space-y-1 flex-1">
+                <div className="p-4 sm:p-5 border-b border-stone-300/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#F5F4EF]">
+                  <div className="space-y-1 flex-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <div className="w-7 h-7 rounded-lg bg-[#DCFCE7] border border-black flex items-center justify-center text-xs shrink-0">
-                        <BookOpen className="w-3.5 h-3.5 text-black" />
+                      <div className="w-7 h-7 rounded-lg bg-[#DCF2E6] border border-[#9BD2B4] text-[#0B4326] flex items-center justify-center shrink-0">
+                        <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
                       </div>
-                      <h4 className="font-black text-black text-base">{group.title}</h4>
+                      <h4 className="font-bold text-zinc-950 text-base">{group.title}</h4>
                       {group.titleZh && (
-                        <span className="font-hanzi text-sm text-zinc-600 font-normal">
+                        <span className="font-hanzi text-sm text-zinc-700 font-normal">
                           ({group.titleZh})
                         </span>
                       )}
-                      <span className="text-xs font-black text-black px-2.5 py-0.5 rounded-lg bg-[#DCFCE7] border border-black shadow-[1px_1px_0px_#000]">
-                        {group.cards.length} từ vựng
+                      <span className="text-xs font-semibold text-zinc-800 px-2 py-0.5 rounded-full bg-white border border-stone-300 tabular-nums">
+                        {group.cards.length} từ
                       </span>
                     </div>
                     {group.summary && (
-                      <p className="text-xs text-zinc-600 font-medium pl-9 leading-relaxed">
+                      <p className="text-xs text-zinc-700 pl-9 leading-relaxed">
                         {group.summary}
                       </p>
                     )}
@@ -864,6 +879,7 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
                   <div className="flex flex-wrap items-center gap-2 shrink-0 self-start sm:self-auto">
                     {onAddCardToReadingText && (
                       <button
+                        type="button"
                         onClick={() =>
                           onAddCardToReadingText(
                             levelInfo.id,
@@ -872,21 +888,22 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
                             group.title
                           )
                         }
-                        className="cute-btn px-3 py-1.5 bg-[#FCE7F3] hover:bg-pink-200 text-black text-xs font-black rounded-xl border-2 border-black flex items-center gap-1.5 shadow-[1px_1px_0px_#000] cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#EAF6EF] hover:bg-[#DDF0E5] text-[#115232] text-xs font-semibold rounded-lg transition-colors cursor-pointer"
                         title={`Thêm từ vựng còn thiếu vào ${group.title}`}
                       >
-                        <Plus className="w-3.5 h-3.5" />
-                        <span>Thêm từ vựng</span>
+                        <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Thêm từ</span>
                       </button>
                     )}
 
                     {group.readingText && (
                       <button
+                        type="button"
                         onClick={() => handleSwitchTab('reading')}
-                        className="cute-btn px-3 py-1.5 bg-white hover:bg-emerald-100 text-black text-xs font-black rounded-xl border-2 border-black flex items-center gap-1.5 shadow-[1px_1px_0px_#000] cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-stone-100 text-zinc-700 text-xs font-medium rounded-lg border border-stone-200 transition-colors cursor-pointer"
                         title="Chuyển sang xem bài khóa tương ứng"
                       >
-                        <BookOpen className="w-3.5 h-3.5" />
+                        <BookOpen className="w-3.5 h-3.5 text-zinc-500" aria-hidden="true" />
                         <span>Xem bài khóa</span>
                       </button>
                     )}
@@ -969,7 +986,7 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
                     )}
                   </div>
                 ) : (
-                  <div className="divide-y-2 divide-black/10">
+                  <div className="divide-y divide-stone-100">
                     {group.cards.map((card, idx) => {
                       const cleanHanzi = card.hanzi.replace(/\([^)]*\)/g, '').trim();
                       const isDraggingThis = draggedCardId === card.id;
@@ -1105,7 +1122,7 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
                                 </div>
                               )}
 
-                              <span className="w-6 h-6 rounded-lg bg-black text-white font-mono text-xs font-black flex items-center justify-center shrink-0">
+                              <span className="w-6 h-6 rounded-md bg-[#EFECE4] border border-stone-300/80 text-zinc-800 text-xs font-bold tabular-nums flex items-center justify-center shrink-0">
                                 {idx + 1}
                               </span>
 
@@ -1113,76 +1130,80 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
                               <button
                                 type="button"
                                 onClick={() => setActiveFlashcardWord(card)}
-                                className="font-hanzi text-3xl font-normal text-black hover:text-emerald-700 hover:scale-105 transition-all text-left cursor-pointer rounded-lg px-1 hover:bg-[#DCFCE7]/60"
+                                className="font-hanzi text-3xl font-normal text-zinc-950 hover:text-[#146C40] transition-colors text-left cursor-pointer rounded-lg px-1.5 hover:bg-[#DCF2E6]/70"
                                 title="Bấm để mở flashcard xem nét viết cả từ"
                               >
                                 {card.hanzi}
                               </button>
 
-                              <div className="flex flex-wrap items-center gap-2">
-                                <span className="font-mono text-sm font-black text-emerald-950 bg-[#DCFCE7] border border-black/40 px-2.5 py-0.5 rounded-lg">
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <span className="text-sm font-bold text-[#0B4326] bg-[#DCF2E6] border border-[#9BD2B4]/80 px-2.5 py-0.5 rounded-md">
                                   {card.pinyin}
                                 </span>
-                                <span className="text-xs text-zinc-700 font-bold bg-[#FAF6EE] border border-black/25 px-2 py-0.5 rounded-lg">
+                                <span className="text-xs text-zinc-800 font-semibold bg-[#EFECE4] border border-stone-300/70 px-2 py-0.5 rounded-md">
                                   {card.wordType}
                                 </span>
                                 {card.hanViet && (
-                                  <span className="text-xs text-pink-950 font-bold bg-[#FCE7F3] border border-black/30 px-2 py-0.5 rounded-lg">
+                                  <span className="text-xs text-zinc-800 font-semibold px-2 py-0.5 rounded-md border border-stone-300 bg-white">
                                     Hán Việt: {card.hanViet}
                                   </span>
                                 )}
                               </div>
                             </div>
 
-                            <div className="text-sm font-black text-zinc-900 pl-9">
-                              Nghĩa: {card.meaning}
+                            <div className="text-sm font-semibold text-zinc-900 pl-9">
+                              {card.meaning}
                             </div>
 
                             {/* Full Example Sentence */}
                             {card.exampleSentence && card.exampleSentence.hanzi && (
-                              <div className="ml-9 p-3 rounded-xl bg-[#FAF6EE] border border-black/15 flex items-center justify-between gap-3">
+                              <div className="ml-9 p-3 rounded-xl bg-[#F5F4EF] border border-stone-300/80 flex items-center justify-between gap-3">
                                 <div className="space-y-0.5 text-xs">
                                   <div className="flex flex-wrap items-center gap-2">
-                                    <span className="text-[11px] font-black text-black bg-[#DCFCE7] border border-black/30 px-1.5 py-0.5 rounded">
+                                    <span className="text-[11px] font-bold text-[#0B4326] bg-[#DCF2E6] border border-[#9BD2B4]/80 px-1.5 py-0.5 rounded">
                                       Ví dụ
                                     </span>
                                     <HanziClickable
                                       text={card.exampleSentence.hanzi}
                                       onShowStroke={onShowStroke || (() => {})}
-                                      className="font-hanzi text-base text-black"
+                                      className="font-hanzi text-base text-zinc-950"
                                     />
-                                    <span className="font-mono text-emerald-800 font-bold">
-                                      ({card.exampleSentence.pinyin})
+                                    <span className="text-[#146C40] font-semibold">
+                                      {card.exampleSentence.pinyin}
                                     </span>
                                   </div>
-                                  <p className="text-zinc-600 font-medium">
-                                    — {card.exampleSentence.meaning}
+                                  <p className="text-zinc-700 font-medium">
+                                    {card.exampleSentence.meaning}
                                   </p>
                                 </div>
                                 <button
+                                  type="button"
                                   onClick={() => playChineseAudio(card.exampleSentence.hanzi)}
-                                  className="p-2 rounded-xl bg-[#FCE7F3] hover:bg-pink-200 border border-black/40 shrink-0"
+                                  className="p-2 rounded-lg bg-white hover:bg-[#DCF2E6] text-zinc-800 hover:text-[#0B4326] border border-stone-300 shrink-0 transition-colors cursor-pointer"
+                                  aria-label="Nghe câu ví dụ"
                                   title="Nghe câu ví dụ"
                                 >
-                                  <Volume2 className="w-3.5 h-3.5 text-black" />
+                                  <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
                                 </button>
                               </div>
                             )}
                           </div>
 
                           {/* Action Buttons per word */}
-                          <div className="flex flex-wrap items-center gap-2 pl-9 lg:pl-0 shrink-0">
+                          <div className="flex flex-wrap items-center gap-1.5 pl-9 lg:pl-0 shrink-0">
                             <button
+                              type="button"
                               onClick={() => setActiveFlashcardWord(card)}
-                              className="cute-btn flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black bg-[#DCFCE7] hover:bg-emerald-200 text-black border-2 border-black"
+                              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#F7F7F4] hover:bg-[#EAF6EF] text-zinc-700 hover:text-[#115232] border border-stone-200 transition-colors cursor-pointer"
                               title="Mở flashcard viết nét toàn bộ từ"
                             >
-                              <Brush className="w-3.5 h-3.5" />
+                              <Brush className="w-3.5 h-3.5" aria-hidden="true" />
                               <span>Tập viết</span>
                             </button>
 
                             {onEditCard && (
                               <button
+                                type="button"
                                 onClick={() =>
                                   onEditCard(
                                     card,
@@ -1191,22 +1212,23 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
                                     group.readingText?.id
                                   )
                                 }
-                                className="cute-btn flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold bg-white hover:bg-[#FAF6EE] text-black border-2 border-black"
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white hover:bg-stone-100 text-zinc-600 border border-stone-200 transition-colors cursor-pointer"
                               >
-                                <Pencil className="w-3.5 h-3.5" />
+                                <Pencil className="w-3.5 h-3.5" aria-hidden="true" />
                                 <span>Sửa</span>
                               </button>
                             )}
 
                             <button
+                              type="button"
                               onClick={() =>
                                 playChineseAudio(cleanHanzi, {
                                   customAudioUri: card.audioDataUri,
                                 })
                               }
-                              className="cute-btn flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black bg-[#FCE7F3] hover:bg-pink-200 text-black border-2 border-black"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#EAF6EF] hover:bg-[#DDF0E5] text-[#115232] transition-colors cursor-pointer"
                             >
-                              <Volume2 className="w-3.5 h-3.5" />
+                              <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
                               <span>Nghe</span>
                             </button>
                           </div>
@@ -1244,10 +1266,10 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
       )}
 
       {activeTab === 'hanzi-writer' && (
-        <div className="cute-card p-6 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b-2 border-black/10">
-            <h3 className="text-lg font-black text-black">
-              Tập Viết Chữ Hán · {currentLesson.titleVi}
+        <div className="bg-white rounded-2xl border border-stone-200/90 p-5 sm:p-6 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-stone-100">
+            <h3 className="text-base sm:text-lg font-semibold text-zinc-900">
+              Tập viết chữ Hán · {currentLesson.titleVi}
             </h3>
             <div className="flex items-center gap-2">
               {onOpenStrokeWorksheet && lessonCharacters.length > 0 && (
@@ -1259,13 +1281,13 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
                       `Luyện viết thứ tự nét · ${currentLesson.titleVi}`
                     )
                   }
-                  className="cute-btn px-3 py-1.5 rounded-xl bg-[#FCE7F3] hover:bg-pink-200 text-black text-xs font-black flex items-center gap-1.5"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#1B7A4B] hover:bg-[#15633C] text-white text-xs font-semibold transition-colors cursor-pointer"
                 >
-                  <Printer className="w-3.5 h-3.5" />
-                  <span>Tạo file in thứ tự nét (A4)</span>
+                  <Printer className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Tạo phiếu in A4</span>
                 </button>
               )}
-              <span className="text-xs font-black px-3 py-1 rounded-xl bg-[#DCFCE7] border-2 border-black shadow-[1px_1px_0px_rgba(0,0,0,0.85)]">
+              <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-[#F1F0EA] text-zinc-600 tabular-nums">
                 {lessonCharacters.length} chữ
               </span>
             </div>
@@ -1275,20 +1297,18 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
             {lessonCharacters.map((item) => (
               <button
                 key={item.char}
+                type="button"
                 onClick={() => onShowStroke && onShowStroke(item.char)}
-                className="cute-card p-3.5 flex flex-col items-center text-center gap-1.5 hover:bg-[#FAF6EE] transition-all group"
+                className="group p-3.5 rounded-xl bg-[#F7F7F4] hover:bg-[#EAF6EF]/70 border border-stone-200/80 hover:border-[#C3E6D2] flex flex-col items-center text-center gap-1.5 transition-colors cursor-pointer"
               >
-                <div className="w-16 h-16 rounded-lg border-2 border-black bg-white flex items-center justify-center relative overflow-hidden shadow-[1px_1px_0px_rgba(0,0,0,0.85)] group-hover:bg-[#DCFCE7]">
-                  <span className="font-hanzi text-4xl text-black">{item.char}</span>
+                <div className="w-16 h-16 rounded-xl border border-stone-200 bg-white flex items-center justify-center group-hover:border-[#1B7A4B]/40 transition-colors">
+                  <span className="font-hanzi text-4xl text-zinc-900">{item.char}</span>
                 </div>
-                <span className="font-mono text-xs font-bold text-emerald-800 line-clamp-1">
+                <span className="text-xs font-semibold text-[#115232] line-clamp-1">
                   {item.pinyin}
                 </span>
-                <span className="text-[11px] text-zinc-600 font-bold line-clamp-1">
-                  Từ: {item.word}
-                </span>
-                <span className="text-[10px] font-black text-black bg-[#FCE7F3] px-2 py-0.5 rounded-md border border-black/40">
-                  Tập viết
+                <span className="text-[11px] text-zinc-500 line-clamp-1">
+                  {item.word}
                 </span>
               </button>
             ))}
